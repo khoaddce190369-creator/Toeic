@@ -767,6 +767,95 @@ img{max-width:100%;height:auto}
 .lc-quiz-item[open] summary::after{content:'Hide';background:#dcfce7;color:var(--ok);border-color:#bbf7d0}
 .lc-quiz-ans{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:13px;color:var(--txt-sub);line-height:1.6}
 .lc-badge-correct{display:inline-block;background:#dcfce7;color:#166534;font-weight:700;padding:2px 8px;border-radius:4px;font-size:12px;margin-bottom:4px}
+
+/* ── AI STUDY ASSISTANT WIDGET ── */
+.ai-fab{position:fixed;right:22px;bottom:22px;z-index:950;width:58px;height:58px;border-radius:18px;
+  background:linear-gradient(135deg,var(--h-from),var(--accent));color:#fff;border:2px solid rgba(255,255,255,.35);
+  box-shadow:0 10px 28px rgba(37,99,235,.35),0 2px 8px rgba(15,39,68,.2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:transform .2s ease,box-shadow .2s ease}
+.ai-fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 34px rgba(37,99,235,.42)}
+.ai-fab:active{transform:scale(.96)}
+.ai-fab svg{width:30px;height:30px}
+.ai-fab-badge{position:absolute;top:-5px;right:-5px;background:#10b981;color:#fff;font-size:9.5px;
+  font-weight:800;padding:2px 6px;border-radius:100px;border:2px solid #fff;letter-spacing:.4px}
+.ai-panel{position:fixed;right:22px;bottom:92px;z-index:960;width:410px;max-width:calc(100vw - 24px);
+  height:590px;max-height:calc(100vh - 116px);background:var(--card);border:1px solid var(--border);
+  border-radius:18px;box-shadow:0 20px 50px rgba(15,39,68,.22),0 4px 16px rgba(15,39,68,.08);
+  display:none;flex-direction:column;overflow:hidden;animation:aiPop .22s cubic-bezier(.16,1,.3,1)}
+.ai-panel.open{display:flex}
+@keyframes aiPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ai-head{background:linear-gradient(135deg,var(--h-from),var(--h-to));color:#fff;
+  padding:14px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.ai-avatar{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ai-avatar svg{width:21px;height:21px}
+.ai-head-info{flex:1;min-width:0}
+.ai-head-title{font-size:14.5px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.ai-head-sub{font-size:11px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ai-head-btns{display:flex;gap:4px}
+.ai-icon-btn{width:30px;height:30px;border-radius:8px;border:none;background:rgba(255,255,255,.12);
+  color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.ai-icon-btn:hover{background:rgba(255,255,255,.25)}
+.ai-icon-btn svg{width:15px;height:15px}
+.ai-ctx-bar{background:#eff6ff;border-bottom:1px solid #dbeafe;padding:7px 14px;font-size:11.5px;
+  color:var(--accent-navy);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.ai-ctx-pill{font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-mode-pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:100px;flex-shrink:0;cursor:pointer}
+.ai-mode-pill.offline{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.ai-mode-pill.online{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.ai-settings{background:#f8fafc;border-bottom:1px solid var(--border);padding:12px 14px;display:none;flex-direction:column;gap:8px;flex-shrink:0}
+.ai-settings.open{display:flex}
+.ai-settings label{font-size:11.5px;font-weight:700;color:var(--txt)}
+.ai-settings input,.ai-settings select{width:100%;padding:7px 10px;border:1px solid var(--border);
+  border-radius:8px;font-size:12.5px;font-family:inherit;outline:none;background:#fff}
+.ai-settings input:focus,.ai-settings select:focus{border-color:var(--accent)}
+.ai-settings-row{display:flex;gap:6px;align-items:center}
+.ai-settings-note{font-size:11px;color:var(--txt-sub);line-height:1.4}
+.ai-settings-note a{color:var(--accent);text-decoration:none;font-weight:600}
+.ai-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:#f8fafc}
+.ai-msg{display:flex;gap:8px;align-items:flex-start;max-width:100%}
+.ai-msg.user{flex-direction:row-reverse}
+.ai-msg-ava{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--h-from),var(--accent));
+  color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.ai-msg-ava svg{width:16px;height:16px}
+.ai-bubble{padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.55;max-width:85%;word-wrap:break-word;position:relative}
+.ai-msg.user .ai-bubble{background:linear-gradient(135deg,var(--accent),#1d4ed8);color:#fff;border-bottom-right-radius:4px;
+  box-shadow:0 2px 8px rgba(37,99,235,.2)}
+.ai-msg.bot .ai-bubble{background:#fff;color:var(--txt);border:1px solid var(--border);border-bottom-left-radius:4px;
+  box-shadow:var(--sh-sm)}
+.ai-bubble p{margin:0 0 6px}.ai-bubble p:last-child{margin-bottom:0}
+.ai-bubble code{background:#f1f5f9;color:var(--h-from);padding:1px 5px;border-radius:4px;font-size:12px;font-family:'Courier New',monospace}
+.ai-msg.user .ai-bubble code{background:rgba(255,255,255,.2);color:#fff}
+.ai-bubble ul{margin:4px 0 6px 16px;padding:0}.ai-bubble li{margin-bottom:3px}
+.ai-src-link{display:inline-flex;align-items:center;gap:4px;margin:4px 4px 0 0;padding:2px 8px;border-radius:100px;
+  background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:11px;font-weight:700;cursor:pointer;transition:.15s}
+.ai-src-link:hover{background:#dbeafe}
+.ai-msg-actions{display:flex;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)}
+.ai-copy-btn{background:transparent;border:none;color:var(--txt-muted);font-size:11px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 4px;border-radius:4px}
+.ai-copy-btn:hover{color:var(--accent);background:#f1f5f9}
+.ai-copy-btn svg{width:12px;height:12px}
+.ai-suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;background:#f8fafc;border-top:1px solid var(--border);flex-shrink:0}
+.ai-chip{background:#fff;border:1px solid var(--border);color:var(--txt-sub);padding:5px 10px;border-radius:100px;
+  font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap}
+.ai-chip:hover{border-color:var(--accent);color:var(--accent);background:#eff6ff}
+.ai-composer{display:flex;align-items:flex-end;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--border);flex-shrink:0}
+.ai-input{flex:1;border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:13px;font-family:inherit;
+  outline:none;resize:none;max-height:110px;min-height:38px;line-height:1.4;background:var(--input-bg)}
+.ai-input:focus{border-color:var(--accent);background:#fff}
+.ai-send{width:38px;height:38px;border-radius:11px;border:none;background:var(--accent);color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
+.ai-send:hover{background:var(--accent-h)}
+.ai-send:disabled{opacity:.5;cursor:not-allowed}
+.ai-send svg{width:17px;height:17px}
+.ai-typing{display:inline-flex;gap:4px;padding:4px 2px}
+.ai-typing span{width:7px;height:7px;border-radius:50%;background:var(--txt-muted);animation:aiDot 1.2s infinite ease-in-out}
+.ai-typing span:nth-child(2){animation-delay:.2s}.ai-typing span:nth-child(3){animation-delay:.4s}
+@keyframes aiDot{0%,80%,100%{transform:scale(.7);opacity:.5}40%{transform:scale(1);opacity:1}}
+@media(max-width:768px){
+  .ai-fab{right:14px;bottom:14px;width:52px;height:52px;border-radius:16px}
+  .ai-panel{right:10px;left:10px;bottom:76px;width:auto;max-width:none;height:74vh;max-height:calc(100vh - 94px)}
+}
 </style>
 </head>
 <body>
@@ -901,6 +990,79 @@ img{max-width:100%;height:auto}
 
 <!-- TOAST -->
 <div id="toast-container"></div>
+
+<!-- AI STUDY ASSISTANT -->
+<button class="ai-fab" id="ai-fab" onclick="toggleChat()" title="Hỏi bài AI bám sát giáo trình" aria-label="Open Study Assistant">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="8" width="16" height="12" rx="4"/>
+    <path d="M12 2v3"/><circle cx="12" cy="5" r="1"/>
+    <circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/>
+    <path d="M9 17h6"/><path d="M2 13h2"/><path d="M20 13h2"/>
+  </svg>
+  <span class="ai-fab-badge">AI</span>
+</button>
+
+<div class="ai-panel" id="ai-panel" role="dialog" aria-label="Study Assistant Chat">
+  <div class="ai-head">
+    <div class="ai-avatar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="8" width="16" height="12" rx="4"/>
+        <path d="M12 3v3"/><circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/>
+        <path d="M9.5 17h5"/>
+      </svg>
+    </div>
+    <div class="ai-head-info">
+      <div class="ai-head-title">Study Assistant</div>
+      <div class="ai-head-sub">Bám sát tài liệu 48 ngày cô Mai Phương</div>
+    </div>
+    <div class="ai-head-btns">
+      <button class="ai-icon-btn" onclick="toggleAiSettings()" title="Cài đặt Gemini API Key">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="ai-icon-btn" onclick="newChatSession()" title="Cuộc trò chuyện mới">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      </button>
+      <button class="ai-icon-btn" onclick="toggleChat(false)" title="Đóng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ai-ctx-bar">
+    <span class="ai-ctx-pill" id="ai-ctx-label">Phạm vi: Toàn bộ 22 Units</span>
+    <span class="ai-mode-pill offline" id="ai-mode-badge" onclick="toggleAiSettings()" title="Bấm để cấu hình Gemini API Key">Course Docs</span>
+  </div>
+
+  <div class="ai-settings" id="ai-settings">
+    <label for="ai-key-input">Gemini API Key (tuỳ chọn — lưu cục bộ trên máy bạn)</label>
+    <div class="ai-settings-row">
+      <input type="password" id="ai-key-input" placeholder="Dán AIza... (hoặc để trống để tra tài liệu offline)">
+      <button class="btn btn-primary btn-sm" onclick="saveAiKey()">Lưu</button>
+      <button class="btn btn-secondary btn-sm" onclick="clearAiKey()">Xoá</button>
+    </div>
+    <div class="ai-settings-row">
+      <select id="ai-model-select" onchange="saveAiModel(this.value)">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh &amp; chuẩn)</option>
+        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+      </select>
+    </div>
+    <div class="ai-settings-note">
+      Không có Key vẫn hỏi đáp &amp; tra tài liệu bình thường. Lấy key miễn phí tại <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.
+    </div>
+  </div>
+
+  <div class="ai-messages" id="ai-messages"></div>
+  <div class="ai-suggestions" id="ai-suggestions"></div>
+
+  <div class="ai-composer">
+    <textarea class="ai-input" id="ai-input" rows="1" placeholder="Hỏi ngữ pháp, từ vựng, câu quiz..." onkeydown="handleChatKey(event)" oninput="autoResizeInput(this)"></textarea>
+    <button class="ai-send" id="ai-send-btn" onclick="sendChatMsg()" title="Gửi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
 
 <script src="lessons.js"></script>
 <script>
@@ -3448,6 +3610,7 @@ function showView(v){
   if(v==='dashboard'){renderDashboard();updateTrackerBar();}
   else if(v==='progress')renderProgress();
   updateHeader();
+  if(typeof updateChatContext==='function')updateChatContext();
 }
 
 function updateHeader(){
@@ -3726,6 +3889,7 @@ function openDay(unitId){
   if(unit.srcDays.length===1) initLessonNav(origDay,'lesson',pc.lesson);
   showView('day');
   renderDayStatusControls(unitId);
+  updateChatContext();
   if(hasAudio)setTimeout(()=>initAudioPlayer(unit),100);
 }
 
@@ -4316,7 +4480,393 @@ window.addEventListener('DOMContentLoaded',()=>{
   renderDashboard();
   updateTrackerBar();
   updateHeader();
+  initChatUI();
 });
+
+// ═══════════════════════════════════════════════
+// AI STUDY ASSISTANT (Course RAG + Optional Gemini)
+// ═══════════════════════════════════════════════
+const AI_BOT_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 3v3"/><circle cx="9.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13.5" r="1.2" fill="currentColor" stroke="none"/><path d="M9.5 17h5"/></svg>';
+const AI_COPY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+let aiOpen=false,aiBusy=false,kbIndex=null,chatHistory=[];
+
+function normalizeVi(s){
+  return String(s||'').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/đ/g,'d').replace(/[^a-z0-9\s']/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+function stripHtml(html){
+  return String(html||'').replace(/<style[\s\S]*?<\/style>/gi,' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi,' ')
+    .replace(/<br\s*\/?>/gi,'\n')
+    .replace(/<\/(p|div|tr|h2|h3|h4|li|summary)>/gi,'\n')
+    .replace(/<\/t[dh]>/gi,' | ')
+    .replace(/<[^>]+>/g,' ')
+    .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ').replace(/&ndash;/g,'–').replace(/&rarr;/g,'→').replace(/&minus;/g,'-')
+    .replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+}
+function unitForOrigDay(origDay){
+  return DAYS.find(u=>u.srcDays.includes(Number(origDay)))||null;
+}
+
+function buildKnowledgeIndex(){
+  if(kbIndex)return kbIndex;
+  const chunks=[];
+  const vocabs=[];
+
+  // 1. Index QUICK_OVERVIEW
+  if(typeof QUICK_OVERVIEW!=='undefined'){
+    DAYS.forEach(u=>{
+      const ovKey=u.ovKey||`${u.srcDays[0]}_${u.srcDays[u.srcDays.length-1]}`;
+      if(QUICK_OVERVIEW[ovKey]){
+        const txt=stripHtml(QUICK_OVERVIEW[ovKey]);
+        chunks.push({id:`ov-${u.d}`,unitId:u.d,origDay:u.srcDays[0],title:`Unit ${u.d} — Tổng hợp nhanh: ${u.title}`,text:txt,norm:normalizeVi(u.title+' '+txt),type:'overview'});
+      }
+    });
+  }
+
+  // 2. Index LESSON_CONTENT (Days 1..15) by section/h3 + vocabs
+  if(typeof LESSON_CONTENT!=='undefined'){
+    Object.keys(LESSON_CONTENT).forEach(k=>{
+      const sd=Number(k);
+      const u=unitForOrigDay(sd);
+      if(!u)return;
+      const html=LESSON_CONTENT[sd];
+      // Extract vocabs
+      const vRe=/<div class="lc-vocab-item"><span class="lc-en">(.*?)<\/span><span class="lc-vi">(.*?)<\/span><span class="lc-ipa">(.*?)<\/span><\/div>/g;
+      let vm;
+      while((vm=vRe.exec(html))!==null){
+        vocabs.push({en:stripHtml(vm[1]),vi:stripHtml(vm[2]),ipa:stripHtml(vm[3]),unitId:u.d,origDay:sd});
+      }
+      // Split by lc-h3 headings for focused chunks
+      const parts=html.split(/<h3 class="lc-h3">/);
+      parts.forEach((part,idx)=>{
+        if(idx===0)return;
+        const closeH3=part.indexOf('</h3>');
+        const heading=closeH3>=0?stripHtml(part.slice(0,closeH3)):`Day ${sd}`;
+        const body=stripHtml(closeH3>=0?part.slice(closeH3+5):part);
+        if(body.length>15){
+          chunks.push({id:`les-${sd}-${idx}`,unitId:u.d,origDay:sd,title:`Unit ${u.d} (Day ${sd}) — ${heading}`,text:body,norm:normalizeVi(u.title+' '+heading+' '+body),type:'lesson'});
+        }
+      });
+    });
+  }
+
+  // 3. Index QUIZ[1..48] & FOLDERS syllabus topics
+  Object.keys(QUIZ).forEach(k=>{
+    const sd=Number(k);
+    const u=unitForOrigDay(sd);
+    if(!u)return;
+    const qs=QUIZ[sd]||[];
+    qs.forEach((q,i)=>{
+      const ansText=q.type==='rewrite'?(Array.isArray(q.ans)?q.ans[0]:q.ans):(q.opts&&q.opts[q.ans]!=null?q.opts[q.ans]:'');
+      const optsText=q.opts?q.opts.join(' | '):'';
+      const line=`Câu ${i+1}: ${q.q.replace(/<\/?u>/g,'')}${optsText?'\nLựa chọn: '+optsText:''}\nĐáp án đúng: ${ansText}${q.ex?'\nGiải thích: '+q.ex:''}`;
+      chunks.push({id:`qz-${sd}-${i}`,unitId:u.d,origDay:sd,title:`Quiz Unit ${u.d} (Day ${sd} - Câu ${i+1})`,text:line,norm:normalizeVi(u.title+' '+line),type:'quiz'});
+    });
+  });
+
+  // 4. Unit overview stubs for image-only units (16..48)
+  DAYS.forEach(u=>{
+    if(u.srcDays.some(sd=>typeof LESSON_CONTENT==='undefined'||!LESSON_CONTENT[sd])){
+      const topics=u.srcDays.map(sd=>FOLDERS[sd]||`Day ${sd}`).join(' ; ');
+      chunks.push({id:`meta-${u.d}`,unitId:u.d,origDay:u.srcDays[0],title:`Unit ${u.d}: ${u.title}`,text:`Chủ đề gốc: ${topics}. Gồm ${u.srcDays.reduce((s,sd)=>s+(QUIZ[sd]?QUIZ[sd].length:0),0)} câu trắc nghiệm và đề/đáp án ảnh gốc.`,norm:normalizeVi(u.title+' '+topics+' '+(u.partTitles||[]).join(' ')),type:'meta'});
+    }
+  });
+
+  kbIndex={chunks,vocabs};
+  return kbIndex;
+}
+
+function retrieveContext(query,topK=6){
+  const {chunks,vocabs}=buildKnowledgeIndex();
+  const nq=normalizeVi(query);
+  const tokens=nq.split(' ').filter(t=>t.length>=2);
+  const curUnit=(document.getElementById('view-day')?.classList.contains('active'))?state.currentDay:null;
+
+  // Intent hints
+  const wantsQuiz=/cau |dap an|quiz|giai thich|chon |tai sao/.test(nq);
+  const wantsVocab=/tu vung|nghia la|phien am|ipa|doc la|phat am/.test(nq);
+  const wantsSummary=/tom tat|tong hop|cong thuc|dau hieu|unit nay|bai nay/.test(nq);
+
+  // Check exact vocab hits
+  const vocabHits=vocabs.filter(v=>{
+    const vn=normalizeVi(v.en);
+    return nq.includes(vn)||(vn.length>=3&&tokens.includes(vn));
+  }).slice(0,8);
+
+  const scored=chunks.map(c=>{
+    let sc=0;
+    if(curUnit&&c.unitId===curUnit){
+      sc+=wantsSummary?18:6;
+      if(c.type==='overview')sc+=10;
+    }
+    if(nq.length>=4&&c.norm.includes(nq))sc+=25;
+    tokens.forEach(t=>{
+      if(c.norm.includes(t))sc+=(t.length>=4?3:1.5);
+    });
+    if(wantsQuiz&&c.type==='quiz')sc+=4;
+    if(!wantsQuiz&&c.type==='quiz'&&sc>0)sc-=1.5;
+    if(wantsSummary&&c.type==='overview')sc+=5;
+    if(wantsVocab&&c.id.includes('-1'))sc+=2;
+    return {chunk:c,score:sc};
+  }).filter(x=>x.score>2).sort((a,b)=>b.score-a.score);
+
+  const picked=[];
+  const seenUnits=new Set();
+  for(const item of scored){
+    if(picked.length>=topK)break;
+    picked.push(item.chunk);
+    seenUnits.add(item.chunk.unitId);
+  }
+  if(picked.length===0&&curUnit){
+    chunks.filter(c=>c.unitId===curUnit).slice(0,topK).forEach(c=>picked.push(c));
+  }
+  return {chunks:picked,vocabHits,curUnit};
+}
+
+function answerOffline(query){
+  const {chunks,vocabHits,curUnit}=retrieveContext(query,5);
+  let out='';
+  const sources=[];
+
+  if(vocabHits.length>0){
+    out+='**Từ vựng & Phiên âm trong giáo trình:**\n';
+    vocabHits.forEach(v=>{
+      out+=`- \`${v.en}\` ${v.ipa?`\`${v.ipa}\` `:''}: **${v.vi}** *(Unit ${v.unitId} - Day ${v.origDay})*\n`;
+      if(!sources.some(s=>s.unitId===v.unitId))sources.push({unitId:v.unitId,label:`Unit ${v.unitId}`});
+    });
+    out+='\n';
+  }
+
+  if(chunks.length>0){
+    chunks.slice(0,3).forEach((c,idx)=>{
+      const snippet=c.text.length>520?c.text.slice(0,520).replace(/\s+\S*$/,'')+'...':c.text;
+      out+=`${idx===0?'**':'• **'}${c.title}:**\n${snippet}\n\n`;
+      if(!sources.some(s=>s.unitId===c.unitId))sources.push({unitId:c.unitId,label:`Unit ${c.unitId}`});
+    });
+  } else {
+    out='Chưa tìm thấy mục khớp trực tiếp với câu hỏi trong giáo trình 48 ngày (22 Units).\n- Bạn thử hỏi theo tên thì/chủ điểm cụ thể hơn (ví dụ: *Hiện tại hoàn thành*, *Câu điều kiện loại 2*, *in on at*, *bất quy tắc*) hoặc mở một Unit rồi bấm **Tóm tắt Unit này**.';
+    if(curUnit)sources.push({unitId:curUnit,label:`Unit ${curUnit}`});
+  }
+  return {text:out.trim(),sources};
+}
+
+async function askGemini(query,ctx){
+  const apiKey=localStorage.getItem('eng48_gemini_key')||'';
+  const model=localStorage.getItem('eng48_gemini_model')||'gemini-2.5-flash';
+  const ctxText=ctx.chunks.map(c=>`[${c.title}]\n${c.text.slice(0,1800)}`).join('\n\n---\n\n');
+  const vocabText=ctx.vocabHits.length?('\n\nTừ vựng khớp:\n'+ctx.vocabHits.map(v=>`- ${v.en} ${v.ipa}: ${v.vi} (Unit ${v.unitId})`).join('\n')):'';
+  const unitInfo=ctx.curUnit?getUnit(ctx.curUnit):null;
+  const activeCtx=unitInfo?`Người học đang mở: Unit ${unitInfo.d} — ${unitInfo.title} (${formatSrcDays(unitInfo.srcDays)}).`:'Người học đang ở Dashboard.';
+
+  const systemText=`Bạn là Trợ lý Học tập AI cho khóa "48 Ngày Lấy Gốc Tiếng Anh Toàn Diện" của cô Vũ Mai Phương.
+QUY TẮC BẮT BUỘC:
+1. Chỉ trả lời bám sát vào tài liệu giáo trình được cung cấp bên dưới. Tuyệt đối không bịa thêm quy tắc hay ví dụ mâu thuẫn với tài liệu.
+2. Trả lời bằng tiếng Việt rõ ràng, súc tích, dễ hiểu, trình bày như ChatGPT/Gemini (gạch đầu dòng, in đậm từ khoá, dùng code block hoặc \`...\` cho công thức/ví dụ tiếng Anh). Không dùng emoji.
+3. Khi trích dẫn kiến thức, luôn ghi rõ thuộc Unit/Day nào. Nếu câu hỏi nằm ngoài tài liệu cung cấp, nói rõ phần nào không có trong giáo trình cô Mai Phương rồi mới giải đáp ngắn gọn nếu cần.
+
+${activeCtx}
+
+TÀI LIỆU THAM CHIẾU ĐƯỢC TRÍCH XUẤT:
+${ctxText||'(Không có đoạn trích trực tiếp)'}${vocabText}`;
+
+  const recentTurns=chatHistory.slice(-6).map(m=>({
+    role:m.role==='user'?'user':'model',
+    parts:[{text:m.raw}]
+  }));
+
+  const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      systemInstruction:{parts:[{text:systemText}]},
+      contents:[...recentTurns,{role:'user',parts:[{text:query}]}],
+      generationConfig:{temperature:0.3,maxOutputTokens:900}
+    })
+  });
+  const data=await res.json();
+  if(!res.ok||!data.candidates||!data.candidates.length){
+    throw new Error(data.error?.message||`HTTP ${res.status}`);
+  }
+  const reply=data.candidates[0].content?.parts?.map(p=>p.text||'').join('')||'Không nhận được phản hồi.';
+  const sources=[];
+  ctx.chunks.slice(0,3).forEach(c=>{
+    if(!sources.some(s=>s.unitId===c.unitId))sources.push({unitId:c.unitId,label:`Unit ${c.unitId}`});
+  });
+  return {text:reply.trim(),sources};
+}
+
+function renderChatMarkdown(text){
+  const lines=esc(text).split('\n');
+  let html='',inList=false;
+  const inline=s=>s
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g,'<em>$1</em>');
+  lines.forEach(line=>{
+    const trimmed=line.trim();
+    if(!trimmed){
+      if(inList){html+='</ul>';inList=false;}
+      return;
+    }
+    if(/^[-•*]\s+/.test(trimmed)){
+      if(!inList){html+='<ul>';inList=true;}
+      html+=`<li>${inline(trimmed.replace(/^[-•*]\s+/,''))}</li>`;
+    } else {
+      if(inList){html+='</ul>';inList=false;}
+      html+=`<p>${inline(trimmed)}</p>`;
+    }
+  });
+  if(inList)html+='</ul>';
+  return html||'<p></p>';
+}
+
+function appendChatMessage(role,text,sources=[],isTyping=false){
+  const box=document.getElementById('ai-messages');
+  if(!box)return null;
+  const wrap=document.createElement('div');
+  wrap.className=`ai-msg ${role}`;
+  if(role==='bot'){
+    const srcHtml=sources&&sources.length?sources.map(s=>`<button type="button" class="ai-src-link" onclick="openUnitFromChat(${s.unitId})">${esc(s.label)}</button>`).join(''):'';
+    const bodyHtml=isTyping?'<div class="ai-typing"><span></span><span></span><span></span></div>':`${renderChatMarkdown(text)}${srcHtml?`<div>${srcHtml}</div>`:''}<div class="ai-msg-actions"><button type="button" class="ai-copy-btn" onclick="copyBotMsg(this)">${AI_COPY_SVG}Copy</button></div>`;
+    wrap.innerHTML=`<div class="ai-msg-ava">${AI_BOT_SVG}</div><div class="ai-bubble">${bodyHtml}</div>`;
+    if(!isTyping)wrap.dataset.raw=text;
+  } else {
+    wrap.innerHTML=`<div class="ai-bubble"><p>${esc(text)}</p></div>`;
+  }
+  box.appendChild(wrap);
+  box.scrollTop=box.scrollHeight;
+  return wrap;
+}
+
+function copyBotMsg(btn){
+  const raw=btn.closest('.ai-msg')?.dataset?.raw||'';
+  if(navigator.clipboard&&raw)navigator.clipboard.writeText(raw).then(()=>toast('Đã sao chép','success')).catch(()=>{});
+}
+function openUnitFromChat(unitId){
+  openDay(unitId);
+  if(window.innerWidth<=768)toggleChat(false);
+}
+
+function updateChatContext(){
+  const lbl=document.getElementById('ai-ctx-label');
+  const sug=document.getElementById('ai-suggestions');
+  const badge=document.getElementById('ai-mode-badge');
+  const hasKey=Boolean(localStorage.getItem('eng48_gemini_key'));
+  if(badge){
+    badge.textContent=hasKey?'Gemini AI':'Course Docs';
+    badge.className='ai-mode-pill '+(hasKey?'online':'offline');
+  }
+  const inDay=document.getElementById('view-day')?.classList.contains('active')&&state.currentDay;
+  if(lbl){
+    const u=inDay?getUnit(state.currentDay):null;
+    lbl.textContent=u?`Đang học: Unit ${u.d} — ${u.title}`:'Phạm vi: Toàn bộ 22 Units';
+  }
+  if(sug){
+    const prompts=inDay
+      ?['Tóm tắt nhanh Unit này','Giải thích công thức & dấu hiệu','Lấy ví dụ trong bài','Hỏi từ vựng / phát âm IPA']
+      :['So sánh 3 câu điều kiện','Phân biệt Hiện tại đơn & Tiếp diễn','Cách dùng in / on / at','Tổng hợp thì Quá khứ'];
+    sug.innerHTML=prompts.map(p=>`<button type="button" class="ai-chip" onclick="sendQuickPrompt('${p.replace(/'/g,"\\'")}')">${esc(p)}</button>`).join('');
+  }
+}
+
+function initChatUI(){
+  const savedKey=localStorage.getItem('eng48_gemini_key')||'';
+  const savedModel=localStorage.getItem('eng48_gemini_model')||'gemini-2.5-flash';
+  const ki=document.getElementById('ai-key-input');
+  const ms=document.getElementById('ai-model-select');
+  if(ki&&savedKey)ki.value=savedKey;
+  if(ms)ms.value=savedModel;
+  updateChatContext();
+  newChatSession(true);
+}
+
+function toggleChat(force){
+  aiOpen=force===undefined?!aiOpen:Boolean(force);
+  const p=document.getElementById('ai-panel');
+  if(p)p.classList.toggle('open',aiOpen);
+  if(aiOpen){
+    updateChatContext();
+    setTimeout(()=>document.getElementById('ai-input')?.focus(),60);
+  }
+}
+function toggleAiSettings(){
+  document.getElementById('ai-settings')?.classList.toggle('open');
+}
+function saveAiKey(){
+  const val=(document.getElementById('ai-key-input')?.value||'').trim();
+  if(!val){toast('Vui lòng nhập API Key','error');return;}
+  localStorage.setItem('eng48_gemini_key',val);
+  updateChatContext();
+  toggleAiSettings();
+  toast('Đã kích hoạt Gemini AI','success');
+}
+function clearAiKey(){
+  localStorage.removeItem('eng48_gemini_key');
+  const ki=document.getElementById('ai-key-input');if(ki)ki.value='';
+  updateChatContext();
+  toast('Đã chuyển về chế độ Course Docs offline','info');
+}
+function saveAiModel(m){
+  localStorage.setItem('eng48_gemini_model',m);
+}
+function newChatSession(silent=false){
+  chatHistory=[];
+  const box=document.getElementById('ai-messages');
+  if(box)box.innerHTML='';
+  const msg='Xin chào! Mình là **Trợ lý học tập** bám sát giáo trình **48 ngày cô Mai Phương**.\n- Hỏi bất kỳ công thức, từ vựng/IPA hoặc thắc mắc câu quiz nào.\n- Có thể chạy **ngay lập tức** bằng kho tài liệu sẵn có, hoặc nhập **Gemini API Key** ở nút bánh răng để trò chuyện AI nâng cao.';
+  appendChatMessage('bot',msg,[]);
+  if(!silent)toast('Đã tạo cuộc trò chuyện mới','info');
+}
+
+function autoResizeInput(el){
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,110)+'px';
+}
+function handleChatKey(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMsg();}
+}
+function sendQuickPrompt(text){
+  const inp=document.getElementById('ai-input');
+  if(inp)inp.value=text;
+  sendChatMsg();
+}
+
+async function sendChatMsg(){
+  if(aiBusy)return;
+  const inp=document.getElementById('ai-input');
+  const q=(inp?.value||'').trim();
+  if(!q)return;
+  inp.value='';
+  inp.style.height='auto';
+  appendChatMessage('user',q);
+  aiBusy=true;
+  const sendBtn=document.getElementById('ai-send-btn');
+  if(sendBtn)sendBtn.disabled=true;
+
+  const typingEl=appendChatMessage('bot','',[],true);
+  const ctx=retrieveContext(q,6);
+  const hasKey=Boolean(localStorage.getItem('eng48_gemini_key'));
+  let result;
+  try{
+    if(hasKey){
+      result=await askGemini(q,ctx);
+    } else {
+      result=answerOffline(q);
+    }
+  }catch(err){
+    const fallback=answerOffline(q);
+    result={text:`*Không kết nối được Gemini (${err.message}). Đang trả lời từ tài liệu trên web:*\n\n`+fallback.text,sources:fallback.sources};
+  }
+  if(typingEl)typingEl.remove();
+  appendChatMessage('bot',result.text,result.sources);
+  chatHistory.push({role:'user',raw:q},{role:'bot',raw:result.text});
+  if(chatHistory.length>16)chatHistory=chatHistory.slice(-16);
+  aiBusy=false;
+  if(sendBtn)sendBtn.disabled=false;
+}
 </script>
 </body>
 </html>
