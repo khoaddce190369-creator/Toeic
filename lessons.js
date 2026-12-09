@@ -3064,7 +3064,7 @@ const LESSON_CONTENT = {
 const QUICK_OVERVIEW = {
   '1_2': `
   <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Quick Review — To Be &amp; Plurals (Day 1–2)</span></div>
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Động từ To Be &amp; Số nhiều (Day 1–2)</span></div>
     <div class="lc-summary-grid">
       <div class="lc-summary-card blue">
         <h4>${_I.check} To Be &amp; Mạo từ</h4>
@@ -3088,7 +3088,7 @@ const QUICK_OVERVIEW = {
 
   '3_4': `
   <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Quick Review — Question Words &amp; In/On/At (Day 3–4)</span></div>
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Từ để hỏi &amp; Giới từ In/On/At (Day 3–4)</span></div>
     <div class="lc-summary-grid">
       <div class="lc-summary-card blue">
         <h4>${_I.help} Who, What, Where, When</h4>
@@ -3112,7 +3112,7 @@ const QUICK_OVERVIEW = {
 
   '5_8': `
   <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Quick Review — Present Simple (Day 5–8)</span></div>
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Thì Hiện Tại Đơn (Day 5–8)</span></div>
     <div class="lc-summary-grid">
       <div class="lc-summary-card green">
         <h4>${_I.check} Khẳng định (+)</h4>
@@ -3138,7 +3138,7 @@ const QUICK_OVERVIEW = {
 
   '10_11': `
   <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Quick Review — Present Continuous vs. Simple (Day 10–11)</span></div>
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Hiện Tại Tiếp Diễn &amp; Hiện Tại Đơn (Day 10–11)</span></div>
     <div class="lc-summary-grid">
       <div class="lc-summary-card blue">
         <h4>${_I.clock} Hiện tại tiếp diễn</h4>
@@ -3157,7 +3157,7 @@ const QUICK_OVERVIEW = {
 
   '12_13': `
   <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Quick Review — Past Simple (Day 12–13)</span></div>
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Thì Quá Khứ Đơn (Day 12–13)</span></div>
     <div class="lc-summary-grid">
       <div class="lc-summary-card blue">
         <h4>${_I.check} Khẳng định (+)</h4>
