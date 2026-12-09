@@ -824,9 +824,12 @@ img{max-width:100%;height:auto}
 .ai-msg.bot .ai-bubble{background:#fff;color:var(--txt);border:1px solid var(--border);border-bottom-left-radius:4px;
   box-shadow:var(--sh-sm)}
 .ai-bubble p{margin:0 0 6px}.ai-bubble p:last-child{margin-bottom:0}
+.ai-bubble h4{font-size:13px;font-weight:800;color:var(--h-from);margin:8px 0 4px}
+.ai-bubble h4:first-child{margin-top:0}
+.ai-bubble pre{background:#0f172a;color:#e2e8f0;padding:8px 10px;border-radius:8px;font-size:12px;overflow-x:auto;margin:6px 0;font-family:'Courier New',monospace}
 .ai-bubble code{background:#f1f5f9;color:var(--h-from);padding:1px 5px;border-radius:4px;font-size:12px;font-family:'Courier New',monospace}
 .ai-msg.user .ai-bubble code{background:rgba(255,255,255,.2);color:#fff}
-.ai-bubble ul{margin:4px 0 6px 16px;padding:0}.ai-bubble li{margin-bottom:3px}
+.ai-bubble ul,.ai-bubble ol{margin:4px 0 6px 18px;padding:0}.ai-bubble li{margin-bottom:3px}
 .ai-src-link{display:inline-flex;align-items:center;gap:4px;margin:4px 4px 0 0;padding:2px 8px;border-radius:100px;
   background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:11px;font-weight:700;cursor:pointer;transition:.15s}
 .ai-src-link:hover{background:#dbeafe}
@@ -1038,14 +1041,15 @@ img{max-width:100%;height:auto}
   <div class="ai-settings" id="ai-settings">
     <label for="ai-key-input">Gemini API Key (tuỳ chọn — lưu cục bộ trên máy bạn)</label>
     <div class="ai-settings-row">
-      <input type="password" id="ai-key-input" placeholder="Dán AIza... (hoặc để trống để tra tài liệu offline)">
+      <input type="password" id="ai-key-input" placeholder="Dán Gemini API Key (AIza... hoặc AQ...)">
       <button class="btn btn-primary btn-sm" onclick="saveAiKey()">Lưu</button>
       <button class="btn btn-secondary btn-sm" onclick="clearAiKey()">Xoá</button>
     </div>
     <div class="ai-settings-row">
       <select id="ai-model-select" onchange="saveAiModel(this.value)">
-        <option value="gemini-2.5-flash">gemini-2.5-flash (Nhanh &amp; chuẩn)</option>
-        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Nhanh &amp; chuẩn)</option>
+        <option value="gemini-flash-lite-latest">gemini-flash-lite-latest (Tự cập nhật)</option>
+        <option value="gemini-3-flash-preview">gemini-3-flash-preview (Chuyên sâu)</option>
       </select>
     </div>
     <div class="ai-settings-note">
@@ -4490,11 +4494,17 @@ const AI_BOT_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const AI_COPY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 let aiOpen=false,aiBusy=false,kbIndex=null,chatHistory=[];
 
+const AI_STOPWORDS=new Set(['la','gi','cua','nhung','cac','nao','nhu','the','trong','co','khong','va','hay','chon','dap','an','cau','noi','dung','cho','voi','mot','ve','duoc','sao','khi','thi','bai','nay','unit','day','tieng','anh','viet','nghia','doc','phat','phan','biet','hoac','nhieu','it','nhat','khac','nhau','giai','thich','quiz','trac','nghiem','hieu','minh','ban','nhe','giup','xem','them','cach','giao','trinh','khoa','hoc','tom','tat','tong','hop']);
 function normalizeVi(s){
   return String(s||'').toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-    .replace(/đ/g,'d').replace(/[^a-z0-9\s']/g,' ')
+    .replace(/đ/g,'d')
+    .replace(/\bv-ing\b/g,'ving')
+    .replace(/[^a-z0-9\s']/g,' ')
     .replace(/\s+/g,' ').trim();
+}
+function meaningfulTokens(nq){
+  return nq.split(' ').filter(t=>t.length>=2&&!AI_STOPWORDS.has(t));
 }
 function stripHtml(html){
   return String(html||'').replace(/<style[\s\S]*?<\/style>/gi,' ')
@@ -4521,25 +4531,38 @@ function buildKnowledgeIndex(){
       const ovKey=u.ovKey||`${u.srcDays[0]}_${u.srcDays[u.srcDays.length-1]}`;
       if(QUICK_OVERVIEW[ovKey]){
         const txt=stripHtml(QUICK_OVERVIEW[ovKey]);
-        chunks.push({id:`ov-${u.d}`,unitId:u.d,origDay:u.srcDays[0],title:`Unit ${u.d} — Tổng hợp nhanh: ${u.title}`,text:txt,norm:normalizeVi(u.title+' '+txt),type:'overview'});
+        const title=`Unit ${u.d} — Tổng hợp nhanh: ${u.title}`;
+        chunks.push({id:`ov-${u.d}`,unitId:u.d,origDay:u.srcDays[0],title,titleNorm:normalizeVi(title),text:txt,norm:normalizeVi(txt),type:'overview'});
       }
     });
   }
 
-  // 2. Index LESSON_CONTENT (Days 1..15) by section/h3 + vocabs
+  // 2. Index LESSON_CONTENT (Days 1..15) separating inline quiz/practice blocks from grammar rules
   if(typeof LESSON_CONTENT!=='undefined'){
     Object.keys(LESSON_CONTENT).forEach(k=>{
       const sd=Number(k);
       const u=unitForOrigDay(sd);
       if(!u)return;
-      const html=LESSON_CONTENT[sd];
+      let html=LESSON_CONTENT[sd];
       // Extract vocabs
       const vRe=/<div class="lc-vocab-item"><span class="lc-en">(.*?)<\/span><span class="lc-vi">(.*?)<\/span><span class="lc-ipa">(.*?)<\/span><\/div>/g;
       let vm;
       while((vm=vRe.exec(html))!==null){
-        vocabs.push({en:stripHtml(vm[1]),vi:stripHtml(vm[2]),ipa:stripHtml(vm[3]),unitId:u.d,origDay:sd});
+        const en=stripHtml(vm[1]),vi=stripHtml(vm[2]),ipa=stripHtml(vm[3]);
+        vocabs.push({en,vi,ipa,enNorm:normalizeVi(en),viNorm:normalizeVi(vi),unitId:u.d,origDay:sd});
       }
-      // Split by lc-h3 headings for focused chunks
+      // Pull out lc-quiz-group blocks into dedicated chunks so grammar sections stay short & unclipped
+      let qGrpIdx=0;
+      html=html.replace(/<div class="lc-quiz-group"[\s\S]*?<\/div>\s*(?=(?:<\/div>|<h[23]|<!--))/g, m=>{
+        const txt=stripHtml(m);
+        if(txt.length>20){
+          qGrpIdx++;
+          const title=`Bài tập mẫu Unit ${u.d} (Day ${sd} - Nhóm ${qGrpIdx})`;
+          chunks.push({id:`les-q-${sd}-${qGrpIdx}`,unitId:u.d,origDay:sd,title,titleNorm:normalizeVi(title),text:txt,norm:normalizeVi(txt),type:'practice'});
+        }
+        return '';
+      });
+      // Split remaining HTML by lc-h3 headings
       const parts=html.split(/<h3 class="lc-h3">/);
       parts.forEach((part,idx)=>{
         if(idx===0)return;
@@ -4547,13 +4570,14 @@ function buildKnowledgeIndex(){
         const heading=closeH3>=0?stripHtml(part.slice(0,closeH3)):`Day ${sd}`;
         const body=stripHtml(closeH3>=0?part.slice(closeH3+5):part);
         if(body.length>15){
-          chunks.push({id:`les-${sd}-${idx}`,unitId:u.d,origDay:sd,title:`Unit ${u.d} (Day ${sd}) — ${heading}`,text:body,norm:normalizeVi(u.title+' '+heading+' '+body),type:'lesson'});
+          const title=`Unit ${u.d} (Day ${sd}) — ${heading}`;
+          chunks.push({id:`les-${sd}-${idx}`,unitId:u.d,origDay:sd,title,titleNorm:normalizeVi(u.title),headingNorm:normalizeVi(heading),text:body,norm:normalizeVi(body),type:'lesson'});
         }
       });
     });
   }
 
-  // 3. Index QUIZ[1..48] & FOLDERS syllabus topics
+  // 3. Index QUIZ[1..48]
   Object.keys(QUIZ).forEach(k=>{
     const sd=Number(k);
     const u=unitForOrigDay(sd);
@@ -4563,7 +4587,8 @@ function buildKnowledgeIndex(){
       const ansText=q.type==='rewrite'?(Array.isArray(q.ans)?q.ans[0]:q.ans):(q.opts&&q.opts[q.ans]!=null?q.opts[q.ans]:'');
       const optsText=q.opts?q.opts.join(' | '):'';
       const line=`Câu ${i+1}: ${q.q.replace(/<\/?u>/g,'')}${optsText?'\nLựa chọn: '+optsText:''}\nĐáp án đúng: ${ansText}${q.ex?'\nGiải thích: '+q.ex:''}`;
-      chunks.push({id:`qz-${sd}-${i}`,unitId:u.d,origDay:sd,title:`Quiz Unit ${u.d} (Day ${sd} - Câu ${i+1})`,text:line,norm:normalizeVi(u.title+' '+line),type:'quiz'});
+      const title=`Quiz Unit ${u.d} (Day ${sd} - Câu ${i+1})`;
+      chunks.push({id:`qz-${sd}-${i}`,unitId:u.d,origDay:sd,title,titleNorm:normalizeVi(u.title),text:line,norm:normalizeVi(line),type:'quiz'});
     });
   });
 
@@ -4571,7 +4596,9 @@ function buildKnowledgeIndex(){
   DAYS.forEach(u=>{
     if(u.srcDays.some(sd=>typeof LESSON_CONTENT==='undefined'||!LESSON_CONTENT[sd])){
       const topics=u.srcDays.map(sd=>FOLDERS[sd]||`Day ${sd}`).join(' ; ');
-      chunks.push({id:`meta-${u.d}`,unitId:u.d,origDay:u.srcDays[0],title:`Unit ${u.d}: ${u.title}`,text:`Chủ đề gốc: ${topics}. Gồm ${u.srcDays.reduce((s,sd)=>s+(QUIZ[sd]?QUIZ[sd].length:0),0)} câu trắc nghiệm và đề/đáp án ảnh gốc.`,norm:normalizeVi(u.title+' '+topics+' '+(u.partTitles||[]).join(' ')),type:'meta'});
+      const partsInfo=u.partTitles&&u.partTitles.length?` Các phần: ${u.partTitles.join(' | ')}.`:'';
+      const title=`Unit ${u.d}: ${u.title}`;
+      chunks.push({id:`meta-${u.d}`,unitId:u.d,origDay:u.srcDays[0],title,titleNorm:normalizeVi(title),text:`Chủ đề gốc: ${topics}.${partsInfo} Gồm ${u.srcDays.reduce((s,sd)=>s+(QUIZ[sd]?QUIZ[sd].length:0),0)} câu trắc nghiệm và đề/đáp án ảnh gốc.`,norm:normalizeVi(u.title+' '+topics+' '+(u.partTitles||[]).join(' ')),type:'meta'});
     }
   });
 
@@ -4579,55 +4606,144 @@ function buildKnowledgeIndex(){
   return kbIndex;
 }
 
-function retrieveContext(query,topK=6){
+function escapeReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+
+function retrieveContext(query,topK=7){
   const {chunks,vocabs}=buildKnowledgeIndex();
   const nq=normalizeVi(query);
-  const tokens=nq.split(' ').filter(t=>t.length>=2);
+  const allTokens=nq.split(' ').filter(t=>t.length>=1);
+  const tokens=meaningfulTokens(nq);
+  const queryHasSingleLetterAOrAn=/\b(a va an|a an|mao tu a|an apple)\b/.test(nq);
+  const askedUnitMatch=nq.match(/\bunit\s+(\d+)\b/);
+  const askedUnit=askedUnitMatch?Number(askedUnitMatch[1]):null;
   const curUnit=(document.getElementById('view-day')?.classList.contains('active'))?state.currentDay:null;
 
-  // Intent hints
-  const wantsQuiz=/cau |dap an|quiz|giai thich|chon |tai sao/.test(nq);
-  const wantsVocab=/tu vung|nghia la|phien am|ipa|doc la|phat am/.test(nq);
-  const wantsSummary=/tom tat|tong hop|cong thuc|dau hieu|unit nay|bai nay/.test(nq);
+  const wantsQuiz=/\b(cau|dap an|quiz|giai thich|chon|tai sao|practice)\b/.test(nq);
+  const wantsVocab=/\b(tu vung|nghia|phien am|ipa|doc|phat am|tieng anh la)\b/.test(nq);
+  const wantsSummary=/\b(tom tat|tong hop|cong thuc|dau hieu|unit nay|bai nay|so sanh|phan biet)\b/.test(nq);
 
-  // Check exact vocab hits
-  const vocabHits=vocabs.filter(v=>{
-    const vn=normalizeVi(v.en);
-    return nq.includes(vn)||(vn.length>=3&&tokens.includes(vn));
-  }).slice(0,8);
+  // Word-boundary match EN -> VI and scored phrase match VI -> EN (eliminate substring false positives)
+  const nqForVi=nq.replace(/\b(tieng anh|nghia|la gi|nhu the nao|phien am|doc la|phat am)\b/g,' ').replace(/\s+/g,' ').trim();
+  const vocabScored=[];
+  const seenVocab=new Set();
+  for(const v of vocabs){
+    const key=v.enNorm+'|'+v.unitId;
+    if(seenVocab.has(key))continue;
+    let vScore=0;
+    if(v.enNorm){
+      if(v.enNorm.includes(' ')){
+        if(new RegExp(`(?:^|\\s)${escapeReg(v.enNorm)}(?:\\s|$)`).test(nq))vScore=v.enNorm.length+20;
+      } else if(v.enNorm.length>=2&&allTokens.includes(v.enNorm)){
+        vScore=v.enNorm.length+15;
+      }
+    }
+    if(vScore===0&&wantsVocab&&v.vi&&nqForVi){
+      const viParts=v.vi.split(/[\/,;]+/).map(x=>normalizeVi(x)).filter(x=>x.length>=3);
+      for(const p of viParts){
+        if(new RegExp(`(?:^|\\s)${escapeReg(p)}(?:\\s|$)`).test(nqForVi)){
+          vScore=Math.max(vScore,p.length);
+        }
+      }
+    }
+    if(vScore>0){seenVocab.add(key);vocabScored.push({v,score:vScore});}
+  }
+  vocabScored.sort((a,b)=>b.score-a.score);
+  const vocabHits=vocabScored.slice(0,8).map(x=>x.v);
+
+  const bigrams=[];
+  for(let i=0;i<tokens.length-1;i++){
+    const bg=tokens[i]+' '+tokens[i+1];
+    if(bg.length>=5)bigrams.push(bg);
+  }
 
   const scored=chunks.map(c=>{
     let sc=0;
-    if(curUnit&&c.unitId===curUnit){
-      sc+=wantsSummary?18:6;
+    if(askedUnit&&c.unitId===askedUnit){
+      sc+=(c.type==='meta'||c.type==='overview'?12:5);
+    } else if(curUnit&&c.unitId===curUnit){
+      sc+=wantsSummary?16:5;
       if(c.type==='overview')sc+=10;
     }
-    if(nq.length>=4&&c.norm.includes(nq))sc+=25;
-    tokens.forEach(t=>{
-      if(c.norm.includes(t))sc+=(t.length>=4?3:1.5);
+    if(nq.length>=5&&c.norm.includes(nq))sc+=28;
+    if(nq.length>=5&&c.titleNorm.includes(nq))sc+=32;
+
+    let enHits=0;
+    const hNorm=c.headingNorm||c.titleNorm;
+    if(nq.length>=5&&hNorm.includes(nq))sc+=35;
+    bigrams.forEach(bg=>{
+      if(hNorm.includes(bg))sc+=30;
+      else if(c.norm.includes(bg))sc+=8;
     });
-    if(wantsQuiz&&c.type==='quiz')sc+=4;
-    if(!wantsQuiz&&c.type==='quiz'&&sc>0)sc-=1.5;
-    if(wantsSummary&&c.type==='overview')sc+=5;
-    if(wantsVocab&&c.id.includes('-1'))sc+=2;
+    tokens.forEach(t=>{
+      const inHead=t!=='tu'&&new RegExp(`(?:^|\\s)${escapeReg(t)}(?:\\s|$)`).test(hNorm);
+      const inUnitTitle=t!=='tu'&&new RegExp(`(?:^|\\s)${escapeReg(t)}(?:\\s|$)`).test(c.titleNorm);
+      const inBody=t.length<=3?new RegExp(`(?:^|\\s)${escapeReg(t)}(?:\\s|$)`).test(c.norm):c.norm.includes(t);
+      if(inHead)sc+=(t.length>=4?14:7);
+      else if(inUnitTitle)sc+=(t.length>=4?4:2);
+      if(inBody){
+        sc+=(t.length>=4?3:1.5);
+        if(/^[a-z]{3,}$/.test(t))enHits++;
+      }
+    });
+    if(enHits>=1)sc+=enHits*4;
+    if(queryHasSingleLetterAOrAn&&hNorm.includes('mao tu'))sc+=35;
+    if(/\bving\b/.test(nq)&&hNorm.includes('tiep dien'))sc+=18;
+    if(wantsQuiz&&(c.type==='quiz'||c.type==='practice'))sc+=3;
+    if(!wantsQuiz&&c.type==='quiz'&&enHits===0)sc-=3;
+    if(wantsSummary&&c.type==='overview')sc+=7;
+    if(wantsVocab&&hNorm.includes('common'))sc+=6;
     return {chunk:c,score:sc};
-  }).filter(x=>x.score>2).sort((a,b)=>b.score-a.score);
+  }).filter(x=>x.score>3).sort((a,b)=>b.score-a.score);
 
   const picked=[];
-  const seenUnits=new Set();
   for(const item of scored){
     if(picked.length>=topK)break;
     picked.push(item.chunk);
-    seenUnits.add(item.chunk.unitId);
   }
   if(picked.length===0&&curUnit){
     chunks.filter(c=>c.unitId===curUnit).slice(0,topK).forEach(c=>picked.push(c));
   }
-  return {chunks:picked,vocabHits,curUnit};
+  return {chunks:picked,vocabHits,curUnit,topScore:scored[0]?scored[0].score:0};
 }
 
-function answerOffline(query){
-  const {chunks,vocabHits,curUnit}=retrieveContext(query,5);
+function extractFocusedSnippet(text,query,maxLen=680){
+  if(!text||text.length<=maxLen)return text||'';
+  const qTokens=meaningfulTokens(normalizeVi(query)).filter(t=>t.length>=2);
+  if(qTokens.length){
+    const lines=text.split('\n');
+    let bestIdx=0,bestScore=0;
+    for(let i=0;i<lines.length;i++){
+      const ln=normalizeVi(lines[i]);
+      if(!ln)continue;
+      let sc=0;
+      for(const t of qTokens){
+        if(t.length<=3){
+          if(new RegExp(`(?:^|\\s)${escapeReg(t)}(?:\\s|$)`).test(ln))sc+=t.length;
+        } else if(ln.includes(t)){
+          sc+=t.length*2;
+        }
+      }
+      if(sc>bestScore){bestScore=sc;bestIdx=i;}
+    }
+    if(bestScore>0&&bestIdx>1){
+      const start=Math.max(0,bestIdx-1);
+      let slice='',endIdx=start;
+      for(let i=start;i<lines.length;i++){
+        const next=(slice?slice+'\n':'')+lines[i];
+        if(next.length>maxLen&&slice.length>80)break;
+        slice=next;
+        endIdx=i+1;
+        if(slice.length>=maxLen)break;
+      }
+      if(slice.length>maxLen)slice=slice.slice(0,maxLen).replace(/\s+\S*$/,'')+'...';
+      return (start>0?'...\n':'')+slice.trim()+(endIdx<lines.length&&!slice.endsWith('...')?'\n...':'');
+    }
+  }
+  return text.slice(0,maxLen).replace(/\s+\S*$/,'')+'...';
+}
+
+function answerOffline(query,preCtx){
+  const {chunks,vocabHits,curUnit}=preCtx||retrieveContext(query,6);
   let out='';
   const sources=[];
 
@@ -4641,13 +4757,13 @@ function answerOffline(query){
   }
 
   if(chunks.length>0){
-    chunks.slice(0,3).forEach((c,idx)=>{
-      const snippet=c.text.length>520?c.text.slice(0,520).replace(/\s+\S*$/,'')+'...':c.text;
-      out+=`${idx===0?'**':'• **'}${c.title}:**\n${snippet}\n\n`;
+    chunks.slice(0,3).forEach((c)=>{
+      const snippet=extractFocusedSnippet(c.text,query,680);
+      out+=`**${c.title}:**\n${snippet}\n\n`;
       if(!sources.some(s=>s.unitId===c.unitId))sources.push({unitId:c.unitId,label:`Unit ${c.unitId}`});
     });
   } else {
-    out='Chưa tìm thấy mục khớp trực tiếp với câu hỏi trong giáo trình 48 ngày (22 Units).\n- Bạn thử hỏi theo tên thì/chủ điểm cụ thể hơn (ví dụ: *Hiện tại hoàn thành*, *Câu điều kiện loại 2*, *in on at*, *bất quy tắc*) hoặc mở một Unit rồi bấm **Tóm tắt Unit này**.';
+    out='Không tìm thấy nội dung khớp trong tài liệu 48 ngày (22 Units).\n- Lưu ý: giáo trình cô Mai Phương tập trung vào To Be, Hiện tại (Đơn/Tiếp diễn/Hoàn thành), Quá khứ (Đơn/Tiếp diễn), Tương lai (Đơn/Hoàn thành), Từ loại, Khuyết thiếu, Liên từ và Câu điều kiện 1–2–3.\n- Thử hỏi ngắn gọn hơn (VD: *Hiện tại hoàn thành*, *Câu điều kiện loại 2*, *in on at*) hoặc mở một Unit rồi bấm **Tóm tắt nhanh Unit này**.';
     if(curUnit)sources.push({unitId:curUnit,label:`Unit ${curUnit}`});
   }
   return {text:out.trim(),sources};
@@ -4655,8 +4771,9 @@ function answerOffline(query){
 
 async function askGemini(query,ctx){
   const apiKey=localStorage.getItem('eng48_gemini_key')||'';
-  const model=localStorage.getItem('eng48_gemini_model')||'gemini-2.5-flash';
-  const ctxText=ctx.chunks.map(c=>`[${c.title}]\n${c.text.slice(0,1800)}`).join('\n\n---\n\n');
+  const selectedModel=localStorage.getItem('eng48_gemini_model')||'gemini-3.5-flash-lite';
+  const fallbackQueue=[selectedModel,'gemini-3.5-flash-lite','gemini-flash-lite-latest'].filter((v,i,a)=>a.indexOf(v)===i);
+  const ctxText=ctx.chunks.map(c=>`[${c.title}]\n${c.text.slice(0,2600)}`).join('\n\n---\n\n');
   const vocabText=ctx.vocabHits.length?('\n\nTừ vựng khớp:\n'+ctx.vocabHits.map(v=>`- ${v.en} ${v.ipa}: ${v.vi} (Unit ${v.unitId})`).join('\n')):'';
   const unitInfo=ctx.curUnit?getUnit(ctx.curUnit):null;
   const activeCtx=unitInfo?`Người học đang mở: Unit ${unitInfo.d} — ${unitInfo.title} (${formatSrcDays(unitInfo.srcDays)}).`:'Người học đang ở Dashboard.';
@@ -4664,7 +4781,7 @@ async function askGemini(query,ctx){
   const systemText=`Bạn là Trợ lý Học tập AI cho khóa "48 Ngày Lấy Gốc Tiếng Anh Toàn Diện" của cô Vũ Mai Phương.
 QUY TẮC BẮT BUỘC:
 1. Chỉ trả lời bám sát vào tài liệu giáo trình được cung cấp bên dưới. Tuyệt đối không bịa thêm quy tắc hay ví dụ mâu thuẫn với tài liệu.
-2. Trả lời bằng tiếng Việt rõ ràng, súc tích, dễ hiểu, trình bày như ChatGPT/Gemini (gạch đầu dòng, in đậm từ khoá, dùng code block hoặc \`...\` cho công thức/ví dụ tiếng Anh). Không dùng emoji.
+2. Trả lời bằng tiếng Việt rõ ràng, súc tích, dễ hiểu, trình bày như ChatGPT/Gemini (gạch đầu dòng, in đậm từ khoá, dùng \`...\` cho công thức/ví dụ tiếng Anh). Không dùng emoji.
 3. Khi trích dẫn kiến thức, luôn ghi rõ thuộc Unit/Day nào. Nếu câu hỏi nằm ngoài tài liệu cung cấp, nói rõ phần nào không có trong giáo trình cô Mai Phương rồi mới giải đáp ngắn gọn nếu cần.
 
 ${activeCtx}
@@ -4677,49 +4794,75 @@ ${ctxText||'(Không có đoạn trích trực tiếp)'}${vocabText}`;
     parts:[{text:m.raw}]
   }));
 
-  const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({
-      systemInstruction:{parts:[{text:systemText}]},
-      contents:[...recentTurns,{role:'user',parts:[{text:query}]}],
-      generationConfig:{temperature:0.3,maxOutputTokens:900}
-    })
-  });
-  const data=await res.json();
-  if(!res.ok||!data.candidates||!data.candidates.length){
-    throw new Error(data.error?.message||`HTTP ${res.status}`);
+  let lastErr=null;
+  for(const model of fallbackQueue){
+    const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+    const timer=ctrl?setTimeout(()=>ctrl.abort(),18000):null;
+    try{
+      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        signal:ctrl?ctrl.signal:undefined,
+        body:JSON.stringify({
+          systemInstruction:{parts:[{text:systemText}]},
+          contents:[...recentTurns,{role:'user',parts:[{text:query}]}],
+          generationConfig:{temperature:0.25,maxOutputTokens:1500}
+        })
+      });
+      if(timer)clearTimeout(timer);
+      const data=await res.json();
+      if(!res.ok||!data.candidates||!data.candidates.length){
+        throw new Error(data.error?.message||`HTTP ${res.status}`);
+      }
+      const reply=data.candidates[0].content?.parts?.map(p=>p.text||'').join('')||'Không nhận được phản hồi.';
+      const sources=[];
+      ctx.chunks.slice(0,3).forEach(c=>{
+        if(!sources.some(s=>s.unitId===c.unitId))sources.push({unitId:c.unitId,label:`Unit ${c.unitId}`});
+      });
+      return {text:reply.trim(),sources};
+    }catch(err){
+      if(timer)clearTimeout(timer);
+      lastErr=err;
+    }
   }
-  const reply=data.candidates[0].content?.parts?.map(p=>p.text||'').join('')||'Không nhận được phản hồi.';
-  const sources=[];
-  ctx.chunks.slice(0,3).forEach(c=>{
-    if(!sources.some(s=>s.unitId===c.unitId))sources.push({unitId:c.unitId,label:`Unit ${c.unitId}`});
-  });
-  return {text:reply.trim(),sources};
+  throw lastErr||new Error('Không kết nối được Gemini API');
 }
 
 function renderChatMarkdown(text){
-  const lines=esc(text).split('\n');
-  let html='',inList=false;
+  const rawLines=esc(text).split('\n');
+  let html='',listType=null,inCode=false,codeBuf=[];
   const inline=s=>s
     .replace(/`([^`]+)`/g,'<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g,'<em>$1</em>');
-  lines.forEach(line=>{
+  const closeList=()=>{if(listType){html+=`</${listType}>`;listType=null;}};
+
+  rawLines.forEach(line=>{
     const trimmed=line.trim();
-    if(!trimmed){
-      if(inList){html+='</ul>';inList=false;}
+    if(trimmed.startsWith('```')){
+      closeList();
+      if(!inCode){inCode=true;codeBuf=[];}
+      else{html+=`<pre>${codeBuf.join('\n')}</pre>`;inCode=false;codeBuf=[];}
       return;
     }
-    if(/^[-•*]\s+/.test(trimmed)){
-      if(!inList){html+='<ul>';inList=true;}
+    if(inCode){codeBuf.push(line);return;}
+    if(!trimmed){closeList();return;}
+    if(/^#{1,4}\s+/.test(trimmed)){
+      closeList();
+      html+=`<h4>${inline(trimmed.replace(/^#{1,4}\s+/,''))}</h4>`;
+    } else if(/^[-•*]\s+/.test(trimmed)){
+      if(listType!=='ul'){closeList();html+='<ul>';listType='ul';}
       html+=`<li>${inline(trimmed.replace(/^[-•*]\s+/,''))}</li>`;
+    } else if(/^\d+\.\s+/.test(trimmed)){
+      if(listType!=='ol'){closeList();html+='<ol>';listType='ol';}
+      html+=`<li>${inline(trimmed.replace(/^\d+\.\s+/,''))}</li>`;
     } else {
-      if(inList){html+='</ul>';inList=false;}
+      closeList();
       html+=`<p>${inline(trimmed)}</p>`;
     }
   });
-  if(inList)html+='</ul>';
+  if(inCode)html+=`<pre>${codeBuf.join('\n')}</pre>`;
+  closeList();
   return html||'<p></p>';
 }
 
@@ -4774,7 +4917,11 @@ function updateChatContext(){
 
 function initChatUI(){
   const savedKey=localStorage.getItem('eng48_gemini_key')||'';
-  const savedModel=localStorage.getItem('eng48_gemini_model')||'gemini-2.5-flash';
+  let savedModel=localStorage.getItem('eng48_gemini_model')||'gemini-3.5-flash-lite';
+  if(savedModel==='gemini-2.5-flash'||savedModel==='gemini-2.0-flash'){
+    savedModel='gemini-3.5-flash-lite';
+    localStorage.setItem('eng48_gemini_model',savedModel);
+  }
   const ki=document.getElementById('ai-key-input');
   const ms=document.getElementById('ai-model-select');
   if(ki&&savedKey)ki.value=savedKey;
@@ -4847,17 +4994,21 @@ async function sendChatMsg(){
   if(sendBtn)sendBtn.disabled=true;
 
   const typingEl=appendChatMessage('bot','',[],true);
-  const ctx=retrieveContext(q,6);
+  let ctx=retrieveContext(q,6);
+  if((!ctx.chunks.length||ctx.topScore<12)&&!ctx.vocabHits.length&&chatHistory.length>=2){
+    const prevUser=[...chatHistory].reverse().find(m=>m.role==='user');
+    if(prevUser)ctx=retrieveContext(q+' '+prevUser.raw,6);
+  }
   const hasKey=Boolean(localStorage.getItem('eng48_gemini_key'));
   let result;
   try{
     if(hasKey){
       result=await askGemini(q,ctx);
     } else {
-      result=answerOffline(q);
+      result=answerOffline(q,ctx);
     }
   }catch(err){
-    const fallback=answerOffline(q);
+    const fallback=answerOffline(q,ctx);
     result={text:`*Không kết nối được Gemini (${err.message}). Đang trả lời từ tài liệu trên web:*\n\n`+fallback.text,sources:fallback.sources};
   }
   if(typingEl)typingEl.remove();
