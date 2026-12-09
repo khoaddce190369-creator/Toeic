@@ -7,17 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f1f5f9;--card:#fff;--input-bg:#f8fafc;
+  --bg:#f4f7fb;--card:#fff;--input-bg:#f8fafc;
   --h-from:#1e3a5f;--h-to:#0f2744;
   --accent:#2563eb;--accent-h:#1d4ed8;--accent-navy:#1e3a5f;
   --txt:#1e293b;--txt-sub:#64748b;--txt-muted:#94a3b8;--txt-light:#f1f5f9;
   --border:#e2e8f0;--border-h:#cbd5e1;
   --ok:#16a34a;--warn:#f59e0b;--neu:#6b7280;--err:#dc2626;
-  --sh-sm:0 1px 3px rgba(30,58,95,.06);
-  --sh-md:0 4px 16px rgba(30,58,95,.08);
-  --sh-lg:0 12px 40px rgba(30,58,95,.12);
-  --sh-hover:0 8px 30px rgba(30,58,95,.12);
-  --r:10px;--r-sm:6px;--r-lg:14px;
+  --sh-sm:0 1px 3px rgba(15,39,68,.06),0 1px 2px rgba(15,39,68,.04);
+  --sh-md:0 4px 16px rgba(15,39,68,.08);
+  --sh-lg:0 12px 40px rgba(15,39,68,.12);
+  --sh-hover:0 10px 28px rgba(37,99,235,.10),0 2px 8px rgba(15,39,68,.05);
+  --r:12px;--r-sm:8px;--r-lg:16px;
 }
 html{-webkit-text-size-adjust:100%;box-sizing:border-box}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -78,17 +78,22 @@ img{max-width:100%;height:auto}
 /* ── DAY GRID ── */
 .days-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
 .day-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
-  padding:20px;box-shadow:var(--sh-sm);cursor:pointer;
-  transition:.25s cubic-bezier(.16,1,.3,1);
-  animation:fadeUp .4s ease both}
-.day-card:hover{transform:translateY(-2px);box-shadow:var(--sh-hover);border-color:var(--border-h)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.dc-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
-.dc-num{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--h-from),var(--h-to));
-  color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.dc-info{flex:1}
-.dc-title{font-size:14px;font-weight:700;color:var(--txt);line-height:1.3;margin-bottom:4px}
-.dc-meta{display:flex;align-items:center;gap:8px}
+  padding:18px 20px;box-shadow:var(--sh-sm);cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease;
+  animation:fadeUp .35s ease both}
+.day-card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);border-color:#93c5fd}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.dc-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.dc-num{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--h-from),var(--accent));
+  color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 2px 6px rgba(37,99,235,.22)}
+.dc-info{flex:1;min-width:0}
+.dc-title{font-size:14.5px;font-weight:700;color:var(--txt);line-height:1.35;margin-bottom:5px;letter-spacing:-.01em}
+.dc-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dc-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:100px;font-size:11px;font-weight:600;background:#f1f5f9;color:var(--txt-sub);border:1px solid var(--border)}
+.dc-chip.native{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.dc-chip.audio{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.dc-chip .ico{width:11px;height:11px}
 .badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px}
 .badge-grammar{background:#dbeafe;color:#1d4ed8}
 .badge-listening{background:#d1fae5;color:#065f46}
@@ -98,10 +103,10 @@ img{max-width:100%;height:auto}
 .badge-done{background:#dcfce7;color:var(--ok)}
 .badge-progress{background:#fef9c3;color:#a16207}
 .badge-pending{background:#f1f5f9;color:var(--neu)}
-.dc-score{font-size:12px;font-weight:700;margin-left:auto}
-.dc-score.high{color:var(--ok)}
-.dc-score.mid{color:var(--warn)}
-.dc-score.low{color:var(--err)}
+.dc-score{font-size:12px;font-weight:800;margin-left:auto;padding:3px 9px;border-radius:100px;flex-shrink:0}
+.dc-score.high{color:#15803d;background:#dcfce7}
+.dc-score.mid{color:#a16207;background:#fef9c3}
+.dc-score.low{color:#b91c1c;background:#fee2e2}
 .progress-bar{height:5px;background:#f1f5f9;border-radius:100px;overflow:hidden;margin:10px 0 14px}
 .progress-fill{height:100%;border-radius:100px;transition:width .6s cubic-bezier(.16,1,.3,1)}
 .pb-blue{background:var(--accent)}
@@ -363,7 +368,8 @@ img{max-width:100%;height:auto}
   .tab{padding:9px 14px;font-size:13px}
 
   /* Native Lesson Content */
-  .lc-section{padding:20px 16px;margin-bottom:16px}
+  .lc-section,.lc-overview{padding:20px 16px;margin-bottom:16px}
+  .quiz-parts-grid{grid-template-columns:1fr}
   .lc-section-num{top:14px;right:14px;width:32px;height:32px;font-size:12px}
   .lc-h2{font-size:18px;padding-right:40px;margin-bottom:16px;padding-bottom:10px}
   .lc-h3{font-size:15px;margin:18px 0 10px}
@@ -555,26 +561,29 @@ img{max-width:100%;height:auto}
 }
 
 /* ── TRACKER BAR (QUICK STATUS & PROGRESS) ── */
-.tracker-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
-  padding:16px 20px;margin-bottom:20px;box-shadow:var(--sh-sm)}
-.tb-main{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-.tb-title{font-size:18px;font-weight:800;color:var(--h-from);letter-spacing:-.3px}
+.tracker-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:20px 24px;margin-bottom:22px;box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+.tracker-bar::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--h-from),var(--accent),var(--ok))}
+.tb-main{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.tb-title{font-size:19px;font-weight:800;color:var(--h-from);letter-spacing:-.35px}
 .tb-subtitle{font-size:12px;color:var(--txt-sub);margin-top:2px}
 .tb-stats-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tb-stats-pill{display:inline-flex;align-items:center;gap:8px;background:var(--input-bg);
   border:1px solid var(--border);padding:6px 14px;border-radius:100px;font-size:13px;font-weight:700;color:var(--txt)}
 .tb-stat-num{color:var(--accent);font-size:16px}
 .tb-stat-pct{background:var(--ok);color:#fff;padding:2px 8px;border-radius:100px;font-size:11px}
-.tb-actions{display:flex;gap:6px}
+.tb-actions{display:flex;gap:6px;flex-wrap:wrap}
 .tb-progress-track{height:8px;background:var(--input-bg);border-radius:100px;overflow:hidden;
   margin-bottom:14px;border:1px solid var(--border)}
 .tb-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));
   border-radius:100px;transition:width .5s cubic-bezier(.16,1,.3,1)}
 .tb-filters{display:flex;gap:8px;flex-wrap:wrap}
 .tb-filter-btn{background:var(--input-bg);border:1px solid var(--border);color:var(--txt-sub);
-  padding:6px 14px;border-radius:var(--r-sm);font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s}
-.tb-filter-btn:hover{border-color:var(--border-h);color:var(--txt)}
-.tb-filter-btn.active{background:var(--h-from);border-color:var(--h-from);color:#fff}
+  padding:6px 14px;border-radius:100px;font-size:12.5px;font-weight:600;cursor:pointer;transition:.15s;
+  display:inline-flex;align-items:center;gap:6px}
+.tb-filter-btn:hover{border-color:#93c5fd;color:var(--txt);background:#fff}
+.tb-filter-btn.active{background:var(--h-from);border-color:var(--h-from);color:#fff;box-shadow:0 2px 8px rgba(30,58,95,.2)}
 
 /* ── STATUS TOGGLE BUTTONS & CARDS ── */
 .status-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:100px;
@@ -635,13 +644,14 @@ img{max-width:100%;height:auto}
   text-transform:uppercase;letter-spacing:.5px}
 
 /* Vocab Grid */
-.lc-vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:8px}
+.lc-vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:10px}
 .lc-vocab-item{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--r-sm);
-  padding:10px 14px;display:flex;flex-direction:column;gap:2px;transition:.15s}
-.lc-vocab-item:hover{border-color:var(--accent);background:#eff6ff;transform:translateY(-1px)}
+  padding:11px 14px;display:flex;flex-direction:column;gap:3px;transition:.18s ease}
+.lc-vocab-item:hover{border-color:#93c5fd;background:#eff6ff;transform:translateY(-2px);box-shadow:0 4px 12px rgba(37,99,235,.08)}
 .lc-en{font-size:15px;font-weight:700;color:var(--accent-navy)}
-.lc-vi{font-size:12px;color:var(--txt-sub)}
-.lc-ipa{font-size:11px;color:var(--txt-muted);font-family:'Courier New',monospace}
+.lc-vi{font-size:12.5px;color:var(--txt-sub)}
+.lc-ipa{font-size:11px;color:var(--txt-sub);font-family:'Courier New',monospace;
+  background:rgba(30,58,95,.05);padding:1px 6px;border-radius:4px;align-self:flex-start;margin-top:2px}
 
 /* Tables */
 .lc-table-wrap{overflow-x:auto;margin:10px 0 16px;border-radius:var(--r-sm);border:1px solid var(--border)}
@@ -668,15 +678,15 @@ img{max-width:100%;height:auto}
 .lc-tip-text{flex:1;color:var(--txt)}
 
 /* Formula */
-.lc-formula{background:linear-gradient(135deg,var(--h-from),var(--h-to));color:#fff;
-  padding:14px 20px;border-radius:var(--r-sm);font-size:16px;font-weight:600;
-  text-align:center;margin:12px 0;letter-spacing:.5px;
-  box-shadow:0 4px 12px rgba(30,58,95,.2)}
+.lc-formula{background:linear-gradient(135deg,var(--h-from),#1d4ed8);color:#fff;
+  padding:15px 20px;border-radius:var(--r-sm);font-size:15.5px;font-weight:600;
+  text-align:center;margin:12px 0;letter-spacing:.35px;
+  box-shadow:0 6px 18px rgba(30,58,95,.22)}
 
 /* Examples */
 .lc-examples{margin:10px 0 16px;display:flex;flex-direction:column;gap:6px}
-.lc-example{display:flex;align-items:baseline;gap:12px;padding:8px 14px;
-  background:var(--input-bg);border-radius:var(--r-sm);font-size:14px}
+.lc-example{display:flex;align-items:baseline;gap:12px;padding:9px 14px;
+  background:var(--input-bg);border:1px solid var(--border);border-radius:var(--r-sm);font-size:14px}
 .lc-ex-en{font-weight:600;color:var(--txt);flex:1}
 .lc-ex-vi{font-size:12px;color:var(--txt-muted);font-style:italic;flex-shrink:0}
 .lc-vowel{color:var(--ok);font-weight:700;font-style:normal}
@@ -685,7 +695,7 @@ img{max-width:100%;height:auto}
 /* Summary Cards */
 .lc-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .lc-summary-card{padding:18px 20px;border-radius:var(--r);border:1px solid var(--border)}
-.lc-summary-card h4{font-size:14px;margin-bottom:10px}
+.lc-summary-card h4{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
 .lc-summary-card p{font-size:13px;line-height:1.6;color:var(--txt);margin:0}
 .lc-summary-card.green{background:#f0fdf4;border-color:#bbf7d0}
 .lc-summary-card.green h4{color:#166534}
@@ -694,15 +704,67 @@ img{max-width:100%;height:auto}
 .lc-summary-card.blue{background:#eff6ff;border-color:#bfdbfe}
 .lc-summary-card.blue h4{color:#1e40af}
 
+/* SVG Icons */
+.ico{width:15px;height:15px;flex-shrink:0;display:inline-block;vertical-align:middle}
+.lc-svg{width:16px;height:16px;flex-shrink:0;display:inline-block;vertical-align:middle}
+.lc-rule-icon,.lc-tip-icon{display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;margin-top:1px}
+.lc-rule-icon .lc-svg{width:20px;height:20px;color:var(--accent)}
+.lc-tip-icon .lc-svg{width:20px;height:20px;color:var(--warn)}
+
+/* Overview & Part Switcher (Merged Units) */
+.lc-overview{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:24px 28px;margin-bottom:20px;box-shadow:var(--sh-sm)}
+.lc-ov-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--h-from);margin-bottom:16px}
+.lc-ov-title .lc-svg{width:20px;height:20px;color:var(--accent)}
+.part-tabs{display:inline-flex;gap:4px;flex-wrap:wrap;margin-bottom:18px;
+  background:#e2e8f0;padding:4px;border-radius:var(--r)}
+.part-tab{background:transparent;border:none;color:var(--txt-sub);
+  padding:7px 14px;border-radius:var(--r-sm);font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.part-tab:hover{color:var(--txt);background:rgba(255,255,255,.55)}
+.part-tab.active{background:#fff;color:var(--h-from);box-shadow:0 1px 4px rgba(15,39,68,.12)}
+.part-pane{display:none}.part-pane.active{display:block}
+
+/* Quiz Question Pills */
+.q-nav-strip{display:flex;flex-wrap:wrap;gap:5px;padding:12px 32px;background:var(--input-bg);border-bottom:1px solid var(--border)}
+.q-pill{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--card);
+  font-size:11.5px;font-weight:700;color:var(--txt-sub);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.q-pill:hover{border-color:var(--accent);color:var(--accent)}
+.q-pill.cur{background:var(--h-from);border-color:var(--h-from);color:#fff}
+.q-pill.answered{background:#eff6ff;border-color:#93c5fd;color:var(--accent)}
+.q-pill.ok{background:#dcfce7;border-color:#86efac;color:#15803d}
+.q-pill.ng{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+@media(max-width:768px){.q-nav-strip{padding:10px 12px}}
+
+/* IPA Phonemic Chart */
+.lc-ipa-box{border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden;margin:12px 0 16px;background:var(--card)}
+.lc-ipa-head{background:var(--h-from);color:#fff;padding:8px 14px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.lc-ipa-section-lbl{padding:6px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--txt-sub);background:var(--input-bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.lc-ipa-vowels{display:grid;grid-template-columns:4fr 3fr;gap:1px;background:var(--border)}
+.lc-ipa-mono{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.lc-ipa-diph{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.lc-ipa-cons{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:var(--border)}
+.lc-ipa-cell{background:var(--card);padding:6px 4px;text-align:center;display:flex;flex-direction:column;gap:1px;min-width:0}
+.lc-ipa-cell.v{background:#fefce8}.lc-ipa-cell.d{background:#f0fdf4}.lc-ipa-cell.u{background:#eff6ff}.lc-ipa-cell.vo{background:#fdf2f8}
+.lc-ipa-sym{font-size:14px;font-weight:700;color:var(--txt);font-family:'Lucida Sans Unicode','Arial Unicode MS',sans-serif}
+.lc-ipa-word{font-size:10.5px;color:var(--txt-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:768px){.lc-ipa-vowels{grid-template-columns:1fr}.lc-ipa-cons{grid-template-columns:repeat(4,1fr)}}
+
+/* Merged Quiz Cards */
+.quiz-parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:20px}
+.quiz-part-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:18px 20px;box-shadow:var(--sh-sm);display:flex;flex-direction:column;gap:8px}
+.qpc-title{font-size:14px;font-weight:700;color:var(--txt)}
+.qpc-meta{font-size:12px;color:var(--txt-sub);display:flex;align-items:center;justify-content:space-between}
+
 /* Inline Quiz & Quick Check Styles */
 .lc-quiz-group{margin:18px 0;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px}
-.lc-quiz-header{font-size:14px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.lc-quiz-header{font-size:14px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
 .lc-quiz-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);margin-bottom:10px;padding:12px 16px;cursor:pointer;transition:.15s}
 .lc-quiz-item:hover{border-color:var(--accent)}
-.lc-quiz-item summary{font-weight:600;font-size:14px;color:var(--txt);list-style:none;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.lc-quiz-item summary{font-weight:600;font-size:14px;color:var(--txt);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;user-select:none}
 .lc-quiz-item summary::-webkit-details-marker{display:none}
-.lc-quiz-item summary::after{content:'View Answer ▼';font-size:11px;font-weight:700;color:var(--accent);background:#eff6ff;padding:4px 8px;border-radius:4px;border:1px solid #bfdbfe;transition:.2s}
-.lc-quiz-item[open] summary::after{content:'Hide Answer ▲';background:#dcfce7;color:var(--ok);border-color:#bbf7d0}
+.lc-quiz-item summary::after{content:'Answer';font-size:11px;font-weight:700;color:var(--accent);background:#eff6ff;padding:4px 10px;border-radius:4px;border:1px solid #bfdbfe;flex-shrink:0;transition:.2s}
+.lc-quiz-item[open] summary::after{content:'Hide';background:#dcfce7;color:var(--ok);border-color:#bbf7d0}
 .lc-quiz-ans{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:13px;color:var(--txt-sub);line-height:1.6}
 .lc-badge-correct{display:inline-block;background:#dcfce7;color:#166534;font-weight:700;padding:2px 8px;border-radius:4px;font-size:12px;margin-bottom:4px}
 </style>
@@ -713,15 +775,15 @@ img{max-width:100%;height:auto}
 <header class="header">
   <div class="header-inner">
     <div class="header-brand">
-      48 Ngày Lấy Gốc Tiếng Anh Toàn Diện
-      <span>Cô Vũ Mai Phương</span>
+      48-Day English Foundation
+      <span>Quick Review &amp; Practice</span>
     </div>
     <nav class="header-nav">
-      <button class="nav-btn active" onclick="showView('dashboard')">Tổng Quan</button>
-      <button class="nav-btn" onclick="showView('progress')">Tiến Độ</button>
+      <button class="nav-btn active" onclick="showView('dashboard')">Dashboard</button>
+      <button class="nav-btn" onclick="showView('progress')">Progress</button>
     </nav>
     <div class="header-stats">
-      <div class="stat-pill"><span class="sp-num" id="h-done">0</span>/48 Completed</div>
+      <div class="stat-pill"><span class="sp-num" id="h-done">0</span>/<span id="h-total">41</span> Completed</div>
       <div class="stat-pill">Avg Score: <span class="sp-num" id="h-avg">—</span></div>
     </div>
   </div>
@@ -732,35 +794,44 @@ img{max-width:100%;height:auto}
   <!-- DASHBOARD VIEW -->
   <div id="view-dashboard" class="view active">
     <div class="stats-grid">
-      <div class="stat-card blue"><div class="sc-num" id="sc-total">48</div><div class="sc-lbl">Total Lessons</div></div>
+      <div class="stat-card blue"><div class="sc-num" id="sc-total">41</div><div class="sc-lbl">Total Units</div></div>
       <div class="stat-card green"><div class="sc-num" id="sc-done">0</div><div class="sc-lbl">Completed</div></div>
       <div class="stat-card amber"><div class="sc-num" id="sc-avg">—</div><div class="sc-lbl">Average Score</div></div>
       <div class="stat-card gray"><div class="sc-num" id="sc-streak">0</div><div class="sc-lbl">Day Streak</div></div>
     </div>
     <div class="toolbar">
-      <div class="toolbar-title">Chương Trình Học</div>
-      <button class="filter-btn active" onclick="filterDays('all',this)">Tất Cả</button>
-      <button class="filter-btn" onclick="filterDays('grammar',this)"><span class="filter-dot" style="color:#2563eb"></span>Ngữ Pháp</button>
-      <button class="filter-btn" onclick="filterDays('listening',this)"><span class="filter-dot" style="color:#065f46"></span>Luyện Nghe</button>
-      <button class="filter-btn" onclick="filterDays('phonetics',this)"><span class="filter-dot" style="color:#9d174d"></span>Ngữ Âm</button>
-      <button class="filter-btn" onclick="filterDays('skills',this)"><span class="filter-dot" style="color:#5b21b6"></span>Kỹ Năng</button>
-      <button class="filter-btn" onclick="filterDays('conv',this)"><span class="filter-dot" style="color:#c2410c"></span>Giao Tiếp</button>
+      <div class="toolbar-title">Course Units</div>
+      <button class="filter-btn active" onclick="filterDays('all',this)">All</button>
+      <button class="filter-btn" onclick="filterDays('grammar',this)"><span class="filter-dot" style="color:#2563eb"></span>Grammar</button>
+      <button class="filter-btn" onclick="filterDays('listening',this)"><span class="filter-dot" style="color:#065f46"></span>Listening</button>
+      <button class="filter-btn" onclick="filterDays('phonetics',this)"><span class="filter-dot" style="color:#9d174d"></span>Pronunciation</button>
+      <button class="filter-btn" onclick="filterDays('skills',this)"><span class="filter-dot" style="color:#5b21b6"></span>Skills</button>
+      <button class="filter-btn" onclick="filterDays('conv',this)"><span class="filter-dot" style="color:#c2410c"></span>Speaking</button>
     </div>
-    <!-- TIẾN ĐỘ & TRẠNG THÁI HỌC TẬP (FRONTEND STORAGE) -->
+    <!-- STUDY PROGRESS TRACKER -->
     <div class="tracker-bar" id="tracker-bar">
       <div class="tb-main">
         <div class="tb-title-wrap">
-          <div class="tb-title">Tiến Độ Học Tập 48 Ngày</div>
-          <div class="tb-subtitle">Lưu trữ trên trình duyệt • Nhấn vào huy hiệu trạng thái trên mỗi ngày để chuyển đổi</div>
+          <div class="tb-title">Study Progress</div>
         </div>
         <div class="tb-stats-wrap">
           <div class="tb-stats-pill">
-            <span class="tb-stat-num" id="tb-done-count">0</span>/48 hoàn thành
+            <span class="tb-stat-num" id="tb-done-count">0</span>/<span id="tb-total-count">41</span> completed
             <span class="tb-stat-pct" id="tb-pct-badge">0%</span>
           </div>
           <div class="tb-actions">
-            <button class="btn btn-sm btn-secondary" onclick="exportData()" title="Xuất dữ liệu tiến độ ra file JSON">📥 Sao lưu</button>
-            <button class="btn btn-sm btn-secondary" onclick="importData()" title="Khôi phục tiến độ từ file JSON">📤 Khôi phục</button>
+            <button class="btn btn-sm btn-secondary" onclick="showView('progress')" title="Overview &amp; Progress">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Stats
+            </button>
+            <button class="btn btn-sm btn-secondary" onclick="exportData()" title="Export progress JSON">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Backup
+            </button>
+            <button class="btn btn-sm btn-secondary" onclick="importData()" title="Import progress JSON">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Restore
+            </button>
           </div>
         </div>
       </div>
@@ -768,18 +839,27 @@ img{max-width:100%;height:auto}
         <div class="tb-progress-fill" id="tb-progress-bar" style="width:0%"></div>
       </div>
       <div class="tb-filters">
-        <button class="tb-filter-btn active" data-filter="all" onclick="filterProgress('all', this)">Tất cả (48)</button>
-        <button class="tb-filter-btn" data-filter="done" onclick="filterProgress('done', this)">✓ Đã hoàn thành (<span id="tb-filter-done">0</span>)</button>
-        <button class="tb-filter-btn" data-filter="pending" onclick="filterProgress('pending', this)">○ Chưa hoàn thành (<span id="tb-filter-pending">48</span>)</button>
+        <button class="tb-filter-btn active" data-filter="all" onclick="filterProgress('all', this)">All (<span id="tb-filter-all">41</span>)</button>
+        <button class="tb-filter-btn" data-filter="done" onclick="filterProgress('done', this)">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Completed (<span id="tb-filter-done">0</span>)
+        </button>
+        <button class="tb-filter-btn" data-filter="pending" onclick="filterProgress('pending', this)">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
+          Pending (<span id="tb-filter-pending">41</span>)
+        </button>
       </div>
     </div>
     <div class="days-grid" id="days-grid"></div>
   </div>
 
-  <!-- DAY DETAIL VIEW -->
+  <!-- UNIT DETAIL VIEW -->
   <div id="view-day" class="view">
     <div class="detail-header">
-      <button class="back-btn" onclick="showView('dashboard')">← Quay Lại</button>
+      <button class="back-btn" onclick="showView('dashboard')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back
+      </button>
       <div style="flex:1;min-width:0">
         <div class="detail-title" id="day-title"></div>
         <div class="detail-sub" id="day-sub"></div>
@@ -793,12 +873,16 @@ img{max-width:100%;height:auto}
 
   <!-- PROGRESS VIEW -->
   <div id="view-progress" class="view">
-    <div class="toolbar" style="margin-bottom:20px">
-      <div class="toolbar-title">Tiến Độ Học Tập</div>
-      <button class="btn btn-danger btn-sm" onclick="if(confirm('Xoa toan bo du lieu?'))resetAll()">Dat Lai</button>
+    <div class="detail-header" style="margin-bottom:20px">
+      <button class="back-btn" onclick="showView('dashboard')">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back
+      </button>
+      <div class="tb-title" style="margin-right:auto">Study Progress</div>
+      <button class="btn btn-danger btn-sm" onclick="if(confirm('Reset all study progress?'))resetAll()">Reset All</button>
     </div>
     <div class="progress-overview">
-      <div class="stat-card blue"><div class="sc-num" id="p-total">48</div><div class="sc-lbl">Total Lessons</div></div>
+      <div class="stat-card blue"><div class="sc-num" id="p-total">41</div><div class="sc-lbl">Total Units</div></div>
       <div class="stat-card green"><div class="sc-num" id="p-done">0</div><div class="sc-lbl">Completed</div></div>
       <div class="stat-card amber"><div class="sc-num" id="p-avg">—</div><div class="sc-lbl">Average Score</div></div>
       <div class="stat-card gray"><div class="sc-num" id="p-streak">0</div><div class="sc-lbl">Streak</div></div>
@@ -808,7 +892,7 @@ img{max-width:100%;height:auto}
       <div class="ob-bar"><div class="ob-fill" id="p-bar" style="width:0%"></div></div>
     </div>
     <div class="days-table">
-      <div class="dt-head"><span>Day</span><span>Topic</span><span>Type</span><span>Score</span><span>Status</span></div>
+      <div class="dt-head"><span>Unit</span><span>Topic</span><span>Type</span><span>Score</span><span>Status</span></div>
       <div id="progress-table"></div>
     </div>
   </div>
@@ -821,60 +905,53 @@ img{max-width:100%;height:auto}
 <script src="lessons.js"></script>
 <script>
 // ═══════════════════════════════════════════════
-// COURSE DATA
+// COURSE DATA (41 Streamlined Units)
 // ═══════════════════════════════════════════════
-const TYPE_LABELS={grammar:'Ngu Phap',listening:'Luyen Nghe',phonetics:'Ngu Am',skills:'Ky Nang',conv:'Giao Tiep'};
+const TYPE_LABELS={grammar:'Grammar',listening:'Listening',phonetics:'Pronunciation',skills:'Skills',conv:'Speaking'};
 const TYPE_BADGE={grammar:'badge-grammar',listening:'badge-listening',phonetics:'badge-phonetics',skills:'badge-skills',conv:'badge-conv'};
 
 const DAYS=[
-  {d:1,title:"The Verb \"To Be\": Affirmative & Negative",type:'grammar'},
-  {d:2,title:"The Verb \"To Be\": Interrogative",type:'grammar'},
-  {d:3,title:"Wh-Questions: \"Who\" & \"What\"",type:'grammar'},
-  {d:4,title:"Wh-Questions: \"Where\" & \"When\"",type:'grammar'},
-  {d:5,title:"Action Verbs in the Present Tense",type:'grammar'},
-  {d:6,title:"Action Verbs: Negative Statements",type:'grammar'},
-  {d:7,title:"Action Verbs: Interrogative Statements",type:'grammar'},
-  {d:8,title:"The Present Simple Tense",type:'grammar'},
-  {d:9,title:"Parts of Speech Overview",type:'grammar'},
-  {d:10,title:"The Present Continuous Tense",type:'grammar'},
-  {d:11,title:"Present Simple vs. Present Continuous",type:'grammar'},
-  {d:12,title:"The Past Simple Tense: Affirmative",type:'grammar'},
-  {d:13,title:"The Past Simple Tense: Negative & Interrogative",type:'grammar'},
-  {d:14,title:"The Past Continuous Tense",type:'grammar'},
-  {d:15,title:"The Present Perfect Tense",type:'grammar'},
-  {d:16,title:"The Future Simple Tense",type:'grammar'},
-  {d:17,title:"The Future Perfect Tense",type:'grammar'},
-  {d:18,title:"Pronunciation: Native Accent Training",type:'phonetics'},
-  {d:19,title:"Pronunciation: Word & Sentence Stress",type:'phonetics'},
-  {d:20,title:"Advanced Wh-Questions",type:'grammar'},
-  {d:21,title:"Listening Comprehension: Numbers & Names",type:'listening',audio:['Bài thi Online- Luyện nghe số và tên_Câu 1-5.mp3','Bài thi Online- Luyện nghe số và tên_Câu 6-11.mp3','Bài thi Online- Luyện nghe số và tên_Câu 12-16.mp3','Bài thi Online- Luyện nghe số và tên_Câu 17-21.mp3','Bài thi Online- Luyện nghe số và tên_Câu 22-26.mp3','Bài thi Online- Luyện nghe số và tên_Câu 27-31.mp3']},
-  {d:22,title:"Modal Verbs",type:'grammar'},
-  {d:23,title:"Coordinating Conjunctions",type:'grammar'},
-  {d:24,title:"Subordinating Conjunctions of Time",type:'grammar'},
-  {d:25,title:"Subordinating Conjunctions of Contrast",type:'grammar'},
-  {d:26,title:"Conditional Sentences: Type I",type:'grammar'},
-  {d:27,title:"Conditional Sentences: Type II",type:'grammar'},
-  {d:28,title:"Conditional Sentences: Type III",type:'grammar'},
-  {d:29,title:"Listening Comprehension: Gap-Filling",type:'listening',audio:['Bài thi online- Luyện nghe điền từ_Câu 1-5.mp3','Bài thi online- Luyện nghe điền từ_Câu 6-10.mp3','Bài thi online- Luyện nghe điền từ_Câu 11-14.mp3','Bài thi online- Luyện nghe điền từ_Câu 15-18.mp3','Bài thi online- Luyện nghe điền từ_Câu 19-21.mp3','Bài thi online- Luyện nghe điền từ_Câu 22-24.mp3']},
-  {d:30,title:"Listening Comprehension: Dictation",type:'listening',audio:['Bài thi online- Luyện nghe chép chính tả_Câu 1-2.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 3-5.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 6-8.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 9-12.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 13-15.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 16-19.mp3']},
-  {d:31,title:"Listening Comprehension: Time",type:'listening',audio:['Bài thi online- Luyện nghe về giờ_Câu 1-5.mp3','Bài thi online- Luyện nghe về giờ_Câu 6-10.mp3','Bài thi online- Luyện nghe về giờ_Câu 11-15.mp3','Bài thi online- Luyện nghe về giờ_Câu 16-18.mp3','Bài thi online- Luyện nghe về giờ_Câu 19-23.mp3']},
-  {d:32,title:"Listening Comprehension: Dates & Months",type:'listening',audio:[]},
-  {d:33,title:"Listening Comprehension: Places & Locations",type:'listening',audio:[]},
-  {d:34,title:"Listening Comprehension: Money & Currencies",type:'listening',audio:[]},
-  {d:35,title:"Reflexive Pronouns",type:'grammar'},
-  {d:36,title:"Sequence of Tenses",type:'grammar'},
-  {d:37,title:"Essential Communication I",type:'conv',audio:['Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 1-2.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 3-5.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 6-11.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 12-13.mp3']},
-  {d:38,title:"Correlative Conjunctions",type:'grammar'},
-  {d:39,title:"Listening Comprehension: Countries & Continents",type:'listening',audio:[]},
-  {d:40,title:"Listening Comprehension: Hobbies & Interests",type:'listening',audio:[]},
-  {d:41,title:"Listening Comprehension: Transportation",type:'listening',audio:[]},
-  {d:42,title:"Listening Comprehension: Sports",type:'listening',audio:[]},
-  {d:43,title:"Listening Comprehension: Occupations",type:'listening',audio:[]},
-  {d:44,title:"Listening Comprehension: Technology",type:'listening',audio:[]},
-  {d:45,title:"Essential Communication II",type:'conv'},
-  {d:46,title:"Academic Skills: Note-Taking",type:'skills',audio:['Bài thi Online- Kỹ năng Note-taking_Câu 1-4.mp3','Bài thi Online- Kỹ năng Note-taking_Câu 5-8.mp3','Bài thi Online- Kỹ năng Note-taking_Câu 9-13.mp3']},
-  {d:47,title:"Academic Skills: Paraphrasing",type:'skills',audio:['Bài thi Online- Kỹ năng paraphrasing_Câu 4-6.mp3','Bài thi Online- Kỹ năng paraphrasing_Câu 10-12.mp3','Bài thi Online- Kỹ năng paraphrasing_Câu 13-17.mp3']},
-  {d:48,title:"Professional Skills: Presentations",type:'skills',audio:['Bài thi Online-Tự tin giới thiệu bản thân và thuyết trình bằng tiếng anh_Câu 1-7.mp3','Bài thi Online-Tự tin giới thiệu bản thân và thuyết trình bằng tiếng anh_Câu 8-15.mp3']}
+  {d:1,srcDays:[1,2],partTitles:['Am / Is / Are & A / An','Plurals, This / That & Questions'],title:"To Be (Am / Is / Are) & Plurals",type:'grammar'},
+  {d:2,srcDays:[3,4],partTitles:['Who & What','Where, When & In / On / At'],title:"Who, What, Where, When & In / On / At",type:'grammar'},
+  {d:3,srcDays:[5,6,7,8],partTitles:['Positive Verbs (V/Vs)','Negative (Don\'t / Doesn\'t)','Questions (Do / Does)','Full Present Simple Review'],title:"Present Simple (Daily Habits & Do / Does)",type:'grammar'},
+  {d:4,srcDays:[9],title:"Word Types: Noun, Adjective & Adverb",type:'grammar'},
+  {d:5,srcDays:[10,11],partTitles:['Present Continuous (V-ing)','Simple vs. Continuous'],title:"Present Continuous & Simple vs. Continuous",type:'grammar'},
+  {d:6,srcDays:[12,13],partTitles:['Past Simple Positive (Was/Were, V-ed)','Past Negative & Questions (Didn\'t / Did)'],title:"Past Simple (Was / Were, V-ed & Did)",type:'grammar'},
+  {d:7,srcDays:[14],title:"Past Continuous (Was / Were + V-ing)",type:'grammar'},
+  {d:8,srcDays:[15],title:"Present Perfect (Have / Has + V3)",type:'grammar'},
+  {d:9,srcDays:[16],title:"Future Simple (Will & Be Going To)",type:'grammar'},
+  {d:10,srcDays:[17],title:"Future Perfect (Will Have + V3)",type:'grammar'},
+  {d:11,srcDays:[18],title:"English Sounds & Pronunciation",type:'phonetics'},
+  {d:12,srcDays:[19],title:"Word & Sentence Stress",type:'phonetics'},
+  {d:13,srcDays:[20],title:"More Question Words (How, Why, Whose)",type:'grammar'},
+  {d:14,srcDays:[21],title:"Listening: Numbers & Names",type:'listening',audio:['Bài thi Online- Luyện nghe số và tên_Câu 1-5.mp3','Bài thi Online- Luyện nghe số và tên_Câu 6-11.mp3','Bài thi Online- Luyện nghe số và tên_Câu 12-16.mp3','Bài thi Online- Luyện nghe số và tên_Câu 17-21.mp3','Bài thi Online- Luyện nghe số và tên_Câu 22-26.mp3','Bài thi Online- Luyện nghe số và tên_Câu 27-31.mp3']},
+  {d:15,srcDays:[22],title:"Modal Verbs (Can, Must, Should)",type:'grammar'},
+  {d:16,srcDays:[23],title:"Linking Words (And, But, Or, So, Because)",type:'grammar'},
+  {d:17,srcDays:[24],title:"Time Words (When, While, Before, After, Until)",type:'grammar'},
+  {d:18,srcDays:[25],title:"Contrast Words (Although, Despite, However)",type:'grammar'},
+  {d:19,srcDays:[26],title:"If Sentences: Type 1 (Real Future)",type:'grammar'},
+  {d:20,srcDays:[27],title:"If Sentences: Type 2 (Unreal Present)",type:'grammar'},
+  {d:21,srcDays:[28],title:"If Sentences: Type 3 (Unreal Past)",type:'grammar'},
+  {d:22,srcDays:[29],title:"Listening: Fill in the Blanks",type:'listening',audio:['Bài thi online- Luyện nghe điền từ_Câu 1-5.mp3','Bài thi online- Luyện nghe điền từ_Câu 6-10.mp3','Bài thi online- Luyện nghe điền từ_Câu 11-14.mp3','Bài thi online- Luyện nghe điền từ_Câu 15-18.mp3','Bài thi online- Luyện nghe điền từ_Câu 19-21.mp3','Bài thi online- Luyện nghe điền từ_Câu 22-24.mp3']},
+  {d:23,srcDays:[30],title:"Listening: Write What You Hear",type:'listening',audio:['Bài thi online- Luyện nghe chép chính tả_Câu 1-2.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 3-5.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 6-8.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 9-12.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 13-15.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 16-19.mp3']},
+  {d:24,srcDays:[31],title:"Listening: Telling the Time",type:'listening',audio:['Bài thi online- Luyện nghe về giờ_Câu 1-5.mp3','Bài thi online- Luyện nghe về giờ_Câu 6-10.mp3','Bài thi online- Luyện nghe về giờ_Câu 11-15.mp3','Bài thi online- Luyện nghe về giờ_Câu 16-18.mp3','Bài thi online- Luyện nghe về giờ_Câu 19-23.mp3']},
+  {d:25,srcDays:[32],title:"Listening: Dates & Months",type:'listening',audio:[]},
+  {d:26,srcDays:[33],title:"Listening: Places & Locations",type:'listening',audio:[]},
+  {d:27,srcDays:[34],title:"Listening: Money & Prices",type:'listening',audio:[]},
+  {d:28,srcDays:[35],title:"Self Pronouns (Myself, Yourself...)",type:'grammar'},
+  {d:29,srcDays:[36],title:"Matching Tenses in a Sentence",type:'grammar'},
+  {d:30,srcDays:[37],title:"Everyday Speaking 1",type:'conv',audio:['Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 1-2.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 3-5.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 6-11.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 12-13.mp3']},
+  {d:31,srcDays:[38],title:"Paired Linking Words (Both...And, Either...Or)",type:'grammar'},
+  {d:32,srcDays:[39],title:"Listening: Countries & Continents",type:'listening',audio:[]},
+  {d:33,srcDays:[40],title:"Listening: Hobbies & Interests",type:'listening',audio:[]},
+  {d:34,srcDays:[41],title:"Listening: Transport & Travel",type:'listening',audio:[]},
+  {d:35,srcDays:[42],title:"Listening: Sports",type:'listening',audio:[]},
+  {d:36,srcDays:[43],title:"Listening: Jobs & Careers",type:'listening',audio:[]},
+  {d:37,srcDays:[44],title:"Listening: Technology",type:'listening',audio:[]},
+  {d:38,srcDays:[45],title:"Everyday Speaking 2",type:'conv'},
+  {d:39,srcDays:[46],title:"Note-Taking Skills",type:'skills',audio:['Bài thi Online- Kỹ năng Note-taking_Câu 1-4.mp3','Bài thi Online- Kỹ năng Note-taking_Câu 5-8.mp3','Bài thi Online- Kỹ năng Note-taking_Câu 9-13.mp3']},
+  {d:40,srcDays:[47],title:"Saying Things Differently (Paraphrasing)",type:'skills',audio:['Bài thi Online- Kỹ năng paraphrasing_Câu 4-6.mp3','Bài thi Online- Kỹ năng paraphrasing_Câu 10-12.mp3','Bài thi Online- Kỹ năng paraphrasing_Câu 13-17.mp3']},
+  {d:41,srcDays:[48],title:"Self-Introduction & Presentations",type:'skills',audio:['Bài thi Online-Tự tin giới thiệu bản thân và thuyết trình bằng tiếng anh_Câu 1-7.mp3','Bài thi Online-Tự tin giới thiệu bản thân và thuyết trình bằng tiếng anh_Câu 8-15.mp3']}
 ];
 
 // Folder names mapping (day number → actual folder name)
@@ -931,12 +1008,12 @@ const FOLDERS={
 
 // Image page counts from conversion metadata
 const PAGE_COUNTS={
-  1:{lesson:6,quiz:1,answer:8},2:{lesson:3,quiz:1,answer:8},3:{lesson:4,quiz:1,answer:9},
-  4:{lesson:3,quiz:1,answer:8},5:{lesson:4,quiz:1,answer:9},6:{lesson:3,quiz:1,answer:8},
-  7:{lesson:3,quiz:1,answer:7},8:{lesson:5,quiz:1,answer:10},9:{lesson:4,quiz:1,answer:7},
-  10:{lesson:3,quiz:1,answer:7},11:{lesson:4,quiz:2,answer:9},12:{lesson:4,quiz:1,answer:8},
-  13:{lesson:3,quiz:1,answer:8},14:{lesson:3,quiz:1,answer:8},15:{lesson:4,quiz:2,answer:9},
-  16:{lesson:3,quiz:1,answer:8},17:{lesson:3,quiz:1,answer:7},18:{lesson:10,quiz:1,answer:7},
+  1:{lesson:6,quiz:1,answer:8},2:{lesson:6,quiz:4,answer:13},3:{lesson:4,quiz:2,answer:11},
+  4:{lesson:5,quiz:2,answer:11},5:{lesson:4,quiz:1,answer:8},6:{lesson:3,quiz:2,answer:9},
+  7:{lesson:3,quiz:2,answer:10},8:{lesson:4,quiz:1,answer:9},9:{lesson:7,quiz:1,answer:8},
+  10:{lesson:4,quiz:1,answer:9},11:{lesson:3,quiz:1,answer:9},12:{lesson:5,quiz:1,answer:9},
+  13:{lesson:4,quiz:2,answer:12},14:{lesson:3,quiz:2,answer:9},15:{lesson:5,quiz:2,answer:11},
+  16:{lesson:4,quiz:2,answer:11},17:{lesson:3,quiz:1,answer:9},18:{lesson:10,quiz:1,answer:7},
   19:{lesson:2,quiz:2,answer:6},20:{lesson:8,quiz:2,answer:11},21:{lesson:3,quiz:1,answer:10},
   22:{lesson:4,quiz:2,answer:8},23:{lesson:4,quiz:2,answer:8},24:{lesson:4,quiz:2,answer:9},
   25:{lesson:3,quiz:2,answer:8},26:{lesson:3,quiz:1,answer:9},27:{lesson:3,quiz:1,answer:9},
@@ -974,18 +1051,18 @@ const QUIZ={
   {q:'Chọn đáp án phù hợp: It _______ a big car. It\'s a small car.',opts:['A. aren\'t','B. am not','C. is not'],ans:2,ex:'It -> is. Phủ định -> is not.'}
 ],
 2:[
-  {q:'Điền danh từ số nhiều: man -> ______',type:'rewrite',ans:'men',ex:'Số nhiều bất quy tắc của man là men.',img:'assets/day02/quiz_p01.jpg',imgScroll:0.25},
-  {q:'Điền danh từ số nhiều: apple -> ______',type:'rewrite',ans:'apples',ex:'apple thêm s -> apples.',img:'assets/day02/quiz_p01.jpg',imgScroll:0.5},
-  {q:'Điền danh từ số nhiều: box -> ______',type:'rewrite',ans:'boxes',ex:'box tận cùng x thêm es -> boxes.',img:'assets/day02/quiz_p01.jpg',imgScroll:0.75},
-  {q:'Điền danh từ số nhiều: picture -> ______',type:'rewrite',ans:'pictures',ex:'picture thêm s -> pictures.',img:'assets/day02/quiz_p01.jpg',imgScroll:1.0},
-  {q:'Điền This/That/These/Those và to be (Dựa vào ngữ cảnh gần/xa số ít/số nhiều): _______ my father. (gần, 1 người)',type:'rewrite',ans:['This is', 'This is '],ex:'1 người, gần -> This is',img:'assets/day02/quiz_p02.jpg',imgScroll:0.25},
-  {q:'Điền This/That/These/Those và to be: _______ my books. (xa, nhiều cuốn)',type:'rewrite',ans:['Those are', 'Those are '],ex:'Nhiều vật, xa -> Those are',img:'assets/day02/quiz_p02.jpg',imgScroll:0.5},
-  {q:'Điền This/That/These/Those và to be: _______ my friend. (xa, 1 người)',type:'rewrite',ans:['That is', 'That is '],ex:'1 người, xa -> That is',img:'assets/day02/quiz_p02.jpg',imgScroll:0.75},
-  {q:'Điền This/That/These/Those và to be: _______ my students. (gần, nhiều người)',type:'rewrite',ans:['These are', 'These are '],ex:'Nhiều người, gần -> These are',img:'assets/day02/quiz_p02.jpg',imgScroll:1.0},
-  {q:'Trả lời ngắn: Are they oranges? -> Yes, _________',type:'rewrite',ans:['they are', 'they are.'],ex:'Yes, they are.',img:'assets/day02/quiz_p03.jpg',imgScroll:0.25},
-  {q:'Trả lời ngắn (phủ định): Are they babies? (Hình ảnh: học sinh lớn) -> _________',type:'rewrite',ans:['No, they aren\'t.', 'No, they aren\'t', 'No, they are not.', 'No, they are not'],ex:'No, they aren\'t.',img:'assets/day02/quiz_p03.jpg',imgScroll:0.5},
-  {q:'Trả lời ngắn (phủ định): Is this a cat? (Hình ảnh: con chó) -> _________',type:'rewrite',ans:['No, it isn\'t.', 'No, it isn\'t', 'No, it is not.', 'No, it is not'],ex:'No, it isn\'t.',img:'assets/day02/quiz_p03.jpg',imgScroll:0.75},
-  {q:'Trả lời ngắn: Is he a doctor? (Hình ảnh: bác sĩ) -> _________',type:'rewrite',ans:['Yes, he is.', 'Yes, he is'],ex:'Yes, he is.',img:'assets/day02/quiz_p03.jpg',imgScroll:1.0},
+  {q:'Điền danh từ số nhiều: man -> ______',type:'rewrite',ans:'men',ex:'Số nhiều bất quy tắc của man là men.'},
+  {q:'Điền danh từ số ít và số nhiều (dạng: số ít - số nhiều, hình ảnh: 1 quả táo -> 4 quả táo): ______ -> ______',type:'rewrite',ans:['apple - apples','Apple - Apples'],ex:'Hình 1 có 1 quả táo (apple), hình 2 có 4 quả táo (apples).'},
+  {q:'Điền danh từ số ít và số nhiều (dạng: số ít - số nhiều, hình ảnh: 1 cái hộp -> 5 cái hộp): ______ -> ______',type:'rewrite',ans:'box - boxes',ex:'Hình 1 có 1 cái hộp (box), hình 2 có 5 cái hộp (boxes).'},
+  {q:'Điền danh từ số ít và số nhiều (dạng: số ít - số nhiều, hình ảnh: 1 bức tranh -> 4 bức tranh): ______ -> ______',type:'rewrite',ans:'picture - pictures',ex:'Hình 1 có 1 bức tranh (picture), hình 2 có 4 bức tranh (pictures).'},
+  {q:'Điền This/That/These/Those và to be: _______ my father. (gần, 1 người)',type:'rewrite',ans:'This is',ex:'1 người, gần -> This is'},
+  {q:'Điền This/That/These/Those và to be: _______ my books. (xa, nhiều cuốn)',type:'rewrite',ans:'Those are',ex:'Nhiều vật, xa -> Those are'},
+  {q:'Điền This/That/These/Those và to be: _______ my friend. (xa, 1 người)',type:'rewrite',ans:'That is',ex:'1 người, xa -> That is'},
+  {q:'Điền This/That/These/Those và to be: _______ my students. (gần, nhiều người)',type:'rewrite',ans:'These are',ex:'Nhiều người, gần -> These are'},
+  {q:'Trả lời ngắn: Are they oranges? (Hình ảnh: những quả cam) -> Yes, _________',type:'rewrite',ans:['they are', 'Yes, they are'],ex:'Yes, they are.'},
+  {q:'Trả lời ngắn: Are they babies? (Hình ảnh: học sinh lớn) -> _________',type:'rewrite',ans:['No, they aren\'t.', 'No, they\'re not.', 'No, they are not.'],ex:'No, they aren\'t.'},
+  {q:'Trả lời ngắn: Is this a cat? (Hình ảnh: con chó) -> _________',type:'rewrite',ans:['No, it isn\'t.', 'No, it\'s not.', 'No, it is not.'],ex:'No, it isn\'t.'},
+  {q:'Trả lời ngắn: Is he a doctor? (Hình ảnh: bác sĩ) -> _________',type:'rewrite',ans:['Yes, he is.'],ex:'Yes, he is.'},
   {q:'Chọn đáp án đúng: These firefighters _______ kind.',opts:['A. are','B. is','C. am'],ans:0,ex:'These firefighters số nhiều -> are.'},
   {q:'Chọn đáp án đúng: Is this your room? - No, _______ .',opts:['A. he is','B. there is','C. it isn\'t'],ans:2,ex:'Hỏi this -> trả lời it. Phủ định -> isn\'t.'},
   {q:'Chọn đáp án đúng: Here _______ my lovely daughters.',opts:['A. is','B. am','C. are'],ans:2,ex:'daughters số nhiều -> are.'},
@@ -996,16 +1073,16 @@ const QUIZ={
   {q:'Chọn đáp án đúng: There are new _______ in the box.',opts:['A. books','B. book','C. a book'],ans:0,ex:'There are + danh từ số nhiều -> books.'}
 ],
 3:[
-  {q:'Nối câu hỏi với câu trả lời: Who is she?',type:'rewrite',ans:['She is my cousin.','She is my cousin'],ex:'Who hỏi người -> She is my cousin.'},
-  {q:'Nối câu hỏi với câu trả lời: Who is this?',type:'rewrite',ans:['It\'s my grandfather.','It is my grandfather.'],ex:'Who hỏi người -> It\'s my grandfather.'},
-  {q:'Nối câu hỏi với câu trả lời: What is that?',type:'rewrite',ans:['It\'s a banana.','It is a banana.'],ex:'What hỏi vật số ít -> It\'s a banana.'},
-  {q:'Nối câu hỏi với câu trả lời: Who are these?',type:'rewrite',ans:['They are my children.','They are my children'],ex:'Who hỏi người số nhiều -> They are my children.'},
-  {q:'Nối câu hỏi với câu trả lời: What are they?',type:'rewrite',ans:['They are my socks.','They are my socks'],ex:'What hỏi vật số nhiều -> They are my socks.'},
-  {q:'Trả lời câu hỏi (Hình ảnh: những chiếc mũ): What are they?',type:'rewrite',ans:['They are hats.','They are hats'],ex:'Hình ảnh là những chiếc mũ (hats).',img:'assets/day03/quiz_p01.jpg',imgScroll:0.55},
-  {q:'Trả lời câu hỏi (Hình ảnh: cái bánh kem): What is this?',type:'rewrite',ans:['It is a cake.','It\'s a cake.'],ex:'Hình ảnh là cái bánh kem (a cake).',img:'assets/day03/quiz_p01.jpg',imgScroll:0.75},
-  {q:'Trả lời câu hỏi (Hình ảnh: những cái gối): What are these?',type:'rewrite',ans:['They are pillows.','They are pillows'],ex:'Hình ảnh là những cái gối (pillows).',img:'assets/day03/quiz_p01.jpg',imgScroll:1.0},
-  {q:'Trả lời câu hỏi (Hình ảnh: các bác sĩ): Who are those?',type:'rewrite',ans:['They are doctors.','They are doctors'],ex:'Hình ảnh là các bác sĩ (doctors).',img:'assets/day03/quiz_p02.jpg',imgScroll:0.15},
-  {q:'Trả lời câu hỏi (Hình ảnh: cái túi xách): What is that?',type:'rewrite',ans:['It is a bag.','It\'s a bag.','It is a handbag.','It\'s a handbag.'],ex:'Hình ảnh là cái túi (a bag/handbag).',img:'assets/day03/quiz_p02.jpg',imgScroll:0.35},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: Who is she?',opts:['A. It\'s my grandfather.','B. They are my children.','C. They are my socks.','D. She is my cousin.','E. It\'s a banana.'],ans:3,ex:'Who hỏi người (she) -> She is my cousin.'},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: Who is this?',opts:['A. It\'s my grandfather.','B. They are my children.','C. They are my socks.','D. She is my cousin.','E. It\'s a banana.'],ans:0,ex:'Who is this -> It\'s my grandfather.'},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: What is that?',opts:['A. It\'s my grandfather.','B. They are my children.','C. They are my socks.','D. She is my cousin.','E. It\'s a banana.'],ans:4,ex:'What hỏi vật số ít -> It\'s a banana.'},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: Who are these?',opts:['A. It\'s my grandfather.','B. They are my children.','C. They are my socks.','D. She is my cousin.','E. It\'s a banana.'],ans:1,ex:'Who hỏi người số nhiều -> They are my children.'},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: What are they?',opts:['A. It\'s my grandfather.','B. They are my children.','C. They are my socks.','D. She is my cousin.','E. It\'s a banana.'],ans:2,ex:'What hỏi vật số nhiều -> They are my socks.'},
+  {q:'Trả lời câu hỏi (Hình ảnh: những chiếc mũ): What are they?',type:'rewrite',ans:['They are hats.','They\'re hats.','They are hats','They\'re hats'],ex:'Hình ảnh là những chiếc mũ (hats).'},
+  {q:'Trả lời câu hỏi (Hình ảnh: cái bánh kem): What is this?',type:'rewrite',ans:['It is a cake.','It\'s a cake.','It is a cake','It\'s a cake'],ex:'Hình ảnh là cái bánh kem (a cake).'},
+  {q:'Trả lời câu hỏi (Hình ảnh: những cái gối): What are these?',type:'rewrite',ans:['They are pillows.','They\'re pillows.','They are pillows','They\'re pillows'],ex:'Hình ảnh là những cái gối (pillows).'},
+  {q:'Trả lời câu hỏi (Hình ảnh: các bác sĩ): Who are those?',type:'rewrite',ans:['They are doctors.','They\'re doctors.','They are doctors','They\'re doctors'],ex:'Hình ảnh là các bác sĩ (doctors).'},
+  {q:'Trả lời câu hỏi (Hình ảnh: cái túi xách): What is that?',type:'rewrite',ans:['It is a bag.','It\'s a bag.','It is a handbag.','It\'s a handbag.'],ex:'Hình ảnh là cái túi (a bag/handbag).'},
   {q:'Chọn đáp án đúng: ______ is this? - It\'s a desk.',opts:['A. What','B. Who'],ans:0,ex:'desk (cái bàn) là vật -> What.'},
   {q:'Chọn đáp án đúng: ______ are these? - They are shirts.',opts:['A. What','B. Who'],ans:0,ex:'shirts (áo sơ mi) là vật -> What.'},
   {q:'Chọn đáp án đúng: ______ are these? - They are my children.',opts:['A. What','B. Who'],ans:1,ex:'children (trẻ em) là người -> Who.'},
@@ -1018,11 +1095,11 @@ const QUIZ={
   {q:'Chọn đáp án đúng: Who ______ that? - It\'s his grandmother.',opts:['A. is','B. are','C. am'],ans:0,ex:'that là số ít -> is.'}
 ],
 4:[
-  {q:'Nối câu hỏi với câu trả lời: When is the English class?',type:'rewrite',ans:['It\'s at 3:00 in the afternoon.','It is at 3:00 in the afternoon.'],ex:'When hỏi giờ -> at 3:00 in the afternoon.'},
-  {q:'Nối câu hỏi với câu trả lời: Where is she?',type:'rewrite',ans:['She\'s in the garden.','She is in the garden.'],ex:'Where hỏi nơi chốn -> in the garden.'},
-  {q:'Nối câu hỏi với câu trả lời: Where are the dogs?',type:'rewrite',ans:['They are in the house.','They are in the house'],ex:'dogs -> They are in the house.'},
-  {q:'Nối câu hỏi với câu trả lời: When is the party?',type:'rewrite',ans:['It\'s at night.','It is at night.'],ex:'When hỏi thời gian -> at night.'},
-  {q:'Nối câu hỏi với câu trả lời: Where is the book?',type:'rewrite',ans:['It\'s on the desk.','It is on the desk.'],ex:'Where hỏi nơi chốn -> on the desk.'},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: When is the English class?',opts:['A. It\'s at night.','B. They are in the house.','C. It\'s on the desk.','D. It\'s at 3:00 in the afternoon.','E. She\'s in the garden.'],ans:3,ex:'When hỏi giờ -> It\'s at 3:00 in the afternoon.'},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: Where is she?',opts:['A. It\'s at night.','B. They are in the house.','C. It\'s on the desk.','D. It\'s at 3:00 in the afternoon.','E. She\'s in the garden.'],ans:4,ex:'Where hỏi nơi chốn (she) -> She\'s in the garden.'},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: Where are the dogs?',opts:['A. It\'s at night.','B. They are in the house.','C. It\'s on the desk.','D. It\'s at 3:00 in the afternoon.','E. She\'s in the garden.'],ans:1,ex:'dogs (số nhiều) -> They are in the house.'},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: When is the party?',opts:['A. It\'s at night.','B. They are in the house.','C. It\'s on the desk.','D. It\'s at 3:00 in the afternoon.','E. She\'s in the garden.'],ans:0,ex:'When hỏi thời gian -> It\'s at night.'},
+  {q:'Nối câu hỏi với câu trả lời phù hợp: Where is the book?',opts:['A. It\'s at night.','B. They are in the house.','C. It\'s on the desk.','D. It\'s at 3:00 in the afternoon.','E. She\'s in the garden.'],ans:2,ex:'Where hỏi nơi chốn (the book) -> It\'s on the desk.'},
   {q:'Chọn đáp án đúng: ______ is your exam? - It\'s on Monday.',opts:['A. When','B. Where'],ans:0,ex:'Monday (thời gian) -> When.'},
   {q:'Chọn đáp án đúng: ______ is my clock? - It\'s on the wall.',opts:['A. When','B. Where'],ans:1,ex:'on the wall (nơi chốn) -> Where.'},
   {q:'Chọn đáp án đúng: ______ is the class? - It\'s on Wednesday.',opts:['A. When','B. Where'],ans:0,ex:'Wednesday (thời gian) -> When.'},
@@ -1033,21 +1110,21 @@ const QUIZ={
   {q:'Chọn đáp án đúng: His birthday is ______ Monday.',opts:['A. in','B. on','C. at'],ans:1,ex:'thứ trong tuần -> on Monday.'},
   {q:'Chọn đáp án đúng: The Math class is ______ the morning.',opts:['A. in','B. on','C. at'],ans:0,ex:'buổi trong ngày -> in the morning.'},
   {q:'Chọn đáp án đúng: The oranges are ______ the floor.',opts:['A. in','B. on','C. at'],ans:1,ex:'trên bề mặt -> on the floor.'},
-  {q:'Trả lời câu hỏi (Hình ảnh: phòng làm việc): Where is your brother?',type:'rewrite',ans:['He is in the room.','He is at work.','He is in his room.','He is working.'],ex:'Gợi ý: He is in the room / at work.',img:'assets/day04/quiz_p02.jpg',imgScroll:0.1},
-  {q:'Trả lời câu hỏi (Hình ảnh: đồng hồ chỉ 7 giờ): When is the English class?',type:'rewrite',ans:['It is at 7 o\'clock.','It is at 7:00.','It\'s at 7 o\'clock.','It\'s at 7:00.'],ex:'Đồng hồ chỉ 7 giờ -> It is at 7 o\'clock.',img:'assets/day04/quiz_p02.jpg',imgScroll:0.3},
-  {q:'Trả lời câu hỏi (Hình ảnh: nhà ga): Where are your parents?',type:'rewrite',ans:['They are at the station.','They are at the train station.'],ex:'Nhà ga -> They are at the station.',img:'assets/day04/quiz_p02.jpg',imgScroll:0.55},
-  {q:'Trả lời câu hỏi (Hình ảnh: con mèo trên sofa): Where is her cat?',type:'rewrite',ans:['It is on the sofa.','It\'s on the sofa.'],ex:'Trên ghế sofa -> It is on the sofa.',img:'assets/day04/quiz_p02.jpg',imgScroll:0.75},
-  {q:'Trả lời câu hỏi (Hình ảnh: tờ lịch thứ Ba): When is his birthday?',type:'rewrite',ans:['It is on Tuesday.','It\'s on Tuesday.'],ex:'Lịch ghi Tuesday -> It is on Tuesday.',img:'assets/day04/quiz_p02.jpg',imgScroll:1.0}
+  {q:'Trả lời câu hỏi (Hình ảnh: người đàn ông ngồi làm việc bên máy tính tại chỗ làm): Where is your brother?',type:'rewrite',ans:['He is at work.','He\'s at work.'],ex:'Đáp án chuẩn: He is at work. / He\'s at work.'},
+  {q:'Trả lời câu hỏi (Hình ảnh: đồng hồ trong lớp tiếng Anh chỉ 9 giờ): When is the English class?',type:'rewrite',ans:['It is at 9.00.','It\'s at 9.00.','It is at 9:00.','It\'s at 9:00.'],ex:'Đồng hồ chỉ 9 giờ -> It is at 9.00. / It\'s at 9.00.'},
+  {q:'Trả lời câu hỏi (Hình ảnh: nhà ga tàu): Where are your parents?',type:'rewrite',ans:['They are at the train station.','They\'re at the train station.'],ex:'Nhà ga tàu -> They are at the train station. / They\'re at the train station.'},
+  {q:'Trả lời câu hỏi (Hình ảnh: con mèo trên sofa): Where is her cat?',type:'rewrite',ans:['It is on the sofa.','It\'s on the sofa.'],ex:'Trên ghế sofa -> It is on the sofa.'},
+  {q:'Trả lời câu hỏi (Hình ảnh: tờ lịch thứ Ba): When is his birthday?',type:'rewrite',ans:['It is on Tuesday.','It\'s on Tuesday.'],ex:'Lịch ghi Tuesday -> It is on Tuesday.'}
 ],
 5:[
-  {q:'Thêm đuôi s/es: watch -> ______',type:'rewrite',ans:'watches',ex:'watch tận cùng ch -> thêm es.',img:'assets/day05/quiz_p01.jpg',imgScroll:0.1},
-  {q:'Thêm đuôi s/es: study -> ______',type:'rewrite',ans:'studies',ex:'study kết thúc bằng phụ âm + y -> đổi y thành i + es.',img:'assets/day05/quiz_p01.jpg',imgScroll:0.15},
-  {q:'Thêm đuôi s/es: play -> ______',type:'rewrite',ans:'plays',ex:'play kết thúc bằng nguyên âm + y -> thêm s.',img:'assets/day05/quiz_p01.jpg',imgScroll:0.2},
-  {q:'Thêm đuôi s/es: dance -> ______',type:'rewrite',ans:'dances',ex:'dance tận cùng e -> thêm s.',img:'assets/day05/quiz_p01.jpg',imgScroll:0.25},
-  {q:'Thêm đuôi s/es: go -> ______',type:'rewrite',ans:'goes',ex:'go tận cùng o -> thêm es.',img:'assets/day05/quiz_p01.jpg',imgScroll:0.3},
-  {q:'Thêm đuôi s/es: do -> ______',type:'rewrite',ans:'does',ex:'do tận cùng o -> thêm es.',img:'assets/day05/quiz_p01.jpg',imgScroll:0.35},
-  {q:'Thêm đuôi s/es: visit -> ______',type:'rewrite',ans:'visits',ex:'visit thêm s bình thường.',img:'assets/day05/quiz_p01.jpg',imgScroll:0.4},
-  {q:'Thêm đuôi s/es: wash -> ______',type:'rewrite',ans:'washes',ex:'wash tận cùng sh -> thêm es.',img:'assets/day05/quiz_p01.jpg',imgScroll:0.45},
+  {q:'Thêm đuôi s/es: watch -> ______',type:'rewrite',ans:'watches',ex:'watch tận cùng ch -> thêm es.'},
+  {q:'Thêm đuôi s/es: study -> ______',type:'rewrite',ans:'studies',ex:'study kết thúc bằng phụ âm + y -> đổi y thành i + es.'},
+  {q:'Thêm đuôi s/es: play -> ______',type:'rewrite',ans:'plays',ex:'play kết thúc bằng nguyên âm + y -> thêm s.'},
+  {q:'Thêm đuôi s/es: dance -> ______',type:'rewrite',ans:'dances',ex:'dance tận cùng e -> thêm s.'},
+  {q:'Thêm đuôi s/es: go -> ______',type:'rewrite',ans:'goes',ex:'go tận cùng o -> thêm es.'},
+  {q:'Thêm đuôi s/es: do -> ______',type:'rewrite',ans:'does',ex:'do tận cùng o -> thêm es.'},
+  {q:'Thêm đuôi s/es: visit -> ______',type:'rewrite',ans:'visits',ex:'visit thêm s bình thường.'},
+  {q:'Thêm đuôi s/es: wash -> ______',type:'rewrite',ans:'washes',ex:'wash tận cùng sh -> thêm es.'},
   {q:'Chọn đáp án đúng: She _______ letters to her friends.',opts:['A. write','B. writes'],ans:1,ex:'She (số ít) -> writes.'},
   {q:'Chọn đáp án đúng: They _______ books before bedtime.',opts:['A. read','B. reads'],ans:0,ex:'They (số nhiều) -> read.'},
   {q:'Chọn đáp án đúng: His sisters _______ maths at home.',opts:['A. study','B. studies'],ans:0,ex:'sisters (số nhiều) -> study.'},
@@ -1062,32 +1139,32 @@ const QUIZ={
   {q:'Chọn đáp án đúng: Their students _______ chess every day.',opts:['A. play','B. plays'],ans:0,ex:'students (số nhiều) -> play.'}
 ],
 6:[
-{
-    "q": "Our teacher",
+  {
+    "q": "Điền trợ động từ phủ định (don't / doesn't): Our teacher",
     "type": "rewrite",
     "ans": "doesn't",
     "ex": "Chủ ngữ 'Our teacher' là chủ ngữ số ít, nên trợ động từ tương ứng là 'doesn't'."
   },
   {
-    "q": "We",
+    "q": "Điền trợ động từ phủ định (don't / doesn't): We",
     "type": "rewrite",
     "ans": "don't",
     "ex": "Chủ ngữ 'We' là chủ ngữ số nhiều, nên trợ động từ tương ứng là 'don't'."
   },
   {
-    "q": "Her father",
+    "q": "Điền trợ động từ phủ định (don't / doesn't): Her father",
     "type": "rewrite",
     "ans": "doesn't",
     "ex": "Chủ ngữ 'Her father' là chủ ngữ số ít, nên trợ động từ tương ứng là 'doesn't'."
   },
   {
-    "q": "My cat",
+    "q": "Điền trợ động từ phủ định (don't / doesn't): My cat",
     "type": "rewrite",
     "ans": "doesn't",
     "ex": "Chủ ngữ 'My cat' là chủ ngữ số ít, nên trợ động từ tương ứng là 'doesn't'."
   },
   {
-    "q": "You",
+    "q": "Điền trợ động từ phủ định (don't / doesn't): You",
     "type": "rewrite",
     "ans": "don't",
     "ex": "Chủ ngữ 'You' là chủ ngữ số nhiều, nên trợ động từ tương ứng là 'don't'."
@@ -1193,31 +1270,31 @@ const QUIZ={
     "ex": "Động từ ở hiện tại:\nTa thấy chủ ngữ là 'my students' số nhiều, nên ta chỉ có thể dùng 'don't get'.\nTạm dịch: Những học sinh của tôi không thức dậy lúc 6h."
   },
   {
-    "q": "My parents phone me in the evening.",
+    "q": "Chuyển sang thể phủ định (viết tắt): My parents phone me in the evening.",
     "type": "rewrite",
     "ans": "My parents don't phone me in the evening.",
     "ex": "Chủ ngữ là 'my parents' số nhiều, nên ta dùng trợ động từ là 'don't'. Khi đó động từ 'phone' giữ nguyên.\nTạm dịch: Bố mẹ tôi gọi điện cho tôi vào buổi tối.\n→ My parents don't phone me in the evening."
   },
   {
-    "q": "We travel to the university by bus.",
+    "q": "Chuyển sang thể phủ định (viết tắt): We travel to the university by bus.",
     "type": "rewrite",
     "ans": "We don't travel to the university by bus.",
     "ex": "Chủ ngữ là 'we' số nhiều, nên ta dùng trợ động từ là 'don't'. Khi đó động từ 'travel' giữ nguyên.\nTạm dịch: Chúng tôi đi tới trường đại học bằng xe buýt.\n→ We don't travel to the university by bus."
   },
   {
-    "q": "I visit my grandparents every day.",
+    "q": "Chuyển sang thể phủ định (viết tắt): I visit my grandparents every day.",
     "type": "rewrite",
     "ans": "I don't visit my grandparents every day.",
     "ex": "Chủ ngữ là 'I' số nhiều, nên ta dùng trợ động từ là 'don't'. Khi đó động từ 'visit' giữ nguyên.\nTạm dịch: Tôi ghé thăm ông bà tôi mỗi ngày.\n→ I don't visit my grandparents every day."
   },
   {
-    "q": "Jimmy has a small cat.",
+    "q": "Chuyển sang thể phủ định (viết tắt): Jimmy has a small cat.",
     "type": "rewrite",
     "ans": "Jimmy doesn't have a small cat.",
     "ex": "Chủ ngữ là 'Jimmy' tên riêng, nên ta dùng trợ động từ là 'doesn't'. Khi đó động từ 'has' chuyển về thành 'have' (nguyên thể).\nTạm dịch: Jimmy có một chú mèo nhỏ.\n→ Jimmy doesn't have a small cat."
   },
   {
-    "q": "He dances in his room in his free time.",
+    "q": "Chuyển sang thể phủ định (viết tắt): He dances in his room in his free time.",
     "type": "rewrite",
     "ans": "He doesn't dance in his room in his free time.",
     "ex": "Chủ ngữ là 'He' số ít, nên ta dùng trợ động từ là 'doesn't'. Khi đó động từ 'dances' chuyển về thành 'dance' (nguyên thể).\nTạm dịch: Anh ấy nhảy trong phòng vào thời gian rảnh.\n→ He doesn't dance in his room in his free time."
@@ -1225,58 +1302,48 @@ const QUIZ={
 ],
 7:[
 {
-    "q": "1. Does the child like ice cream?",
+    "q": "1. Does the child like ice cream? (Hình ảnh: cậu bé rất thích thú với cây kem) → Yes, _____________.",
     "type": "rewrite",
     "ans": [
       "Yes, he does",
       "he does"
     ],
-    "ex": "Câu hỏi là “Cậu bé có thích kem không?”. Ta quan sát bức tranh thấy cậu bé rất thích thú với cây kem, nên ta dùng Yes, he does.\nTạm dịch: Cậu bé có thích kem không? – Có.\n→ he does",
-    "img": "assets/day07/quiz_p01.jpg",
-    "imgScroll": 0.2
+    "ex": "Câu hỏi là “Cậu bé có thích kem không?”. Ta quan sát bức tranh thấy cậu bé rất thích thú với cây kem, nên ta dùng Yes, he does.\nTạm dịch: Cậu bé có thích kem không? – Có.\n→ he does"
   },
   {
-    "q": "2. Do they buy vegetables at the supermarket?",
+    "q": "2. Do they buy vegetables at the supermarket? (Hình ảnh: họ đang mua rau ở siêu thị) → _____________.",
     "type": "rewrite",
     "ans": [
       "Yes, they do"
     ],
-    "ex": "Câu hỏi là “Có phải họ mua rau ở siêu thị không?”. Ta quan sát bức tranh thấy họ mua rau ở siêu thị, nên ta dùng Yes, they do.\nTạm dịch: Có phải họ mua rau ở siêu thị không? – Đúng vậy.\n→ Yes, they do",
-    "img": "assets/day07/quiz_p01.jpg",
-    "imgScroll": 0.45
+    "ex": "Câu hỏi là “Có phải họ mua rau ở siêu thị không?”. Ta quan sát bức tranh thấy họ mua rau ở siêu thị, nên ta dùng Yes, they do.\nTạm dịch: Có phải họ mua rau ở siêu thị không? – Đúng vậy.\n→ Yes, they do"
   },
   {
-    "q": "3. Does the boy clean his room?",
+    "q": "3. Does the boy clean his room? (Hình ảnh: căn phòng rất bừa bộn, cậu bé không dọn dẹp) → _____________.",
     "type": "rewrite",
     "ans": [
       "No, he doesn't",
       "No, he does not"
     ],
-    "ex": "Câu hỏi là “Cậu bé có dọn dẹp phòng không?”. Ta quan sát bức tranh thấy căn phòng rất bừa bộn và cậu bé không dọn dẹp, nên ta dùng No, he doesn't/ does not.\nTạm dịch: Cậu bé có dọn dẹp phòng không? – Không.\n→ No, he doesn't\n→ No, he does not",
-    "img": "assets/day07/quiz_p01.jpg",
-    "imgScroll": 0.65
+    "ex": "Câu hỏi là “Cậu bé có dọn dẹp phòng không?”. Ta quan sát bức tranh thấy căn phòng rất bừa bộn và cậu bé không dọn dẹp, nên ta dùng No, he doesn't/ does not.\nTạm dịch: Cậu bé có dọn dẹp phòng không? – Không.\n→ No, he doesn't\n→ No, he does not"
   },
   {
-    "q": "4. Does it snow in the summer?",
+    "q": "4. Does it snow in the summer? (Hình ảnh: trời mùa hè rất nóng, nắng to) → _____________.",
     "type": "rewrite",
     "ans": [
       "No, it doesn't",
       "No, it does not"
     ],
-    "ex": "Câu hỏi là “Tuyết có rơi vào mùa hè không?”. Ta quan sát bức tranh thấy trời rất nóng, nên ta dùng It doesn't/ does not.\nTạm dịch: Tuyết có rơi vào mùa hè không? – Không.\n→ No, it doesn't\n→ No, it does not",
-    "img": "assets/day07/quiz_p01.jpg",
-    "imgScroll": 0.85
+    "ex": "Câu hỏi là “Tuyết có rơi vào mùa hè không?”. Ta quan sát bức tranh thấy trời rất nóng, nên ta dùng No, it doesn't/ does not.\nTạm dịch: Tuyết có rơi vào mùa hè không? – Không.\n→ No, it doesn't\n→ No, it does not"
   },
   {
-    "q": "5. Do the students wear hats?",
+    "q": "5. Do the students wear hats? (Hình ảnh: những học sinh không đội mũ) → _____________.",
     "type": "rewrite",
     "ans": [
       "No, they don't",
       "No, they do not"
     ],
-    "ex": "Câu hỏi là “Những học sinh có đội mũ không?”. Ta quan sát bức tranh thấy những học sinh không đội mũ, nên ta dùng They don't/ do not.\nTạm dịch: Những học sinh có đội mũ không? – Không.\n→ No, they don't\n→ No, they do not",
-    "img": "assets/day07/quiz_p02.jpg",
-    "imgScroll": 0.15
+    "ex": "Câu hỏi là “Những học sinh có đội mũ không?”. Ta quan sát bức tranh thấy những học sinh không đội mũ, nên ta dùng No, they don't/ do not.\nTạm dịch: Những học sinh có đội mũ không? – Không.\n→ No, they don't\n→ No, they do not"
   },
   {
     "q": "6. Does Anna _____ the violin?",
@@ -1357,7 +1424,7 @@ const QUIZ={
       "B. sleep"
     ],
     "ans": 1,
-    "ex": "Thể nghi vấn:\nTa thấy câu đã có trợ động từ ‘does’, nên động từ ‘sleep’ giữ nguyên.\nTạm dịch: Ông bà bạn ngủ lúc 10h đúng không? – Không.\n→ Chọn đáp án B"
+    "ex": "Thể nghi vấn:\nTa thấy câu đã có trợ động từ ‘do’, nên động từ ‘sleep’ giữ nguyên.\nTạm dịch: Ông bà bạn ngủ lúc 10h đúng không? – Không.\n→ Chọn đáp án B"
   },
   {
     "q": "15. _____ he finish his homework at night? - Yes, he _____.",
@@ -1369,31 +1436,31 @@ const QUIZ={
     "ex": "Thể nghi vấn:\nTa thấy ở câu nghi vấn và câu trả lời đều dùng chủ ngữ he, nên trợ động từ tương ứng là ‘does’.\nTạm dịch: Anh ấy hoàn thành bài tập về nhà vào buổi tối phải không? – Đúng vậy.\n→ Chọn đáp án A"
   },
   {
-    "q": "16. His mother drinks tea in the morning.",
+    "q": "16. Chuyển sang thể nghi vấn: His mother drinks tea in the morning.",
     "type": "rewrite",
     "ans": "Does his mother drink tea in the morning?",
-    "ex": "Chủ ngữ là ‘his mother’ số ít, nên ta dùng trợ động từ là ‘does’ trong thể nghi vấn. Khi đó động từ ‘drinks’ chuyển về nguyên thể là ‘drink’.\nTạm dịch: Mẹ anh ấy uống trà vào buổi sáng.\n→ Does he mother drink tea in the morning?"
+    "ex": "Chủ ngữ là ‘his mother’ số ít, nên ta dùng trợ động từ là ‘does’ trong thể nghi vấn. Khi đó động từ ‘drinks’ chuyển về nguyên thể là ‘drink’.\nTạm dịch: Mẹ anh ấy uống trà vào buổi sáng.\n→ Does his mother drink tea in the morning?"
   },
   {
-    "q": "17. Harry eats fruits every evening.",
+    "q": "17. Chuyển sang thể nghi vấn: Harry eats fruits every evening.",
     "type": "rewrite",
     "ans": "Does Harry eat fruits every evening?",
     "ex": "Chủ ngữ là ‘Harry’ tên riêng, nên ta dùng trợ động từ là ‘does’ trong thể nghi vấn. Khi đó động từ ‘eats’ chuyển về nguyên thể là ‘eat’.\nTạm dịch: Harry ăn trái cây vào mỗi buổi tối.\n→ Does Harry eat fruits every evening?"
   },
   {
-    "q": "18. Joey teaches him English.",
+    "q": "18. Chuyển sang thể nghi vấn: Joey teaches him English.",
     "type": "rewrite",
     "ans": "Does Joey teach him English?",
     "ex": "Chủ ngữ là ‘Joey’ tên riêng, nên ta dùng trợ động từ là ‘does’ trong thể nghi vấn. Khi đó động từ ‘teaches’ chuyển về nguyên thể là ‘teach’.\nTạm dịch: Joey dạy anh ấy tiếng Anh.\n→ Does Joey teach him English?"
   },
   {
-    "q": "19. Her sisters work at a bank.",
+    "q": "19. Chuyển sang thể nghi vấn: Her sisters work at a bank.",
     "type": "rewrite",
     "ans": "Do her sisters work at a bank?",
     "ex": "Chủ ngữ là ‘Her sisters’ số nhiều, nên ta dùng trợ động từ là ‘do’ trong thể nghi vấn. Khi đó động từ ‘work’ giữ nguyên.\nTạm dịch: Các chị gái của cô ấy làm việc ở một ngân hàng.\n→ Do her sisters work at a bank?"
   },
   {
-    "q": "20. Their father buys them new toys.",
+    "q": "20. Chuyển sang thể nghi vấn: Their father buys them new toys.",
     "type": "rewrite",
     "ans": "Does their father buy them new toys?",
     "ex": "Chủ ngữ là ‘Their father’ số ít, nên ta dùng trợ động từ là ‘does’ trong thể nghi vấn. Khi đó động từ ‘buys’ chuyển về nguyên thể là ‘buy’.\nTạm dịch: Bố của chúng mua cho chúng đồ chơi mới.\n→ Does their father buy them new toys?"
@@ -1416,7 +1483,7 @@ const QUIZ={
     "ex": "Thì hiện tại đơn:\nTa thấy chủ ngữ là ‘They’ số nhiều, nên động từ to be ta cần chia là ‘are’, thêm ‘not’ phía sau ta được are not/aren't\nTạm dịch: Họ không lúc nào muộn cả.\n→ are not\n→ aren't"
   },
   {
-    "q": "________ he ________ (eat) dinner at 7 p.m. every day?",
+    "q": "Chia thì hiện tại đơn (câu nghi vấn 2 chỗ trống ghi dạng 'Does - eat'): ________ he ________ (eat) dinner at 7 p.m. every day?",
     "type": "rewrite",
     "ans": "Does - eat",
     "ex": "Thì hiện tại đơn:\nTa thấy chủ ngữ là ‘he’ số ít. Vì đây là câu nghi vấn, nên ta cần dùng trợ động từ ‘does’. Khi đó động từ ‘eat’ giữ nguyên.\nTạm dịch: Có phải anh ấy ăn tối lúc 7h mỗi ngày không?\n→ Does - eat"
@@ -1440,7 +1507,7 @@ const QUIZ={
     "q": "(Be) ________ your father always busy?",
     "type": "rewrite",
     "ans": "Is",
-    "ex": "Thì hiện tại đơn:\nTa thấy chủ ngữ là ‘your father’ số ít, nên động từ to be ta chia là is. Vì đây là câu nghi vấn, nên ta đặt ‘Is’ trước chủ ngữ ‘your father’ và viết hoa.\nTạm dịch: Bố cô ấy lúc nào cũng bận rộn phải không?\n→ Is"
+    "ex": "Thì hiện tại đơn:\nTa thấy chủ ngữ là ‘your father’ số ít, nên động từ to be ta chia là is. Vì đây là câu nghi vấn, nên ta đặt ‘Is’ trước chủ ngữ ‘your father’ và viết hoa.\nTạm dịch: Bố của bạn lúc nào cũng bận rộn phải không?\n→ Is"
   },
   {
     "q": "My brother never (tidy) ________ his room.",
@@ -1614,7 +1681,7 @@ const QUIZ={
     "ex": "‘quite’ là trạng từ (khá), easy là tính từ (dễ dàng). Trạng từ đứng trước tính từ, vậy ta được ‘quite easy’ (khá dễ dàng)"
   },
   {
-    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: She does her homework carefully.",
+    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: She does her homework <u>carefully</u>.",
     "opts": [
       "A. Tính từ",
       "B. Danh từ",
@@ -1624,74 +1691,74 @@ const QUIZ={
     "ex": "Từ loại: Ta thấy ‘carefully’ có đuôi ‘ly’, nên nó là trạng từ.\nTạm dịch: Cô ấy làm bài tập về nhà rất cẩn thận."
   },
   {
-    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: My sister lives in a big city.",
+    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: My sister lives in a <u>big</u> city.",
     "opts": [
       "A. Tính từ",
       "B. Danh từ",
       "C. Trạng từ"
     ],
     "ans": 0,
-    "ex": "Từ loại: Ta thấy ‘big’ đứng trước danh từ ‘city’, vậy nó là một tính từ\nTạm dịch:Chị gái của tôi sống ở một thành phố lớn."
+    "ex": "Từ loại: Ta thấy ‘big’ đứng trước danh từ ‘city’, vậy nó là một tính từ\nTạm dịch: Chị gái của tôi sống ở một thành phố lớn."
   },
   {
-    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: The weather is nice in the spring.",
+    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: The weather is <u>nice</u> in the spring.",
     "opts": [
       "A. Tính từ",
       "B. Danh từ",
       "C. Trạng từ"
     ],
     "ans": 0,
-    "ex": "Từ loại: Ta thấy ‘nice’ đứng sau to be ‘is’, nên nó là một tính từ.\nTạm dịch:Vào mùa xuân, thời tiết rất đẹp."
+    "ex": "Từ loại: Ta thấy ‘nice’ đứng sau to be ‘is’, nên nó là một tính từ.\nTạm dịch: Vào mùa xuân, thời tiết rất đẹp."
   },
   {
-    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: Her mother washes the dishes every day.",
+    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: Her mother washes the <u>dishes</u> every day.",
     "opts": [
       "A. Tính từ",
       "B. Danh từ",
       "C. Trạng từ"
     ],
     "ans": 1,
-    "ex": "Từ loại: Ta thấy ‘dishes’ đứng sau mạo từ ‘the’, nên nó là một danh từ.\nTạm dịch:Mẹ của cô ấy rửa bát đĩa mỗi ngày."
+    "ex": "Từ loại: Ta thấy ‘dishes’ đứng sau mạo từ ‘the’, nên nó là một danh từ.\nTạm dịch: Mẹ của cô ấy rửa bát đĩa mỗi ngày."
   },
   {
-    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: Quang and Hung are great friends.",
+    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: Quang and Hung are <u>great</u> friends.",
     "opts": [
       "A. Tính từ",
       "B. Danh từ",
       "C. Trạng từ"
     ],
     "ans": 0,
-    "ex": "Từ loại: Ta thấy ‘great’ đứng trước danh từ ‘friends’, nên nó là một tính từ.\nTạm dịch:Quang và Hùng là những người bạn tuyệt vời."
+    "ex": "Từ loại: Ta thấy ‘great’ đứng trước danh từ ‘friends’, nên nó là một tính từ.\nTạm dịch: Quang và Hùng là những người bạn tuyệt vời."
   },
   {
-    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: Our children are very active.",
+    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: Our children are very <u>active</u>.",
     "opts": [
       "A. Tính từ",
       "B. Danh từ",
       "C. Trạng từ"
     ],
     "ans": 0,
-    "ex": "Từ loại: Ta thấy ‘active’ có đuôi là ‘tive’. Ngoài ra, nó còn đứng sau trạng từ ‘very’. Vậy nó là một tính từ.\nTạm dịch:Những đứa con của họ rất năng động."
+    "ex": "Từ loại: Ta thấy ‘active’ có đuôi là ‘tive’. Ngoài ra, nó còn đứng sau trạng từ ‘very’. Vậy nó là một tính từ.\nTạm dịch: Những đứa con của chúng tôi rất năng động."
   },
   {
-    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: They are beautiful pictures.",
+    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: They are beautiful <u>pictures</u>.",
     "opts": [
       "A. Tính từ",
       "B. Danh từ",
       "C. Trạng từ"
     ],
     "ans": 1,
-    "ex": "Từ loại: Ta thấy ‘pictures’ đứng sau tính từ ‘beautiful’, nên nó là một danh từ.\nTạm dịch:Chúng là những bức tranh đẹp."
+    "ex": "Từ loại: Ta thấy ‘pictures’ đứng sau tính từ ‘beautiful’, nên nó là một danh từ.\nTạm dịch: Chúng là những bức tranh đẹp."
   },
   {
-    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: The homework is quite easy.",
+    "q": "Chọn đáp án để chỉ ra những từ được gạch chân trong câu sau đây thuộc từ loại nào: The homework is <u>quite</u> easy.",
     "opts": [
       "A. Tính từ",
       "B. Danh từ",
       "C. Trạng từ"
     ],
     "ans": 2,
-    "ex": "Từ loại: Ta thấy ‘quite’ đứng trước tính từ ‘easy’, nên nó là một trạng từ.\nTạm dịch:Bài tập về nhà khá dễ dàng."
+    "ex": "Từ loại: Ta thấy ‘quite’ đứng trước tính từ ‘easy’, nên nó là một trạng từ.\nTạm dịch: Bài tập về nhà khá dễ dàng."
   },
   {
     "q": "Chọn đáp án chỉ ra vị trí phù hợp trong câu của mỗi từ trong ngoặc tương ứng: Kien is an (A) student (B) in my class. (active)",
@@ -1745,7 +1812,7 @@ const QUIZ={
       "B"
     ],
     "ans": 1,
-    "ex": "Từ loại: Ta thấy ‘carelessly’ có đuôi ‘ly’ nên là trạng từ, do vậy nó đứng trước động từ thường ‘drive’.\nTạm dịch:Họ lái xe bất cẩn."
+    "ex": "Từ loại: Ta thấy ‘carelessly’ có đuôi ‘ly’ nên là trạng từ, do vậy nó đứng sau động từ thường ‘drive’.\nTạm dịch: Họ lái xe bất cẩn."
   },
   {
     "q": "Chọn đáp án chỉ ra vị trí phù hợp trong câu của mỗi từ trong ngoặc tương ứng: My grandparents have (A) two (B) cats.(small)",
@@ -1923,74 +1990,897 @@ const QUIZ={
   }
 ],
 11:[
-  {q:'I _____ English every day. (thói quen)',opts:['A. am studying','B. study','C. studied'],ans:1,ex:'Thói quen (every day) → Simple Present → study.'},
-  {q:'She _____ right now. (đang xảy ra)',opts:['A. reads','B. read','C. is reading'],ans:2,ex:'right now → Present Continuous → is reading.'},
-  {q:'Câu nào đúng với Simple Present?',opts:['A. I am usually eating breakfast at 7.','B. I usually eat breakfast at 7.','C. I am eat breakfast at 7.'],ans:1,ex:'usually + thói quen → Simple Present.'},
-  {q:'Câu nào đúng với Present Continuous?',opts:['A. She is always sleeping late. (thói quen lâu dài)','B. She sleeping now.','C. She is sleeping now.'],ans:2,ex:'now → Present Continuous → is sleeping.'},
-  {q:'"Look! The baby _____." Điền đúng:',opts:['A. smiles','B. is smiling','C. smiled'],ans:1,ex:'Look! → đang xảy ra → is smiling.'},
-  {q:'He _____ to work by bus every morning.',opts:['A. is going','B. goes','C. going'],ans:1,ex:'every morning → thói quen → goes.'},
-  {q:'Từ nào gợi ý dùng Present Continuous?',opts:['A. never','B. now','C. always'],ans:1,ex:'now, at the moment, currently → Present Continuous.'},
-  {q:'Từ nào gợi ý dùng Simple Present?',opts:['A. at the moment','B. currently','C. usually'],ans:2,ex:'usually, often, every day → Simple Present.'},
-  {q:'They _____ dinner at this moment.',opts:['A. have','B. has','C. are having'],ans:2,ex:'at this moment → are having.'},
-  {q:'Water _____ at 100°C. (sự thật)',opts:['A. is boiling','B. boils','C. boil'],ans:1,ex:'Sự thật khoa học → Simple Present → boils.'},
-  {q:'I _____ not understand this. (trạng thái)',opts:['A. am','B. do','C. does'],ans:1,ex:'understand là stative verb → không dùng -ing → do not.'},
-  {q:'Câu nào SAI?',opts:['A. She is loving him.','B. She loves him.','C. She always loves him.'],ans:0,ex:'love là stative verb → không dùng -ing. She loves him.'}
+  {
+    "q": "Cho dạng 'V(s/es)' và 'V-ing' của động từ (theo mẫu 'does - doing'): fly",
+    "type": "rewrite",
+    "ans": "flies - flying",
+    "ex": "‘fly’ kết thúc bằng ‘y’, trước nó là phụ âm ‘l’, nên trước khi thêm ‘es’, ta chuyển ‘y’ thành ‘i’ (flies). Khi chuyển sang V-ing, ta chỉ cần thêm -ing (flying)."
+  },
+  {
+    "q": "Cho dạng 'V(s/es)' và 'V-ing' của động từ (theo mẫu 'does - doing'): wait",
+    "type": "rewrite",
+    "ans": "waits - waiting",
+    "ex": "‘wait’ kết thúc bằng ‘t’, nên ta chỉ cần thêm ‘s’ và ‘ing’: waits - waiting."
+  },
+  {
+    "q": "Cho dạng 'V(s/es)' và 'V-ing' của động từ (theo mẫu 'does - doing'): wash",
+    "type": "rewrite",
+    "ans": "washes - washing",
+    "ex": "‘wash’ kết thúc bằng ‘sh’, nên ta cần thêm ‘es’ và ‘ing’: washes - washing."
+  },
+  {
+    "q": "Cho dạng 'V(s/es)' và 'V-ing' của động từ (theo mẫu 'does - doing'): learn",
+    "type": "rewrite",
+    "ans": "learns - learning",
+    "ex": "‘learn’ kết thúc bằng ‘n’, nên ta chỉ cần thêm ‘s’ và ‘ing’: learns - learning."
+  },
+  {
+    "q": "Cho dạng 'V(s/es)' và 'V-ing' của động từ (theo mẫu 'does - doing'): mop",
+    "type": "rewrite",
+    "ans": "mops - mopping",
+    "ex": "‘mop’ kết thúc bằng ‘p’, nên ta chỉ cần thêm ‘s’ (mops). Vì ‘mop’ kết thúc là một phụ âm, trước nó là một nguyên âm duy nhất, nên ta cần gấp đôi ‘p’ trước khi thêm ‘ing’ (mopping)."
+  },
+  {
+    "q": "Chia thì hiện tại đơn hoặc hiện tại tiếp diễn: I ____________ (attend) two meetings every week.",
+    "type": "rewrite",
+    "ans": "attend",
+    "ex": "Thì hiện tại đơn: Ta thấy có ‘every week’ (mỗi tuần) là dấu hiệu nhận biết thì hiện tại đơn. Chủ ngữ là I, nên động từ ‘attend’ giữ nguyên.\nTạm dịch: Tôi tham dự hai cuộc họp mỗi tuần."
+  },
+  {
+    "q": "Chia thì hiện tại đơn hoặc hiện tại tiếp diễn: They ____________ (listen) to the radio at present.",
+    "type": "rewrite",
+    "ans": "are listening",
+    "ex": "Thì hiện tại tiếp diễn: Ta thấy có ‘at present’ (ngay lúc này). Chủ ngữ là They, nên ta dùng to be ‘are’ và listen thêm ‘ing’.\nTạm dịch: Họ đang nghe đài ngay lúc này."
+  },
+  {
+    "q": "Chia thì hiện tại đơn hoặc hiện tại tiếp diễn: She ____________ (make) a cake in the kitchen now.",
+    "type": "rewrite",
+    "ans": "is making",
+    "ex": "Thì hiện tại tiếp diễn: Ta thấy có ‘now’ (ngay lúc này). Chủ ngữ là She, nên ta dùng to be ‘is’ và ‘make’ bỏ ‘e’ trước khi thêm ‘ing’.\nTạm dịch: Lúc này cô ấy đang làm bánh trong bếp."
+  },
+  {
+    "q": "Chia thì hiện tại đơn hoặc hiện tại tiếp diễn: My son ____________ (clean) his bedroom every Saturday.",
+    "type": "rewrite",
+    "ans": "cleans",
+    "ex": "Thì hiện tại đơn: Ta thấy có ‘every Saturday’ (mỗi thứ Bảy). Chủ ngữ là My son số ít, nên động từ ‘clean’ thêm ‘s’.\nTạm dịch: Con trai dọn dẹp phòng ngủ vào mỗi thứ Bảy."
+  },
+  {
+    "q": "Chia thì hiện tại đơn hoặc hiện tại tiếp diễn: They ____________ (not shop) at the moment.",
+    "type": "rewrite",
+    "ans": [
+      "are not shopping",
+      "aren't shopping"
+    ],
+    "ex": "Thì hiện tại tiếp diễn: Ta thấy có ‘at the moment’ (ngay lúc này). Chủ ngữ là They, nên ta dùng to be ‘are’ và ‘shop’ gấp đôi ‘p’ trước khi thêm ‘ing’.\nTạm dịch: Lúc này họ không có đang đi mua sắm."
+  },
+  {
+    "q": "They _____ the answer.",
+    "opts": [
+      "A. knows",
+      "B. are knowing",
+      "C. don't know"
+    ],
+    "ans": 2,
+    "ex": "Thì hiện tại đơn: Động từ ‘know’ mang nghĩa ‘biết’, không thể chia ở thì hiện tại tiếp diễn. Chủ ngữ ‘they’ số nhiều nên dùng don't know.\nTạm dịch: Họ không biết câu trả lời."
+  },
+  {
+    "q": "He _____ the floor every morning.",
+    "opts": [
+      "A. is mopping",
+      "B. mops",
+      "C. mop"
+    ],
+    "ans": 1,
+    "ex": "Thì hiện tại đơn: Có ‘every morning’. Chủ ngữ ‘he’ số ít nên động từ ‘mop’ thêm ‘s’.\nTạm dịch: Anh ấy lau sàn nhà vào mỗi buổi sáng."
+  },
+  {
+    "q": "They _____ for their friends at the moment.",
+    "opts": [
+      "A. don't wait",
+      "B. wait",
+      "C. are waiting"
+    ],
+    "ans": 2,
+    "ex": "Thì hiện tại tiếp diễn: Có ‘at the moment’. Chủ ngữ ‘They’ số nhiều nên dùng ‘are waiting’.\nTạm dịch: Lúc này họ đang đợi bạn."
+  },
+  {
+    "q": "Look! Our parents _____ in the living room.",
+    "opts": [
+      "A. are dancing",
+      "B. dance",
+      "C. dances"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại tiếp diễn: Có ‘Look!’. Chủ ngữ ‘Our parents’ số nhiều nên dùng ‘are’ và ‘dance’ bỏ ‘e’ thêm ‘ing’.\nTạm dịch: Nhìn kìa! Bố mẹ chúng ta đang khiêu vũ trong phòng khách."
+  },
+  {
+    "q": "My father _____ TV in the living room at present.",
+    "opts": [
+      "A. is watching",
+      "B. watches",
+      "C. are watching"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại tiếp diễn: Có ‘at present’. Chủ ngữ ‘My father’ số ít nên dùng ‘is watching’.\nTạm dịch: Bố tôi đang xem TV trong phòng khách ngay lúc này."
+  },
+  {
+    "q": "Listen! She _____ the piano.",
+    "opts": [
+      "A. plays",
+      "B. is playing",
+      "C. play"
+    ],
+    "ans": 1,
+    "ex": "Thì hiện tại tiếp diễn: Có ‘Listen!’. Chủ ngữ ‘She’ số ít nên dùng ‘is playing’.\nTạm dịch: Nghe kìa! Cô ấy đang chơi piano."
+  },
+  {
+    "q": "We often _____ in the living room after dinner.",
+    "opts": [
+      "A. are sitting",
+      "B. sits",
+      "C. sit"
+    ],
+    "ans": 2,
+    "ex": "Thì hiện tại đơn: Có ‘often’. Chủ ngữ ‘we’ số nhiều nên động từ ‘sit’ giữ nguyên.\nTạm dịch: Chúng tôi thường ngồi ở phòng khách sau khi ăn tối xong."
+  },
+  {
+    "q": "I never _____ a skirt to work.",
+    "opts": [
+      "A. wear",
+      "B. wears",
+      "C. am wearing"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại đơn: Có ‘never’. Chủ ngữ ‘I’ nên động từ ‘wear’ giữ nguyên.\nTạm dịch: Tôi không bao giờ mặc váy tới chỗ làm."
+  },
+  {
+    "q": "The boys _____ in the garden now.",
+    "opts": [
+      "A. sit",
+      "B. are sitting",
+      "C. is sitting"
+    ],
+    "ans": 1,
+    "ex": "Thì hiện tại tiếp diễn: Có ‘now’. Chủ ngữ ‘The boys’ số nhiều nên dùng ‘are’ và ‘sit’ gấp đôi ‘t’ thêm ‘ing’.\nTạm dịch: Lúc này những cậu bé đang ngồi trong vườn."
+  },
+  {
+    "q": "I _____ some fruits.",
+    "opts": [
+      "A. want",
+      "B. is wanting",
+      "C. doesn't want"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại đơn: Động từ ‘want’ không dùng ở thì hiện tại tiếp diễn. Chủ ngữ ‘I’ nên giữ nguyên ‘want’.\nTạm dịch: Tôi muốn một ít trái cây."
+  }
 ],
 12:[
-  {q:'Thì Quá Khứ Đơn dùng để diễn tả:',opts:['A. Việc đang xảy ra','B. Việc đã xảy ra và kết thúc','C. Việc sẽ xảy ra'],ans:1,ex:'Simple Past: hành động xảy ra và kết thúc trong quá khứ.'},
-  {q:'Quá khứ của "go" là:',opts:['A. goed','B. went','C. goes'],ans:1,ex:'go → went (bất quy tắc).'},
-  {q:'She _____ to the cinema yesterday.',opts:['A. go','B. goes','C. went'],ans:2,ex:'yesterday → Simple Past → went.'},
-  {q:'Quá khứ của "play" là:',opts:['A. plaied','B. played','C. plays'],ans:1,ex:'play → played (quy tắc: thêm -ed).'},
-  {q:'They _____ football last Saturday.',opts:['A. play','B. plays','C. played'],ans:2,ex:'last Saturday → played.'},
-  {q:'Từ nào là dấu hiệu của Simple Past?',opts:['A. now','B. yesterday','C. every day'],ans:1,ex:'yesterday, last week, ago, in 2020 → Simple Past.'},
-  {q:'Quá khứ của "have" là:',opts:['A. haved','B. has','C. had'],ans:2,ex:'have → had (bất quy tắc).'},
-  {q:'He _____ a letter to his friend last night.',opts:['A. writes','B. wrote','C. write'],ans:1,ex:'last night → wrote (write → wrote, bất quy tắc).'},
-  {q:'Quá khứ của "study" là:',opts:['A. studyed','B. studied','C. studyed'],ans:1,ex:'study → studied (y → ied).'},
-  {q:'I _____ a great movie last week.',opts:['A. see','B. saw','C. seen'],ans:1,ex:'last week → saw (see → saw, bất quy tắc).'},
-  {q:'Quá khứ của "stop" là:',opts:['A. stoped','B. stopp','C. stopped'],ans:2,ex:'stop → doubled consonant → stopped.'},
-  {q:'We _____ in Paris two years ago.',opts:['A. live','B. lived','C. lives'],ans:1,ex:'two years ago → lived.'}
+  {
+    "q": "Cho dạng quá khứ (V-ed / cột 2) của động từ: study",
+    "type": "rewrite",
+    "ans": "studied",
+    "ex": "Động từ ‘study’ kết thúc là ‘y’, trước nó là phụ âm /d/, nên ta chuyển ‘y’ thành ‘i’ và thêm ‘ed’."
+  },
+  {
+    "q": "Cho dạng quá khứ (V-ed / cột 2) của động từ: live",
+    "type": "rewrite",
+    "ans": "lived",
+    "ex": "Động từ ‘live’ kết thúc là ‘e’, nên ta chỉ cần thêm ‘d’."
+  },
+  {
+    "q": "Cho dạng quá khứ (V-ed / cột 2) của động từ: cut",
+    "type": "rewrite",
+    "ans": "cut",
+    "ex": "Động từ ‘cut’ là động từ bất quy tắc, ở dạng quá khứ vẫn giữ nguyên là ‘cut’."
+  },
+  {
+    "q": "Cho dạng quá khứ (V-ed / cột 2) của động từ: begin",
+    "type": "rewrite",
+    "ans": "began",
+    "ex": "Động từ ‘begin’ là động từ bất quy tắc, chuyển sang quá khứ thành ‘began’."
+  },
+  {
+    "q": "Cho dạng quá khứ (V-ed / cột 2) của động từ: mop",
+    "type": "rewrite",
+    "ans": "mopped",
+    "ex": "Động từ ‘mop’ kết thúc là phụ âm /p/, trước nó là một nguyên âm duy nhất, nên trước khi thêm ‘ed’ ta gấp đôi ‘p’ -> mopped."
+  },
+  {
+    "q": "Chia dạng quá khứ đơn của động từ: They ____________ (bring) a book last week.",
+    "type": "rewrite",
+    "ans": "brought",
+    "ex": "Thì quá khứ đơn: Có ‘last week’ (tuần trước). ‘bring’ là động từ bất quy tắc -> brought.\nTạm dịch: Họ mang theo một cuốn sách vào tuần trước."
+  },
+  {
+    "q": "Chia dạng quá khứ đơn của động từ: She ____________ (find) a dog yesterday.",
+    "type": "rewrite",
+    "ans": "found",
+    "ex": "Thì quá khứ đơn: Có ‘yesterday’ (hôm qua). ‘find’ là động từ bất quy tắc -> found.\nTạm dịch: Cô tìm thấy một chú chó ngày hôm qua."
+  },
+  {
+    "q": "Chia dạng quá khứ đơn của động từ: She ____________ (visit) her parents last Sunday.",
+    "type": "rewrite",
+    "ans": "visited",
+    "ex": "Thì quá khứ đơn: Có ‘last Sunday’. ‘visit’ là động từ theo quy tắc -> visited.\nTạm dịch: Cô ghé thăm bố mẹ mình vào chủ nhật tuần trước."
+  },
+  {
+    "q": "Chia dạng quá khứ đơn của động từ: It ____________ (be) a nice day yesterday.",
+    "type": "rewrite",
+    "ans": "was",
+    "ex": "Thì quá khứ đơn: Có ‘yesterday’. Chủ ngữ là ‘It’ -> to be là ‘was’.\nTạm dịch: Hôm qua trời rất đẹp."
+  },
+  {
+    "q": "Chia dạng quá khứ đơn của động từ: We ____________ (be) late last night.",
+    "type": "rewrite",
+    "ans": "were",
+    "ex": "Thì quá khứ đơn: Có ‘last night’. Chủ ngữ là ‘We’ -> to be là ‘were’.\nTạm dịch: Tối qua chúng tôi tới muộn."
+  },
+  {
+    "q": "I _____ to the story last night.",
+    "opts": [
+      "A. listened",
+      "B. listen",
+      "C. am listening"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ đơn: Có ‘last night’. ‘listen’ theo quy tắc -> listened.\nTạm dịch: Tôi đã lắng nghe câu chuyện đó tối qua."
+  },
+  {
+    "q": "My grandmother _____ a teacher in 2000.",
+    "opts": [
+      "A. is",
+      "B. were",
+      "C. was"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ đơn: Có ‘in 2000’. Chủ ngữ ‘My grandmother’ số ít -> was.\nTạm dịch: Bà tôi là một giáo viên vào năm 2000."
+  },
+  {
+    "q": "I _____ a movie last week.",
+    "opts": [
+      "A. am watching",
+      "B. watched",
+      "C. watch"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ đơn: Có ‘last week’. ‘watch’ theo quy tắc -> watched.\nTạm dịch: Tôi đã xem một bộ phim vào tuần trước."
+  },
+  {
+    "q": "In 2010, we _____ in a small house in London.",
+    "opts": [
+      "A. live",
+      "B. lived",
+      "C. are living"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ đơn: Có ‘in 2010’. ‘live’ kết thúc bằng ‘e’ -> thêm ‘d’ thành lived.\nTạm dịch: Vào năm 2010, chúng tôi sống trong một ngôi nhà nhỏ ở Luân Đôn."
+  },
+  {
+    "q": "Bob _____ in the living room two hours ago.",
+    "opts": [
+      "A. are",
+      "B. is",
+      "C. was"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ đơn: Có ‘two hours ago’. Chủ ngữ ‘Bob’ tên riêng số ít -> was.\nTạm dịch: Bob đã ở trong phòng khách 2 giờ trước."
+  },
+  {
+    "q": "My son _____ the vase yesterday.",
+    "opts": [
+      "A. is breaking",
+      "B. breaks",
+      "C. broke"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ đơn: Có ‘yesterday’. ‘break’ bất quy tắc -> broke.\nTạm dịch: Con trai tôi đã làm vỡ chiếc bình ngày hôm qua."
+  },
+  {
+    "q": "My parents _____ a new car last year.",
+    "opts": [
+      "A. bought",
+      "B. buy",
+      "C. are buying"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ đơn: Có ‘last year’. ‘buy’ bất quy tắc -> bought.\nTạm dịch: Bố mẹ tôi đã mua một chiếc xe ô tô mới vào năm ngoái."
+  },
+  {
+    "q": "The children _____ in the yard yesterday.",
+    "opts": [
+      "A. is playing",
+      "B. play",
+      "C. played"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ đơn: Có ‘yesterday’. ‘play’ theo quy tắc -> played.\nTạm dịch: Lũ trẻ đã chơi ở trong vườn ngày hôm qua."
+  },
+  {
+    "q": "Her daughter _____ a beautiful picture last month.",
+    "opts": [
+      "A. is drawing",
+      "B. drew",
+      "C. draw"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ đơn: Có ‘last month’. ‘draw’ bất quy tắc -> drew.\nTạm dịch: Con gái cô ấy đã vẽ một bức tranh đẹp vào tháng trước."
+  },
+  {
+    "q": "It _____ last weekend.",
+    "opts": [
+      "A. rained",
+      "B. rains",
+      "C. rain"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ đơn: Có ‘last weekend’. ‘rain’ theo quy tắc -> rained.\nTạm dịch: Trời mưa vào cuối tuần trước."
+  }
 ],
 13:[
-  {q:'Câu phủ định Quá Khứ Đơn dùng:',opts:['A. doesn\'t + V','B. didn\'t + V','C. wasn\'t + V'],ans:1,ex:'Phủ định Simple Past: didn\'t + V nguyên thể.'},
-  {q:'She _____ come to the party.',opts:['A. didn\'t','B. doesn\'t','C. wasn\'t'],ans:0,ex:'Simple Past phủ định → didn\'t.'},
-  {q:'Câu hỏi Quá Khứ Đơn dùng:',opts:['A. Does + S + V?','B. Is + S + V-ing?','C. Did + S + V?'],ans:2,ex:'Câu hỏi Simple Past: Did + S + V nguyên thể?'},
-  {q:'Did you _____ to the gym yesterday?',opts:['A. went','B. go','C. goes'],ans:1,ex:'Sau Did → V nguyên thể.'},
-  {q:'She didn\'t _____ her homework.',opts:['A. does','B. did','C. do'],ans:2,ex:'Sau didn\'t → V nguyên thể.'},
-  {q:'Did he call you? — Yes, _____ .',opts:['A. he did','B. he does','C. he called'],ans:0,ex:'Trả lời ngắn: Yes, he did.'},
-  {q:'Did they go to school? — No, _____ .',opts:['A. they didn\'t','B. they don\'t','C. they weren\'t'],ans:0,ex:'No, they didn\'t.'},
-  {q:'I _____ not see him at the party.',opts:['A. does','B. did','C. do'],ans:1,ex:'did not + V nguyên thể.'},
-  {q:'Câu hỏi đúng của "She bought a car":',opts:['A. Did she buy a car?','B. Did she bought a car?','C. Does she buy a car?'],ans:0,ex:'Did + S + V nguyên thể? → Did she buy?'},
-  {q:'He didn\'t _____ at school yesterday.',opts:['A. is','B. was','C. be'],ans:2,ex:'didn\'t + be (V nguyên thể) → didn\'t be. Nhưng thường dùng wasn\'t.'},
-  {q:'_____ you understand the lesson?',opts:['A. Do','B. Did','C. Were'],ans:1,ex:'Quá khứ → Did.'},
-  {q:'We _____ not finish the project on time.',opts:['A. do','B. does','C. did'],ans:2,ex:'Phủ định Simple Past → did not.'}
+  {
+    "q": "Chia thì quá khứ đơn: My brother ____________ (not/pay) the bill last night.",
+    "type": "rewrite",
+    "ans": [
+      "did not pay",
+      "didn't pay"
+    ],
+    "ex": "Thì quá khứ đơn: Có ‘last night’. Câu phủ định với động từ thường ‘pay’ -> mượn trợ động từ ‘did’ và giữ nguyên ‘pay’.\nTạm dịch: Anh trai tôi đã không trả tiền cho hoá đơn tối qua."
+  },
+  {
+    "q": "Chia thì quá khứ đơn (câu nghi vấn ghi dạng 'Did - V'): _______ they _______ (win) the contest last Sunday?",
+    "type": "rewrite",
+    "ans": "Did - win",
+    "ex": "Thì quá khứ đơn: Có ‘last Sunday’. Câu nghi vấn -> mượn ‘Did’ và động từ ‘win’ giữ nguyên.\nTạm dịch: Có phải họ giành chiến thắng cuộc thi vào chủ nhật tuần trước không?"
+  },
+  {
+    "q": "Chia thì quá khứ đơn: We ____________ (be/not) at home last night.",
+    "type": "rewrite",
+    "ans": [
+      "were not",
+      "weren't"
+    ],
+    "ex": "Thì quá khứ đơn: Có ‘last night’. Chủ ngữ ‘we’ số nhiều -> were not / weren't.\nTạm dịch: Chúng tôi không có nhà vào tối qua."
+  },
+  {
+    "q": "Chia thì quá khứ đơn: They ____________ (not/ come) to the meeting yesterday.",
+    "type": "rewrite",
+    "ans": [
+      "did not come",
+      "didn't come"
+    ],
+    "ex": "Thì quá khứ đơn: Có ‘yesterday’. Câu phủ định với động từ thường ‘come’ -> did not come / didn't come.\nTạm dịch: Họ không tham dự cuộc họp ngày hôm qua."
+  },
+  {
+    "q": "Chia thì quá khứ đơn (câu nghi vấn ghi dạng 'Did - V'): _______ it _______ (rain) last week?",
+    "type": "rewrite",
+    "ans": "Did - rain",
+    "ex": "Thì quá khứ đơn: Có ‘last week’. Câu nghi vấn -> mượn ‘Did’ và động từ ‘rain’ giữ nguyên.\nTạm dịch: Có phải tuần trước trời mưa không?"
+  },
+  {
+    "q": "Trả lời câu hỏi (Hình ảnh: một gia đình mang vali ở sân bay): Were they at the airport? — Yes, they ____________.",
+    "type": "rewrite",
+    "ans": "were",
+    "ex": "Ta quan sát tranh thấy một gia đình đang ở sân bay -> trả lời Yes, they were.\nTạm dịch: Họ đang ở sân bay phải không? – Đúng vậy."
+  },
+  {
+    "q": "Trả lời câu hỏi (Hình ảnh: cậu bé cầm gậy bóng chày cạnh chiếc bình vỡ): Did the boy break the vase? — _______________",
+    "type": "rewrite",
+    "ans": "Yes, he did",
+    "ex": "Ta quan sát tranh thấy cậu bé làm vỡ chiếc lọ -> trả lời Yes, he did.\nTạm dịch: Có phải cậu bé làm vỡ chiếc lọ không? – Đúng vậy."
+  },
+  {
+    "q": "Trả lời câu hỏi (Hình ảnh: em bé ngủ rất ngon trong cũi): Did the baby cry last night? — No, _______________.",
+    "type": "rewrite",
+    "ans": [
+      "he didn't",
+      "he did not",
+      "she didn't",
+      "she did not"
+    ],
+    "ex": "Ta quan sát tranh thấy em bé ngủ rất ngon -> trả lời No, he/she didn't (hoặc did not).\nTạm dịch: Có phải tối qua em bé khóc không? – Không phải."
+  },
+  {
+    "q": "Trả lời câu hỏi (Hình ảnh: căn phòng ngủ rất gọn gàng, ngăn nắp): Was their bedroom tidy? — _______________",
+    "type": "rewrite",
+    "ans": "Yes, it was",
+    "ex": "Ta quan sát tranh thấy căn phòng rất gọn gàng -> trả lời Yes, it was.\nTạm dịch: Căn phòng của họ có gọn gàng không? – Có."
+  },
+  {
+    "q": "Trả lời câu hỏi (Hình ảnh: Hùng mặc áo phông đỏ, quần bò và đeo ba lô): Did Hung wear a suit to school? — _______________",
+    "type": "rewrite",
+    "ans": [
+      "No, he didn't",
+      "No, he did not"
+    ],
+    "ex": "Ta quan sát tranh thấy cậu trai mặc quần áo bình thường (không mặc com lê) -> No, he didn't / No, he did not.\nTạm dịch: Có phải Hùng mặc bộ com lê tới trường không? – Không phải."
+  },
+  {
+    "q": "My parents ________ the old house in 2000.",
+    "opts": [
+      "A. didn't sell",
+      "B. don't sell",
+      "C. doesn't sell"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ đơn: Có ‘in 2000’. Phủ định quá khứ đơn với động từ thường dùng didn't sell.\nTạm dịch: Bố mẹ tôi không bán căn nhà vào năm 2000."
+  },
+  {
+    "q": "________ your father work at a factory in 2014?",
+    "opts": [
+      "A. Does",
+      "B. Do",
+      "C. Did"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ đơn: Có ‘in 2014’. Câu nghi vấn quá khứ đơn dùng ‘Did’.\nTạm dịch: Có phải bố bạn làm việc trong một nhà máy vào năm 2014 không?"
+  },
+  {
+    "q": "Daniel ________ up late yesterday.",
+    "opts": [
+      "A. doesn't get",
+      "B. don't get",
+      "C. didn't get"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ đơn: Có ‘yesterday’. Phủ định quá khứ đơn dùng didn't get.\nTạm dịch: Daniel không dậy muộn vào hôm qua."
+  },
+  {
+    "q": "The vegetables ________ fresh yesterday.",
+    "opts": [
+      "A. isn't",
+      "B. weren't",
+      "C. wasn't"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ đơn: Có ‘yesterday’. Chủ ngữ ‘the vegetables’ số nhiều -> weren't.\nTạm dịch: Những rau củ này hôm qua không được tươi."
+  },
+  {
+    "q": "Did your child ________ a hat to school yesterday?",
+    "opts": [
+      "A. wearing",
+      "B. wore",
+      "C. wear"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ đơn: Đã có trợ động từ ‘Did’ nên động từ ‘wear’ giữ nguyên.\nTạm dịch: Có phải con bạn đội mũ tới trường hôm qua không?"
+  },
+  {
+    "q": "He ________ me a letter last month.",
+    "opts": [
+      "A. don't send",
+      "B. didn't send",
+      "C. doesn't send"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ đơn: Có ‘last month’. Phủ định dùng didn't send.\nTạm dịch: Anh ấy không gửi thư cho tôi vào tháng trước."
+  },
+  {
+    "q": "________ it hot yesterday?",
+    "opts": [
+      "A. Is",
+      "B. Was",
+      "C. Were"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ đơn: Có ‘yesterday’. Chủ ngữ ‘it’ -> dùng to be ‘Was’.\nTạm dịch: Hôm qua trời nóng à?"
+  },
+  {
+    "q": "My sister ________ new shoes last month.",
+    "opts": [
+      "A. didn't buy",
+      "B. don't buy",
+      "C. doesn't buy"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ đơn: Có ‘last month’. Phủ định dùng didn't buy.\nTạm dịch: Chị tôi không mua giày mới vào tháng trước."
+  },
+  {
+    "q": "Lucy ________ busy last night.",
+    "opts": [
+      "A. wasn't",
+      "B. weren't",
+      "C. aren't"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ đơn: Có ‘last night’. Chủ ngữ ‘Lucy’ tên riêng -> wasn't.\nTạm dịch: Tối qua Lucy không bận."
+  },
+  {
+    "q": "________ the party last week funny?",
+    "opts": [
+      "A. Were",
+      "B. Was",
+      "C. Are"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ đơn: Có ‘last week’. Chủ ngữ ‘the party’ số ít -> Was.\nTạm dịch: Bữa tiệc tuần trước có thú vị không?"
+  }
 ],
 14:[
-  {q:'Công thức Quá Khứ Tiếp Diễn là:',opts:['A. S + was/were + V-ing','B. S + did + V','C. S + V-ed'],ans:0,ex:'Past Continuous: S + was/were + V-ing.'},
-  {q:'I _____ TV at 8 pm last night.',opts:['A. watched','B. was watching','C. watch'],ans:1,ex:'Đang xảy ra tại 8pm → was watching.'},
-  {q:'They _____ football when it rained.',opts:['A. played','B. were playing','C. play'],ans:1,ex:'Hành động đang diễn ra bị gián đoạn → were playing.'},
-  {q:'She _____ on the phone at 9 am.',opts:['A. talked','B. was talking','C. talk'],ans:1,ex:'Thời điểm cụ thể → was talking.'},
-  {q:'"When I arrived, she _____ ." Điền đúng:',opts:['A. slept','B. was sleeping','C. sleep'],ans:1,ex:'Hành động đang xảy ra khi hành động khác xảy đến → was sleeping.'},
-  {q:'We _____ dinner when the phone rang.',opts:['A. had','B. were having','C. have'],ans:1,ex:'when + rang → hành động bị gián đoạn → were having.'},
-  {q:'Cấu trúc thường gặp với Past Continuous:',opts:['A. While + Past Cont, Simple Past','B. Although + Past Cont','C. Until + Past Cont'],ans:0,ex:'While I was sleeping, he called. = Past Cont + Simple Past.'},
-  {q:'He _____ at 10 o\'clock last night. (ngủ)',opts:['A. slept','B. was sleeping','C. sleeps'],ans:1,ex:'Tại thời điểm 10 o\'clock → was sleeping.'},
-  {q:'Was he studying when you called? — Yes, _____ .',opts:['A. he was','B. he did','C. he is'],ans:0,ex:'Yes, he was.'},
-  {q:'They _____ not _____ attention in class.',opts:['A. were / paying','B. did / pay','C. was / pay'],ans:0,ex:'Phủ định Past Cont: were not paying.'},
-  {q:'I _____ a shower when the doorbell rang.',opts:['A. had','B. was having','C. have'],ans:1,ex:'when + gián đoạn → was having.'},
-  {q:'While she _____ the dishes, he cooked.',opts:['A. washed','B. was washing','C. wash'],ans:1,ex:'while + Past Continuous: was washing.'}
+  {
+    "q": "Chia thì quá khứ tiếp diễn: I ________________ (chat) with my friends at 9.30 last night.",
+    "type": "rewrite",
+    "ans": "was chatting",
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 9.30 last night’. Chủ ngữ I -> was; ‘chat’ gấp đôi ‘t’ trước khi thêm ‘ing’ -> was chatting.\nTạm dịch: Tôi đang tán gẫu với bạn tôi vào lúc 9.30 tối qua."
+  },
+  {
+    "q": "Chia thì quá khứ tiếp diễn: His children ________________ (not/play) games when he came home.",
+    "type": "rewrite",
+    "ans": [
+      "were not playing",
+      "weren't playing"
+    ],
+    "ex": "Thì quá khứ tiếp diễn: Hành động xen vào ‘when he came home’. Chủ ngữ ‘his children’ số nhiều -> were not playing / weren't playing.\nTạm dịch: Lúc anh về nhà, những đứa con của anh không có đang chơi điện tử."
+  },
+  {
+    "q": "Chia thì quá khứ tiếp diễn: My father ________________ (fix) my bicycle at 4.30 yesterday.",
+    "type": "rewrite",
+    "ans": "was fixing",
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 4.30 yesterday’. Chủ ngữ ‘my father’ số ít -> was fixing. Lưu ý: động từ kết thúc bằng ‘x’ không gấp đôi ‘x’.\nTạm dịch: Bố tôi đang sửa xe cho tôi lúc 4.30 hôm qua."
+  },
+  {
+    "q": "Chia thì quá khứ tiếp diễn (câu nghi vấn ghi dạng 'Was/Were - V-ing'): ______ he _______ (work) at the factory at 5.00 yesterday?",
+    "type": "rewrite",
+    "ans": "Was - working",
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 5.00 yesterday’. Chủ ngữ ‘he’ -> Was - working.\nTạm dịch: Có phải anh ấy đang làm việc ở nhà máy lúc 5h hôm qua không?"
+  },
+  {
+    "q": "Chia thì quá khứ tiếp diễn: Their parents ________________ (drive) to the supermarket at 3.30 yesterday.",
+    "type": "rewrite",
+    "ans": "were driving",
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 3.30 yesterday’. Chủ ngữ ‘their parents’ số nhiều -> were; ‘drive’ bỏ ‘e’ thêm ‘ing’ -> were driving.\nTạm dịch: Bố mẹ họ đang lái xe tới siêu thị lúc 3.30 hôm qua."
+  },
+  {
+    "q": "At 5.00 yesterday, we __________ the movie.",
+    "opts": [
+      "A. watched",
+      "B. were watching"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ tiếp diễn: Có thời điểm xác định ‘At 5.00 yesterday’. Chủ ngữ ‘we’ -> were watching.\nTạm dịch: Vào lúc 5.00 hôm qua, chúng tôi đang xem phim."
+  },
+  {
+    "q": "Yesterday I met her when I __________.",
+    "opts": [
+      "A. am walking",
+      "B. was walking"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ tiếp diễn: Có hành động xen vào ‘I met her’. Chủ ngữ ‘I’ -> was walking.\nTạm dịch: Hôm qua tôi gặp cô ấy khi tôi đang đi bộ."
+  },
+  {
+    "q": "I __________ at home yesterday.",
+    "opts": [
+      "A. didn't stay",
+      "B. wasn't staying"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ đơn: Chỉ có ‘yesterday’ (không có giờ cụ thể) -> dùng quá khứ đơn ‘didn't stay’.\nTạm dịch: Tôi không ở nhà hôm qua."
+  },
+  {
+    "q": "We __________ an accident last month.",
+    "opts": [
+      "A. had",
+      "B. were having"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ đơn: Có ‘last month’ -> dùng quá khứ đơn ‘had’.\nTạm dịch: Chúng tôi đã gặp tai nạn vào tháng trước."
+  },
+  {
+    "q": "They __________ to music when I came last night.",
+    "opts": [
+      "A. are listening",
+      "B. were listening"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ tiếp diễn: Có hành động xen vào ‘when I came’. Chủ ngữ ‘they’ -> were listening.\nTạm dịch: Họ đang nghe nhạc lúc tôi tới tối qua."
+  },
+  {
+    "q": "Jina __________ with her family at 10.00 last night.",
+    "opts": [
+      "A. is talking",
+      "B. was talking",
+      "C. talked"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 10.00 last night’. Chủ ngữ ‘Jina’ -> was talking.\nTạm dịch: Jina đang nói chuyện với gia đình vào lúc 10h đêm qua."
+  },
+  {
+    "q": "She __________ for the bus at 4.30 yesterday.",
+    "opts": [
+      "A. wait",
+      "B. are waiting",
+      "C. was waiting"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 4.30 yesterday’. Chủ ngữ ‘She’ -> was waiting.\nTạm dịch: Cô ấy đang chờ xe buýt lúc 4.30 hôm qua."
+  },
+  {
+    "q": "I __________ a cartoon at 4 p.m. yesterday.",
+    "opts": [
+      "A. was watching",
+      "B. am watching",
+      "C. watched"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 4 p.m. yesterday’. Chủ ngữ ‘I’ -> was watching.\nTạm dịch: Tôi đang xem một bộ phim hoạt hình vào lúc 4h chiều qua."
+  },
+  {
+    "q": "My mother __________ the clothes at 8.00 last night.",
+    "opts": [
+      "A. aren't washing",
+      "B. wasn't washing",
+      "C. don't wash"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 8.00 last night’. Chủ ngữ ‘My mother’ số ít -> wasn't washing.\nTạm dịch: Mẹ tôi không có đang giặt quần áo lúc 8h tối qua."
+  },
+  {
+    "q": "His friend __________ coffee at 6.30 yesterday.",
+    "opts": [
+      "A. am drinking",
+      "B. drink",
+      "C. was drinking"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 6.30 yesterday’. Chủ ngữ ‘His friend’ số ít -> was drinking.\nTạm dịch: Bạn anh ấy đang uống cà phê lúc 6.30 hôm qua."
+  },
+  {
+    "q": "When I came yesterday, she __________ in the kitchen.",
+    "opts": [
+      "A. is cooking",
+      "B. cooks",
+      "C. was cooking"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ tiếp diễn: Hành động đang diễn ra khi hành động khác xen vào (‘When I came’). Chủ ngữ ‘she’ -> was cooking.\nTạm dịch: Hôm qua khi tôi đến, cô ấy đang nấu ăn trong bếp."
+  },
+  {
+    "q": "The boys __________ volleyball at 6.00 yesterday afternoon.",
+    "opts": [
+      "A. aren't playing",
+      "B. don't play",
+      "C. weren't playing"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 6.00 yesterday afternoon’. Chủ ngữ ‘The boys’ số nhiều -> weren't playing.\nTạm dịch: Những cậu bé không chơi bóng chuyền lúc 6h chiều hôm qua."
+  },
+  {
+    "q": "They __________ breakfast when we arrived yesterday.",
+    "opts": [
+      "A. were having",
+      "B. is having",
+      "C. are having"
+    ],
+    "ans": 0,
+    "ex": "Thì quá khứ tiếp diễn: Hành động xen vào ‘when we arrived’. Chủ ngữ ‘They’ -> were; ‘have’ bỏ ‘e’ thêm ‘ing’ -> were having.\nTạm dịch: Họ đang ăn sáng khi chúng tôi đến hôm qua."
+  },
+  {
+    "q": "I __________ to school when I met Tim.",
+    "opts": [
+      "A. is going",
+      "B. go",
+      "C. was going"
+    ],
+    "ans": 2,
+    "ex": "Thì quá khứ tiếp diễn: Hành động xen vào ‘when I met Tim’. Chủ ngữ ‘I’ -> was going.\nTạm dịch: Tôi đang đi tới trường thì gặp Tim."
+  },
+  {
+    "q": "_______ your children _______ homework at 3.30 yesterday?",
+    "opts": [
+      "A. Does – do",
+      "B. Were – doing",
+      "C. Did – did"
+    ],
+    "ans": 1,
+    "ex": "Thì quá khứ tiếp diễn: Có ‘at 3.30 yesterday’. Chủ ngữ ‘your children’ số nhiều -> Were – doing.\nTạm dịch: Có phải những đứa con của bạn đang làm bài tập về nhà lúc 3.30 hôm qua không?"
+  }
 ],
 15:[
-  {q:'Công thức Hiện Tại Hoàn Thành là:',opts:['A. S + had + V3','B. S + have/has + V3','C. S + will have + V3'],ans:1,ex:'Present Perfect: have/has + V3 (past participle).'},
-  {q:'She _____ lived here for 5 years.',opts:['A. has','B. have','C. had'],ans:0,ex:'She (ngôi 3) → has.'},
-  {q:'"for" trong Present Perfect chỉ:',opts:['A. Điểm bắt đầu','B. Khoảng thời gian','C. Thời điểm cụ thể'],ans:1,ex:'for + khoảng thời gian: for 5 years.'},
-  {q:'"since" trong Present Perfect chỉ:',opts:['A. Khoảng thời gian','B. Điểm bắt đầu','C. Mục đích'],ans:1,ex:'since + điểm bắt đầu: since 2020.'},
-  {q:'I _____ never been to Japan.',opts:['A. has','B. have','C. had'],ans:1,ex:'I → have. never đứng giữa have và V3.'},
-  {q:'Have you _____ this movie?',opts:['A. see','B. saw','C. seen'],ans:2,ex:'Sau have → V3. see → seen.'},
-  {q:'She has _____ her homework.',opts:['A. finish','B. finished','C. finishing'],ans:1,ex:'has + V3 → finished.'},
-  {q:'They _____ just arrived.',opts:['A. has','B. have','C. had'],ans:1,ex:'They → have. just = vừa mới.'},
-  {q:'"yet" dùng trong câu:',opts:['A. Khẳng định','B. Phủ định và nghi vấn','C. Chỉ nghi vấn'],ans:1,ex:'yet dùng trong câu phủ định và nghi vấn: I haven\'t done it yet.'},
-  {q:'"already" dùng trong câu:',opts:['A. Phủ định','B. Khẳng định','C. Chỉ nghi vấn'],ans:1,ex:'already dùng trong câu khẳng định: She has already eaten.'},
-  {q:'He _____ worked here since 2015.',opts:['A. have','B. has','C. had'],ans:1,ex:'He → has.'},
-  {q:'Have they _____ the report? — Yes, they _____ .',opts:['A. finish / have','B. finished / have','C. finished / has'],ans:1,ex:'finished (V3) + Yes, they have.'}
+  {
+    "q": "Cho dạng quá khứ phân từ (V-ed / cột 3) của động từ: stop",
+    "type": "rewrite",
+    "ans": "stopped",
+    "ex": "Động từ ‘stop’ kết thúc là ‘p’, trước nó là nguyên âm duy nhất, nên ta gấp đôi ‘p’ trước khi thêm ‘ed’ -> stopped."
+  },
+  {
+    "q": "Cho dạng quá khứ phân từ (V-ed / cột 3) của động từ: marry",
+    "type": "rewrite",
+    "ans": "married",
+    "ex": "Động từ ‘marry’ kết thúc bằng ‘y’, trước nó là một phụ âm, nên ta chuyển ‘y’ thành ‘i’ rồi thêm ‘ed’ -> married."
+  },
+  {
+    "q": "Cho dạng quá khứ phân từ (V-ed / cột 3) của động từ: be",
+    "type": "rewrite",
+    "ans": "been",
+    "ex": "Động từ ‘be’ là động từ bất quy tắc, cột 3 là ‘been’."
+  },
+  {
+    "q": "Cho dạng quá khứ phân từ (V-ed / cột 3) của động từ: eat",
+    "type": "rewrite",
+    "ans": "eaten",
+    "ex": "Động từ ‘eat’ là động từ bất quy tắc, cột 3 là ‘eaten’."
+  },
+  {
+    "q": "Cho dạng quá khứ phân từ (V-ed / cột 3) của động từ: tell",
+    "type": "rewrite",
+    "ans": "told",
+    "ex": "Động từ ‘tell’ là động từ bất quy tắc, cột 3 là ‘told’."
+  },
+  {
+    "q": "I ________ lived here for 5 years.",
+    "opts": [
+      "A. have",
+      "B. has"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại hoàn thành: Có ‘for 5 years’. Chủ ngữ ‘I’ -> have.\nTạm dịch: Tôi đã sống ở đây được 5 năm rồi."
+  },
+  {
+    "q": "She ________ worked at the factory for 2 months.",
+    "opts": [
+      "A. have",
+      "B. has"
+    ],
+    "ans": 1,
+    "ex": "Thì hiện tại hoàn thành: Có ‘for 2 months’. Chủ ngữ ‘She’ -> has.\nTạm dịch: Cô ấy đã làm việc ở nhà máy được 2 tháng rồi."
+  },
+  {
+    "q": "We ________ just received a message from her.",
+    "opts": [
+      "A. have",
+      "B. has"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại hoàn thành: Có ‘just’. Chủ ngữ ‘We’ -> have.\nTạm dịch: Chúng tôi vừa mới nhận được một tin nhắn từ cô ấy."
+  },
+  {
+    "q": "He ________ just lost his key.",
+    "opts": [
+      "A. have",
+      "B. has"
+    ],
+    "ans": 1,
+    "ex": "Thì hiện tại hoàn thành: Có ‘just’. Chủ ngữ ‘He’ -> has.\nTạm dịch: Anh ấy vừa mới làm mất chìa khoá."
+  },
+  {
+    "q": "________ you ever been to Paris?",
+    "opts": [
+      "A. Have",
+      "B. Has"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại hoàn thành: Có ‘ever’. Chủ ngữ ‘you’ -> Have.\nTạm dịch: Bạn đã từng tới Paris chưa?"
+  },
+  {
+    "q": "Chia thì hiện tại hoàn thành: They _____________ (fix) the bicycle since 8.00 a.m.",
+    "type": "rewrite",
+    "ans": "have fixed",
+    "ex": "Thì hiện tại hoàn thành: Có ‘since 8.00 a.m.’. Chủ ngữ ‘They’ -> have fixed.\nTạm dịch: Họ đã sửa chiếc xe đạp từ lúc 8h sáng."
+  },
+  {
+    "q": "Chia thì hiện tại hoàn thành: He _____________ (live) here for 6 months.",
+    "type": "rewrite",
+    "ans": "has lived",
+    "ex": "Thì hiện tại hoàn thành: Có ‘for 6 months’. Chủ ngữ ‘He’ -> has lived.\nTạm dịch: Anh ấy đã sống ở đây được 6 tháng rồi."
+  },
+  {
+    "q": "Chia thì hiện tại hoàn thành (2 chỗ trống ghi dạng 'has - V3'): My father _________ recently _________ (paint) my room.",
+    "type": "rewrite",
+    "ans": "has - painted",
+    "ex": "Thì hiện tại hoàn thành: Có ‘recently’. Chủ ngữ ‘My father’ số ít -> has - painted.\nTạm dịch: Bố tôi gần đây đã sơn phòng cho tôi."
+  },
+  {
+    "q": "Chia thì hiện tại hoàn thành: My sister _____________ (run) in the park for 20 minutes.",
+    "type": "rewrite",
+    "ans": "has run",
+    "ex": "Thì hiện tại hoàn thành: Có ‘for 20 minutes’. Chủ ngữ ‘My sister’ số ít -> has run (cột 3 của run là run).\nTạm dịch: Chị tôi đã chạy trong công viên được 20 phút rồi."
+  },
+  {
+    "q": "Chia thì hiện tại hoàn thành: We _____________ (study) English for 3 weeks.",
+    "type": "rewrite",
+    "ans": "have studied",
+    "ex": "Thì hiện tại hoàn thành: Có ‘for 3 weeks’. Chủ ngữ ‘We’ -> have studied.\nTạm dịch: Chúng tôi đã học tiếng Anh được 3 tuần rồi."
+  },
+  {
+    "q": "She ________ this game for 3 hours.",
+    "opts": [
+      "A. has played",
+      "B. have played",
+      "C. is playing"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại hoàn thành: Có ‘for 3 hours’. Chủ ngữ ‘She’ -> has played.\nTạm dịch: Cô ấy đã chơi trò chơi này được 3 tiếng rồi."
+  },
+  {
+    "q": "Have you ever ________ chess?",
+    "opts": [
+      "A. play",
+      "B. playing",
+      "C. played"
+    ],
+    "ans": 2,
+    "ex": "Thì hiện tại hoàn thành: Sau ‘Have you ever...’ dùng V3/ed -> played.\nTạm dịch: Bạn đã từng chơi cờ chưa?"
+  },
+  {
+    "q": "We ________ already watched that movie.",
+    "opts": [
+      "A. has",
+      "B. have",
+      "C. didn't"
+    ],
+    "ans": 1,
+    "ex": "Thì hiện tại hoàn thành: Có ‘already’. Chủ ngữ ‘We’ -> have.\nTạm dịch: Chúng tôi đã xem bộ phim đó rồi."
+  },
+  {
+    "q": "She ________ already ________ her homework.",
+    "opts": [
+      "A. has – finished",
+      "B. have – finished",
+      "C. doesn't – finish"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại hoàn thành: Có ‘already’. Chủ ngữ ‘She’ -> has – finished.\nTạm dịch: Cô ấy đã hoàn thành bài tập về nhà."
+  },
+  {
+    "q": "We have just ________ breakfast.",
+    "opts": [
+      "A. had",
+      "B. have",
+      "C. has"
+    ],
+    "ans": 0,
+    "ex": "Thì hiện tại hoàn thành: Sau ‘have just’ dùng cột 3 của ‘have’ là ‘had’.\nTạm dịch: Chúng tôi vừa mới ăn sáng."
+  },
+  {
+    "q": "He ________ this watch for 5 years.",
+    "opts": [
+      "A. was wearing",
+      "B. has worn",
+      "C. wears"
+    ],
+    "ans": 1,
+    "ex": "Thì hiện tại hoàn thành: Có ‘for 5 years’. Chủ ngữ ‘He’ -> has worn (cột 3 của wear là worn).\nTạm dịch: Anh ấy đã đeo chiếc đồng hồ này được 5 năm rồi."
+  },
+  {
+    "q": "________ your daughter ever drawn a picture?",
+    "opts": [
+      "A. Have",
+      "B. Has",
+      "C. Did"
+    ],
+    "ans": 1,
+    "ex": "Thì hiện tại hoàn thành: Có ‘ever’. Chủ ngữ ‘your daughter’ số ít -> Has.\nTạm dịch: Con gái bạn đã từng vẽ một bức tranh chưa?"
+  },
+  {
+    "q": "My parents have recently ________ a new house.",
+    "opts": [
+      "A. buys",
+      "B. buy",
+      "C. bought"
+    ],
+    "ans": 2,
+    "ex": "Thì hiện tại hoàn thành: Sau ‘have recently’ dùng cột 3 của ‘buy’ là ‘bought’.\nTạm dịch: Bố mẹ tôi gần đây đã mua một căn nhà mới."
+  },
+  {
+    "q": "She ________ just ________ her keys.",
+    "opts": [
+      "A. is – finding",
+      "B. have – found",
+      "C. has – found"
+    ],
+    "ans": 2,
+    "ex": "Thì hiện tại hoàn thành: Có ‘just’. Chủ ngữ ‘She’ -> has – found (cột 3 của find).\nTạm dịch: Cô ấy vừa mới tìm được chìa khoá của mình."
+  },
+  {
+    "q": "They ________ her since 2010.",
+    "opts": [
+      "A. don't see",
+      "B. didn't see",
+      "C. haven't seen"
+    ],
+    "ans": 2,
+    "ex": "Thì hiện tại hoàn thành: Có ‘since 2010’. Chủ ngữ ‘They’ -> haven't seen (cột 3 của see).\nTạm dịch: Họ đã không gặp cô ấy từ năm 2010."
+  }
 ],
 16:[
   {q:'Công thức Tương Lai Đơn với "will" là:',opts:['A. S + will + V','B. S + will + V-s','C. S + will + V-ing'],ans:0,ex:'Simple Future: S + will + V nguyên thể.'},
@@ -2459,14 +3349,48 @@ const QUIZ={
 };
 
 // ═══════════════════════════════════════════════
-// STATE & STORAGE
+// SVG ICONS & STATE
 // ═══════════════════════════════════════════════
+const SVG={
+  check:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  circle:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>',
+  play:'<svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+  pause:'<svg class="ico" style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+  prev:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>',
+  next:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>',
+  vol:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+};
+
 let state={currentDay:null,currentTab:0,quizState:null,lessonPage:0,quizPage:0,ansPage:0};
-function save(){localStorage.setItem('eng48_v2',JSON.stringify(progress))}
-function load(){try{return JSON.parse(localStorage.getItem('eng48_v2'))||{}}catch{return{}}}
+function save(){localStorage.setItem('eng48_v3',JSON.stringify(progress))}
+function load(){
+  try{
+    const v3=localStorage.getItem('eng48_v3');
+    if(v3)return JSON.parse(v3)||{};
+    const v2=JSON.parse(localStorage.getItem('eng48_v2')||'{}');
+    const migrated={};
+    DAYS.forEach(u=>{
+      const entries=u.srcDays.map(sd=>v2[sd]).filter(Boolean);
+      if(entries.length){
+        const done=entries.some(e=>e.status==='done');
+        const studying=entries.some(e=>e.status==='studying');
+        const scores=entries.map(e=>e.score).filter(s=>s!=null);
+        const subScores={};
+        u.srcDays.forEach(sd=>{if(v2[sd]&&v2[sd].score!=null)subScores[sd]=v2[sd].score;});
+        migrated[u.d]={
+          status:done?'done':(studying?'studying':'pending'),
+          score:scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null,
+          subScores,
+          attempts:entries.reduce((a,e)=>a+(e.attempts||0),0),
+          lastDate:entries[0].lastDate||null
+        };
+      }
+    });
+    return migrated;
+  }catch{return{}}
+}
 
 let progress=load();
-// progress[dayNum] = {status:'pending'|'studying'|'done', score:0-100, attempts:0, lastDate:'YYYY-MM-DD'}
 
 // ═══════════════════════════════════════════════
 // UTILITY
@@ -2476,6 +3400,8 @@ function today(){let d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+
 function imgPath(d,type,page){return `assets/day${pad(d)}/${type}_p${pad(page)}.jpg`}
 function audioPath(folder,file){return encodeURIComponent(folder)+'/'+encodeURIComponent(file)}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function formatQ(s){return esc(s).replace(/&lt;u(?:>|&gt;)(.*?)&lt;\/u(?:>|&gt;)/g,'<u style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--accent-navy);font-weight:700">$1</u>')}
+function getUnit(id){return DAYS.find(d=>d.d===id)}
 
 function toast(msg,type='info'){
   const c=document.getElementById('toast-container');
@@ -2508,6 +3434,10 @@ function calcStreak(){
 // VIEWS
 // ═══════════════════════════════════════════════
 function showView(v){
+  if(v!=='day'){
+    if(quizTimer){clearInterval(quizTimer);quizTimer=null;}
+    if(audioEl){audioEl.pause();}
+  }
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(el=>el.classList.remove('active'));
@@ -2520,13 +3450,15 @@ function showView(v){
 function updateHeader(){
   const {done,avg}=getStats();
   const hd=document.getElementById('h-done');
+  const ht=document.getElementById('h-total');
   const ha=document.getElementById('h-avg');
   if(hd) hd.textContent=done;
+  if(ht) ht.textContent=DAYS.length;
   if(ha) ha.textContent=avg!=null?avg+'%':'—';
 }
 
 // ═══════════════════════════════════════════════
-// DASHBOARD & STATUS MANAGEMENT (FRONTEND PERSISTENCE)
+// DASHBOARD & STATUS MANAGEMENT
 // ═══════════════════════════════════════════════
 let currentFilter='all';
 let statusFilter='all';
@@ -2546,64 +3478,71 @@ function filterProgress(s,btn){
 }
 
 function updateTrackerBar(){
+  const total=DAYS.length;
   const doneCount=DAYS.filter(d=>(progress[d.d]&&progress[d.d].status==='done')).length;
-  const pendingCount=DAYS.length-doneCount;
-  const pct=Math.round((doneCount/DAYS.length)*100);
+  const pendingCount=total-doneCount;
+  const pct=Math.round((doneCount/total)*100);
 
   const doneEl=document.getElementById('tb-done-count');
+  const totEl=document.getElementById('tb-total-count');
   const pctEl=document.getElementById('tb-pct-badge');
   const barEl=document.getElementById('tb-progress-bar');
+  const fAllEl=document.getElementById('tb-filter-all');
   const fDoneEl=document.getElementById('tb-filter-done');
   const fPendingEl=document.getElementById('tb-filter-pending');
 
   if(doneEl) doneEl.textContent=doneCount;
+  if(totEl) totEl.textContent=total;
   if(pctEl) pctEl.textContent=pct+'%';
   if(barEl) barEl.style.width=pct+'%';
+  if(fAllEl) fAllEl.textContent=total;
   if(fDoneEl) fDoneEl.textContent=doneCount;
   if(fPendingEl) fPendingEl.textContent=pendingCount;
 }
 
-function toggleDayStatus(dayNum, e){
+function toggleDayStatus(unitId, e){
   if(e) e.stopPropagation();
-  if(!progress[dayNum]) progress[dayNum]={status:'pending',attempts:0};
-  const isCurrentlyDone = progress[dayNum].status==='done';
+  if(!progress[unitId]) progress[unitId]={status:'pending',attempts:0};
+  const isCurrentlyDone = progress[unitId].status==='done';
   if(isCurrentlyDone){
-    progress[dayNum].status='pending';
-    toast(`Ngày ${dayNum}: Đã chuyển về Chưa hoàn thành`,'info');
+    progress[unitId].status='pending';
+    toast(`Unit ${unitId}: Marked as pending`,'info');
   } else {
-    progress[dayNum].status='done';
-    progress[dayNum].lastDate=today();
-    progress[dayNum].completedAt=new Date().toISOString();
-    toast(`Ngày ${dayNum}: Đã đánh dấu Hoàn thành! 🎉`,'success');
+    progress[unitId].status='done';
+    progress[unitId].lastDate=today();
+    progress[unitId].completedAt=new Date().toISOString();
+    toast(`Unit ${unitId}: Completed`,'success');
   }
   save();
   renderDashboard();
   updateTrackerBar();
   updateHeader();
-  if(state.currentDay===dayNum){
-    renderDayStatusControls(dayNum);
+  if(state.currentDay===unitId){
+    renderDayStatusControls(unitId);
   }
 }
 
-function renderDayStatusControls(dayNum){
-  const p=progress[dayNum]||{status:'pending'};
+function renderDayStatusControls(unitId){
+  const unit=getUnit(unitId);
+  const p=progress[unitId]||{status:'pending'};
   const isDone=p.status==='done';
   const actionEl=document.getElementById('day-detail-action');
   if(actionEl){
-    actionEl.innerHTML=`<button class="btn btn-sm ${isDone?'btn-status-done':'btn-status-undone'}" onclick="toggleDayStatus(${dayNum})" title="Nhấn để chuyển đổi trạng thái Hoàn thành / Chưa hoàn thành">
-      <span style="font-weight:800;margin-right:4px">${isDone?'✓':'○'}</span>
-      <span>${isDone?'Đã hoàn thành':'Đánh dấu Hoàn thành'}</span>
+    actionEl.innerHTML=`<button class="btn btn-sm ${isDone?'btn-status-done':'btn-status-undone'}" onclick="toggleDayStatus(${unitId})">
+      ${isDone?SVG.check:SVG.circle}
+      <span>${isDone?'Completed':'Mark Done'}</span>
     </button>`;
   }
   const footerEl=document.getElementById('day-complete-footer');
   if(footerEl){
+    const label = unit && unit.srcDays.length>1 ? `Unit ${unitId} (Days ${unit.srcDays[0]}–${unit.srcDays[unit.srcDays.length-1]})` : `Unit ${unitId}`;
     footerEl.innerHTML=`<div class="lesson-footer-complete ${isDone?'is-done':''}">
       <div class="lfc-text">
-        <strong>${isDone?'🎉 Bạn đã hoàn thành Ngày '+dayNum+'!':'📖 Đã học xong nội dung Ngày '+dayNum+'?'}</strong>
-        <p>${isDone?'Tiến độ đã được lưu trên trình duyệt của bạn. Bạn có thể nhấn để ôn lại sau.':'Nhấn nút bên dưới để lưu trạng thái Đã hoàn thành trên trình duyệt.'}</p>
+        <strong>${label}: ${unit?esc(unit.title):''}</strong>
       </div>
-      <button class="btn ${isDone?'btn-secondary':'btn-primary'}" onclick="toggleDayStatus(${dayNum})">
-        ${isDone?'↩ Đánh dấu Chưa hoàn thành':'✓ Đánh dấu Đã hoàn thành'}
+      <button class="btn ${isDone?'btn-secondary':'btn-primary'}" onclick="toggleDayStatus(${unitId})">
+        ${isDone?SVG.circle:SVG.check}
+        <span>${isDone?'Mark Pending':'Mark Completed'}</span>
       </button>
     </div>`;
   }
@@ -2612,8 +3551,8 @@ function renderDayStatusControls(dayNum){
 function exportData(){
   try{
     const data={
-      app:'48_ngay_lay_goc_tieng_anh',
-      version:'2.0',
+      app:'48_day_english_foundation',
+      version:'3.0',
       exportedAt:new Date().toISOString(),
       progress:progress
     };
@@ -2622,14 +3561,14 @@ function exportData(){
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
     a.href=url;
-    a.download=`tien_do_tieng_anh_${today()}.json`;
+    a.download=`english_progress_${today()}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    toast('Đã xuất file sao lưu tiến độ thành công! 📥','success');
+    toast('Backup exported','success');
   }catch(e){
-    toast('Không thể xuất file: '+e.message,'error');
+    toast('Export failed: '+e.message,'error');
   }
 }
 
@@ -2646,16 +3585,16 @@ function importData(){
         const parsed=JSON.parse(event.target.result);
         const importedProgress=parsed.progress||parsed;
         if(typeof importedProgress!=='object'||importedProgress===null){
-          throw new Error('Dữ liệu không hợp lệ.');
+          throw new Error('Invalid JSON data.');
         }
         progress=importedProgress;
         save();
         renderDashboard();
         updateTrackerBar();
         updateHeader();
-        toast('Đã khôi phục dữ liệu tiến độ thành công! 🎉','success');
+        toast('Progress restored','success');
       }catch(err){
-        toast('Lỗi đọc file: '+err.message,'error');
+        toast('Import error: '+err.message,'error');
       }
     };
     reader.readAsText(file);
@@ -2666,9 +3605,11 @@ function importData(){
 function renderDashboard(){
   const {done,avg}=getStats();
   const streak=calcStreak();
+  const scTot=document.getElementById('sc-total');
   const scDone=document.getElementById('sc-done');
   const scAvg=document.getElementById('sc-avg');
   const scStreak=document.getElementById('sc-streak');
+  if(scTot) scTot.textContent=DAYS.length;
   if(scDone) scDone.textContent=done;
   if(scAvg) scAvg.textContent=avg!=null?avg+'%':'—';
   if(scStreak) scStreak.textContent=streak;
@@ -2687,11 +3628,11 @@ function renderDashboard(){
 
   if(filtered.length===0){
     const msg = statusFilter==='done'
-      ? 'Chưa có bài nào được đánh dấu hoàn thành.'
+      ? 'No completed units yet.'
       : statusFilter==='pending'
-      ? 'Tuyệt vời! Bạn đã hoàn thành tất cả các bài học.'
-      : 'Không tìm thấy bài học nào phù hợp.';
-    grid.innerHTML=`<div class="empty"><h3>${msg}</h3><p>Hãy thử chọn bộ lọc khác bên trên.</p></div>`;
+      ? 'All units completed.'
+      : 'No matching units found.';
+    grid.innerHTML=`<div class="empty"><h3>${msg}</h3></div>`;
     return;
   }
 
@@ -2703,32 +3644,32 @@ function renderDashboard(){
     const pct=isDone?100:(score!=null?score:0);
     const pbClass=pct>=75?'pb-green':pct>=40?'pb-amber':'pb-blue';
     const statusBadge=isDone?'badge-done':status==='studying'?'badge-progress':'badge-pending';
-    const statusLabel=isDone?'Đã hoàn thành':status==='studying'?'Đang học':'Chưa học';
+    const statusLabel=isDone?'Completed':status==='studying'?'In Progress':'Not Started';
     const scoreClass=score!=null?(score>=75?'high':score>=50?'mid':'low'):'';
     const hasAudio=d.audio&&d.audio.length>0;
-    const pc=PAGE_COUNTS[d.d]||{lesson:0,quiz:0,answer:0};
-    const startLabel=isDone?'Xem lại':status==='studying'?'Học tiếp':'Bắt đầu';
+    const hasNative=typeof LESSON_CONTENT!=='undefined' && d.srcDays.every(sd=>LESSON_CONTENT[sd]);
+    const dayRangeChip=d.srcDays.length>1?`<span class="dc-chip">Days ${d.srcDays[0]}&ndash;${d.srcDays[d.srcDays.length-1]}</span>`:'';
+    const nativeChip=hasNative?`<span class="dc-chip native"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Interactive</span>`:'';
+    const audioChip=hasAudio?`<span class="dc-chip audio"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>Audio</span>`:'';
+    const startLabel=isDone?'Review':status==='studying'?'Continue':'Start';
 
-    return`<div class="day-card ${isDone?'is-done':''}" onclick="openDay(${d.d})" style="animation-delay:${Math.min(i,20)*0.04}s">
+    return`<div class="day-card ${isDone?'is-done':''}" onclick="openDay(${d.d})" style="animation-delay:${Math.min(i,20)*0.03}s">
       <div class="dc-head">
-        <div class="dc-num">${isDone?'✓':d.d}</div>
+        <div class="dc-num">${isDone?SVG.check:d.d}</div>
         <div class="dc-info">
           <div class="dc-title">${esc(d.title)}</div>
           <div class="dc-meta">
             <span class="badge ${TYPE_BADGE[d.type]}">${TYPE_LABELS[d.type]}</span>
-            ${hasAudio?'<span style="font-size:11px;color:var(--txt-muted)">Audio</span>':''}
+            ${dayRangeChip}${nativeChip}${audioChip}
           </div>
         </div>
         ${score!=null?`<div class="dc-score ${scoreClass}">${score}%</div>`:''}
       </div>
       ${status!=='pending'?`<div class="progress-bar"><div class="progress-fill ${pbClass}" style="width:${pct}%"></div></div>`:''}
       <div class="dc-footer">
-        <div class="dc-icons">
-          ${pc.lesson?`${pc.lesson}tr tài liệu`:''}
-          ${pc.quiz?` | ${pc.quiz}tr đề thi`:''}
-        </div>
-        <button class="status-btn ${statusBadge}" onclick="toggleDayStatus(${d.d}, event)" title="Nhấn để đổi trạng thái Hoàn thành / Chưa hoàn thành">
-          <span class="sb-icon">${isDone?'✓':'○'}</span>
+        <div class="dc-icons"></div>
+        <button class="status-btn ${statusBadge}" onclick="toggleDayStatus(${d.d}, event)">
+          <span class="sb-icon">${isDone?SVG.check:SVG.circle}</span>
           <span class="sb-text">${statusLabel}</span>
         </button>
         <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openDay(${d.d})">${startLabel}</button>
@@ -2738,24 +3679,26 @@ function renderDashboard(){
 }
 
 // ═══════════════════════════════════════════════
-// DAY DETAIL
+// UNIT DETAIL
 // ═══════════════════════════════════════════════
-function openDay(dayNum){
-  const day=DAYS.find(d=>d.d===dayNum);
-  if(!day)return;
-  state.currentDay=dayNum;
+function openDay(unitId){
+  const unit=getUnit(unitId);
+  if(!unit)return;
+  state.currentDay=unitId;
   state.lessonPage=1;state.quizPage=1;state.ansPage=1;
 
-  if(!progress[dayNum])progress[dayNum]={status:'studying',attempts:0};
-  else if(progress[dayNum].status==='pending')progress[dayNum].status='studying';
-  if(!progress[dayNum].lastDate)progress[dayNum].lastDate=today();
+  if(!progress[unitId])progress[unitId]={status:'studying',attempts:0};
+  else if(progress[unitId].status==='pending')progress[unitId].status='studying';
+  if(!progress[unitId].lastDate)progress[unitId].lastDate=today();
   save();
 
-  document.getElementById('day-title').textContent=`Day ${dayNum}: ${day.title}`;
-  document.getElementById('day-sub').textContent=TYPE_LABELS[day.type];
+  const spanText = unit.srcDays.length>1 ? ` • Days ${unit.srcDays[0]}–${unit.srcDays[unit.srcDays.length-1]}` : '';
+  document.getElementById('day-title').textContent=`Unit ${unitId}: ${unit.title}`;
+  document.getElementById('day-sub').textContent=TYPE_LABELS[unit.type]+spanText;
 
-  const hasAudio=day.audio&&day.audio.length>0;
-  const pc=PAGE_COUNTS[dayNum]||{lesson:0,quiz:0,answer:0};
+  const hasAudio=unit.audio&&unit.audio.length>0;
+  const origDay=unit.srcDays[0];
+  const pc=PAGE_COUNTS[origDay]||{lesson:0,quiz:0,answer:0};
 
   const tabs=[
     {id:'lesson',label:'Lesson Materials'},
@@ -2767,19 +3710,19 @@ function openDay(dayNum){
     `<div class="tab ${i===0?'active':''}" onclick="switchTab('${t.id}',this)">${t.label}</div>`
   ).join('');
 
-  const lessonHTML=renderLessonViewer(dayNum,pc.lesson,'lesson');
-  const examHTML=renderExamTab(dayNum,pc.quiz,pc.answer);
-  const audioHTML=hasAudio?renderAudioTab(day):'';
+  const lessonHTML=renderLessonViewer(unit,pc.lesson,'lesson');
+  const examHTML=renderExamTab(unit,pc.quiz,pc.answer);
+  const audioHTML=hasAudio?renderAudioTab(unit):'';
 
   document.getElementById('day-tab-contents').innerHTML=
     `<div class="tab-content active" id="tc-lesson">${lessonHTML}</div>
      <div class="tab-content" id="tc-exam">${examHTML}</div>
      ${hasAudio?`<div class="tab-content" id="tc-audio">${audioHTML}</div>`:''}`;
 
-  initLessonNav(dayNum,'lesson',pc.lesson,'lesson');
+  initLessonNav(origDay,'lesson',pc.lesson);
   showView('day');
-  renderDayStatusControls(dayNum);
-  if(hasAudio)setTimeout(()=>initAudioPlayer(day),100);
+  renderDayStatusControls(unitId);
+  if(hasAudio)setTimeout(()=>initAudioPlayer(unit),100);
 }
 
 function switchTab(id,el){
@@ -2789,14 +3732,55 @@ function switchTab(id,el){
   document.getElementById('tc-'+id).classList.add('active');
 }
 
+function switchPart(mode,btn){
+  document.querySelectorAll('.part-tab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const panes=document.querySelectorAll('.part-pane');
+  panes.forEach(p=>{
+    if(mode==='all'){
+      p.classList.toggle('active', p.dataset.part!=='overview');
+    } else {
+      p.classList.toggle('active', p.dataset.part===String(mode));
+    }
+  });
+}
+
 // ═══════════════════════════════════════════════
 // LESSON VIEWER
 // ═══════════════════════════════════════════════
-function renderLessonViewer(dayNum,pages,type){
-  // Check for native lesson content first
-  if(typeof LESSON_CONTENT !== 'undefined' && LESSON_CONTENT[dayNum]){
-    return LESSON_CONTENT[dayNum];
+function renderLessonViewer(unit,pages,type){
+  const origDay=unit.srcDays[0];
+  const hasNative=typeof LESSON_CONTENT!=='undefined' && unit.srcDays.every(sd=>LESSON_CONTENT[sd]);
+  if(hasNative){
+    if(unit.srcDays.length===1){
+      return LESSON_CONTENT[origDay];
+    }
+    const ovKey=`${unit.srcDays[0]}_${unit.srcDays[unit.srcDays.length-1]}`;
+    const ovHTML=(typeof QUICK_OVERVIEW!=='undefined' && QUICK_OVERVIEW[ovKey]) ? QUICK_OVERVIEW[ovKey] : '';
+    const partTabs=[
+      ...(ovHTML?[`<button class="part-tab active" onclick="switchPart('overview',this)">Quick Overview</button>`]:[]),
+      ...unit.srcDays.map((sd,idx)=>{
+        const lbl=unit.partTitles&&unit.partTitles[idx]?unit.partTitles[idx]:`Part ${idx+1}`;
+        return`<button class="part-tab ${!ovHTML&&idx===0?'active':''}" onclick="switchPart(${sd},this)">Part ${idx+1}: ${esc(lbl)}</button>`;
+      }),
+      `<button class="part-tab" onclick="switchPart('all',this)">All Parts</button>`
+    ].join('');
+
+    const ovPane=ovHTML?`<div class="part-pane active" data-part="overview">
+      ${ovHTML}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <button class="btn btn-secondary btn-sm" onclick="document.querySelectorAll('.part-tab')[1].click()">Open Full Lesson Details</button>
+        <button class="btn btn-primary btn-sm" onclick="document.querySelectorAll('.tab')[1].click()">Go to Practice Quiz</button>
+      </div>
+    </div>`:'';
+
+    const partPanes=unit.srcDays.map((sd,idx)=>
+      `<div class="part-pane ${!ovHTML&&idx===0?'active':''}" data-part="${sd}">${LESSON_CONTENT[sd]}</div>`
+    ).join('');
+
+    return`<div class="part-tabs">${partTabs}</div>${ovPane}${partPanes}`;
   }
+
   if(!pages||pages===0)return'<div class="empty"><h3>No lesson content yet</h3></div>';
   return`<div class="viewer-wrap">
     <div class="viewer-toolbar">
@@ -2805,12 +3789,12 @@ function renderLessonViewer(dayNum,pages,type){
       <button class="btn btn-secondary btn-sm" onclick="zoomPage('${type}','100')">100%</button>
     </div>
     <div class="viewer-body" id="vbody-${type}">
-      <img id="vimg-${type}" class="page-img zoom-fit" src="${imgPath(dayNum,type,1)}" alt="Page 1" onerror="this.src='';this.alt='Image not found.'">
+      <img id="vimg-${type}" class="page-img zoom-fit" src="${imgPath(origDay,type,1)}" alt="Page 1" onerror="this.src='';this.alt='Image not found.'">
     </div>
     <div class="viewer-nav">
-      <button class="btn btn-secondary btn-sm" id="vprev-${type}" onclick="changePage('${type}',-1,${pages},${dayNum})">Previous</button>
+      <button class="btn btn-secondary btn-sm" id="vprev-${type}" onclick="changePage('${type}',-1,${pages},${origDay})">Previous</button>
       <span class="page-counter" id="vcnt-${type}">1 / ${pages}</span>
-      <button class="btn btn-primary btn-sm" id="vnext-${type}" onclick="changePage('${type}',1,${pages},${dayNum})">Next</button>
+      <button class="btn btn-primary btn-sm" id="vnext-${type}" onclick="changePage('${type}',1,${pages},${origDay})">Next</button>
     </div>
   </div>`;
 }
@@ -2840,11 +3824,34 @@ function zoomPage(type,mode){
 // ═══════════════════════════════════════════════
 // EXAM TAB
 // ═══════════════════════════════════════════════
-function renderExamTab(dayNum,quizPages,ansPages){
-  const qs=QUIZ[dayNum]||[];
-  const hasNative = typeof LESSON_CONTENT !== 'undefined' && LESSON_CONTENT[dayNum];
+function renderExamTab(unit,quizPages,ansPages){
+  const origDay=unit.srcDays[0];
+  const hasNative=typeof LESSON_CONTENT!=='undefined' && unit.srcDays.every(sd=>LESSON_CONTENT[sd]);
+  const p=progress[unit.d]||{};
 
-  // If we have native content, skip all PDF image viewers
+  if(hasNative && unit.srcDays.length>1){
+    const totalQs=unit.srcDays.reduce((s,sd)=>s+(QUIZ[sd]?QUIZ[sd].length:0),0);
+    const bestAll=p.score!=null?`<span style="color:var(--ok);font-weight:700;margin-left:8px">Best: ${p.score}%</span>`:'';
+    const partCards=unit.srcDays.map((sd,idx)=>{
+      const qs=QUIZ[sd]||[];
+      const lbl=unit.partTitles&&unit.partTitles[idx]?unit.partTitles[idx]:`Part ${idx+1}`;
+      const subScore=p.subScores&&p.subScores[sd]!=null?`<span style="color:var(--ok);font-weight:700">${p.subScores[sd]}%</span>`:'';
+      return`<div class="quiz-part-card">
+        <div class="qpc-title">Part ${idx+1}: ${esc(lbl)}</div>
+        <div class="qpc-meta"><span>${qs.length} questions</span>${subScore}</div>
+        <button class="btn btn-secondary btn-sm" style="margin-top:auto" onclick="startQuiz(${unit.d},${sd})">Start Part ${idx+1}</button>
+      </div>`;
+    }).join('');
+
+    return`<div class="start-quiz-card">
+      <div class="sqc-title">Full Unit Quiz — ${esc(unit.title)}</div>
+      <div class="sqc-sub">${totalQs} questions ${bestAll}</div>
+      <button class="btn btn-primary" onclick="startCombinedQuiz(${unit.d})">Start Full Quiz</button>
+    </div>
+    <div class="quiz-parts-grid">${partCards}</div>`;
+  }
+
+  const qs=QUIZ[origDay]||[];
   let examRefHTML='';
   if(!hasNative && quizPages>0){
     examRefHTML=`<div class="exam-ref-wrap">
@@ -2855,30 +3862,29 @@ function renderExamTab(dayNum,quizPages,ansPages){
           <button class="btn btn-secondary btn-sm" onclick="zoomPage('quiz','fit')">Fit Screen</button>
         </div>
         <div class="viewer-body" id="vbody-quiz">
-          <img id="vimg-quiz" class="page-img zoom-fit" src="${imgPath(dayNum,'quiz',1)}" alt="Exam" onerror="this.alt='Image not found'">
+          <img id="vimg-quiz" class="page-img zoom-fit" src="${imgPath(origDay,'quiz',1)}" alt="Exam" onerror="this.alt='Image not found'">
         </div>
         ${quizPages>1?`<div class="viewer-nav">
-          <button class="btn btn-secondary btn-sm" onclick="changePage('quiz',-1,${quizPages},${dayNum})">Prev</button>
+          <button class="btn btn-secondary btn-sm" onclick="changePage('quiz',-1,${quizPages},${origDay})">Prev</button>
           <span class="page-counter" id="vcnt-quiz">1 / ${quizPages}</span>
-          <button class="btn btn-primary btn-sm" onclick="changePage('quiz',1,${quizPages},${dayNum})">Next</button>
+          <button class="btn btn-primary btn-sm" onclick="changePage('quiz',1,${quizPages},${origDay})">Next</button>
         </div>`:''}
       </div>
     </div>`;
-    pageState['quiz']={cur:1,total:quizPages,dayNum};
+    pageState['quiz']={cur:1,total:quizPages,dayNum:origDay};
   }
 
   let quizHTML='';
   if(qs.length>0){
-    const p=progress[dayNum]||{};
-    const best=p.score!=null?`<span style="color:var(--ok);font-weight:700">Best score: ${p.score}%</span>`:'';
+    const best=p.score!=null?`<span style="color:var(--ok);font-weight:700;margin-left:8px">Best: ${p.score}%</span>`:'';
     quizHTML=`${hasNative?'':'<div class="quiz-divider"><span>Interactive Practice Quiz</span></div>'}
     <div class="start-quiz-card">
-      <div class="sqc-title">Practice Quiz — Day ${dayNum}</div>
-      <div class="sqc-sub">${qs.length} questions • Click an option to answer • Detailed explanations included ${best}</div>
-      <button class="btn btn-primary" onclick="startQuiz(${dayNum})">Start Quiz</button>
+      <div class="sqc-title">Practice Quiz — Unit ${unit.d}</div>
+      <div class="sqc-sub">${qs.length} questions ${best}</div>
+      <button class="btn btn-primary" onclick="startQuiz(${unit.d},${origDay})">Start Quiz</button>
     </div>`;
   } else {
-    quizHTML='<div class="empty"><h3>No quiz available yet</h3><p>Quiz content is being prepared for this day.</p></div>';
+    quizHTML='<div class="empty"><h3>No quiz available yet</h3></div>';
   }
 
   let ansHTML='';
@@ -2890,28 +3896,50 @@ function renderExamTab(dayNum,quizPages,ansPages){
         <button class="btn btn-secondary btn-sm" onclick="zoomPage('answer','fit')">Fit Screen</button>
       </div>
       <div class="viewer-body" id="vbody-answer">
-        <img id="vimg-answer" class="page-img zoom-fit" src="${imgPath(dayNum,'answer',1)}" alt="Answer key" onerror="this.alt='Image not found'">
+        <img id="vimg-answer" class="page-img zoom-fit" src="${imgPath(origDay,'answer',1)}" alt="Answer key" onerror="this.alt='Image not found'">
       </div>
       <div class="viewer-nav">
-        <button class="btn btn-secondary btn-sm" onclick="changePage('answer',-1,${ansPages},${dayNum})">Prev</button>
+        <button class="btn btn-secondary btn-sm" onclick="changePage('answer',-1,${ansPages},${origDay})">Prev</button>
         <span class="page-counter" id="vcnt-answer">1 / ${ansPages}</span>
-        <button class="btn btn-primary btn-sm" onclick="changePage('answer',1,${ansPages},${dayNum})">Next</button>
+        <button class="btn btn-primary btn-sm" onclick="changePage('answer',1,${ansPages},${origDay})">Next</button>
       </div>
     </div>`;
-    pageState['answer']={cur:1,total:ansPages,dayNum};
+    pageState['answer']={cur:1,total:ansPages,dayNum:origDay};
   }
 
   return examRefHTML+quizHTML+ansHTML;
+}
+
+function refreshExamTab(unitId){
+  const unit=getUnit(unitId);
+  if(!unit)return;
+  const pc=PAGE_COUNTS[unit.srcDays[0]]||{quiz:0,answer:0};
+  const examEl=document.getElementById('tc-exam');
+  if(examEl)examEl.innerHTML=renderExamTab(unit,pc.quiz,pc.answer);
 }
 
 // ═══════════════════════════════════════════════
 // QUIZ ENGINE
 // ═══════════════════════════════════════════════
 let quizTimer=null;
-function startQuiz(dayNum){
-  const qs=QUIZ[dayNum];if(!qs||qs.length===0)return;
-  const examEl=document.getElementById('tc-exam');
-  state.quizState={dayNum,qs,cur:0,answers:Array(qs.length).fill(null),revealed:Array(qs.length).fill(false),timeLeft:qs.length*60,done:false};
+function startQuiz(unitId,origDay){
+  const unit=getUnit(unitId);
+  const qKey=origDay!=null?origDay:(unit?unit.srcDays[0]:unitId);
+  const qs=QUIZ[qKey];if(!qs||qs.length===0)return;
+  const idx=unit?unit.srcDays.indexOf(qKey):-1;
+  const partSuffix=(unit&&unit.srcDays.length>1&&idx>=0)?` (Part ${idx+1})`:'';
+  state.quizState={unitId,origDay:qKey,isCombined:false,title:`Quiz — Unit ${unitId}${partSuffix}`,qs,cur:0,answers:Array(qs.length).fill(null),revealed:Array(qs.length).fill(false),timeLeft:qs.length*60,done:false};
+  if(quizTimer)clearInterval(quizTimer);
+  quizTimer=setInterval(tickTimer,1000);
+  renderQuestion();
+}
+
+function startCombinedQuiz(unitId){
+  const unit=getUnit(unitId);
+  if(!unit)return;
+  const qs=unit.srcDays.flatMap(sd=>QUIZ[sd]||[]);
+  if(qs.length===0)return;
+  state.quizState={unitId,origDay:null,isCombined:true,title:`Full Quiz — Unit ${unitId}`,qs,cur:0,answers:Array(qs.length).fill(null),revealed:Array(qs.length).fill(false),timeLeft:qs.length*60,done:false};
   if(quizTimer)clearInterval(quizTimer);
   quizTimer=setInterval(tickTimer,1000);
   renderQuestion();
@@ -2934,31 +3962,44 @@ function updateTimerUI(){
 }
 
 function renderQuestion(){
-  const {qs,cur,answers,revealed,timeLeft,dayNum}=state.quizState;
+  const {qs,cur,answers,revealed,timeLeft,title}=state.quizState;
   const q=qs[cur];
   const pct=Math.round((cur/qs.length)*100);
   const m=Math.floor(timeLeft/60),s=timeLeft%60;
   const timerClass=timeLeft<30?'danger':timeLeft<60?'warn':'';
 
+  const navStrip=qs.map((item,i)=>{
+    let cls='q-pill';
+    if(i===cur)cls+=' cur';
+    else if(revealed[i]){
+      const isOk=item.type==='rewrite'?checkRewrite(answers[i],item.ans):answers[i]===item.ans;
+      cls+=isOk?' ok':' ng';
+    } else if(answers[i]!==null&&String(answers[i]).trim()!==''){
+      cls+=' answered';
+    }
+    return`<button type="button" class="${cls}" onclick="jumpQ(${i})">${i+1}</button>`;
+  }).join('');
+
   const examEl=document.getElementById('tc-exam');
   examEl.innerHTML=`<div class="quiz-wrap">
     <div class="quiz-header">
-      <div class="quiz-title">Quiz — Day ${dayNum}</div>
+      <div class="quiz-title">${esc(title)}</div>
       <div class="quiz-meta">
         <div class="quiz-timer ${timerClass}" id="quiz-timer-el">${pad(m)}:${pad(s)}</div>
-        <span style="font-size:13px;opacity:.8">${cur+1}/${qs.length} questions</span>
+        <span style="font-size:13px;opacity:.8">${cur+1}/${qs.length}</span>
       </div>
     </div>
     <div class="quiz-prog-bar"><div class="quiz-prog-fill" style="width:${pct}%"></div></div>
+    <div class="q-nav-strip">${navStrip}</div>
     <div class="quiz-body">
       ${q.img ? `<div class="q-img-container" style="max-height: 250px; overflow-y: auto; margin: 15px 0; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--sh-sm); scroll-behavior: smooth;">
         <img src="${q.img}" style="width: 100%; display: block;" onload="this.parentElement.scrollTop = (this.scrollHeight - this.parentElement.clientHeight) * (parseFloat(${q.imgScroll}) || 0)">
       </div>` : ''}
-      <div class="q-text">${esc(q.q)}</div>
+      <div class="q-text">${formatQ(q.q)}</div>
       <div class="opts" id="opts-container">
         ${q.type === 'rewrite' ? `
           <textarea class="rewrite-input ${revealed[cur] ? (checkRewrite(answers[cur], q.ans) ? 'correct' : 'wrong') : ''}" 
-            placeholder="Type your answer here..." 
+            placeholder="Type your answer..." 
             oninput="handleTextAnswer(this.value)" 
             ${revealed[cur] ? 'readonly' : ''}>${answers[cur] || ''}</textarea>
         ` :
@@ -3004,7 +4045,12 @@ function handleTextAnswer(val){
 
 function checkRewrite(userAns, correctAns) {
   if (!userAns) return false;
-  const normalize = s => String(s).trim().toLowerCase().replace(/\s+/g, ' ');
+  const normalize = s => String(s).trim().toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[–—]/g, '-')
+    .replace(/\s*-\s*/g, ' - ')
+    .replace(/\s+/g, ' ')
+    .replace(/\.+$/, '');
   if (Array.isArray(correctAns)) {
     return correctAns.some(a => normalize(userAns) === normalize(a));
   }
@@ -3012,14 +4058,19 @@ function checkRewrite(userAns, correctAns) {
 }
 
 function revealAnswer(){
-  const {qs,cur,answers,revealed}=state.quizState;
-  if(answers[cur]===null){toast('Hay chon mot dap an!','error');return;}
+  const {cur,answers,revealed}=state.quizState;
+  if(answers[cur]===null||String(answers[cur]).trim()===''){toast('Please select or enter an answer','error');return;}
   revealed[cur]=true;
   renderQuestion();
 }
 
 function navQ(delta){
   state.quizState.cur=Math.max(0,Math.min(state.quizState.qs.length-1,state.quizState.cur+delta));
+  renderQuestion();
+}
+function jumpQ(idx){
+  if(!state.quizState)return;
+  state.quizState.cur=Math.max(0,Math.min(state.quizState.qs.length-1,idx));
   renderQuestion();
 }
 
@@ -3042,7 +4093,7 @@ function updateScore(){
 
 function submitQuiz(){
   if(quizTimer){clearInterval(quizTimer);quizTimer=null;}
-  const {qs,answers,dayNum}=state.quizState;
+  const {qs,answers,unitId,origDay,isCombined}=state.quizState;
   state.quizState.done=true;
   let correct=0;
   qs.forEach((q,i)=>{
@@ -3055,14 +4106,22 @@ function submitQuiz(){
   const score=Math.round((correct/qs.length)*100);
   const passed=score>=60;
 
-  if(!progress[dayNum])progress[dayNum]={};
-  progress[dayNum].status='done';
-  progress[dayNum].score=Math.max(progress[dayNum].score||0,score);
-  progress[dayNum].attempts=(progress[dayNum].attempts||0)+1;
-  progress[dayNum].lastDate=today();
+  if(!progress[unitId])progress[unitId]={};
+  if(isCombined || origDay==null){
+    progress[unitId].score=Math.max(progress[unitId].score||0,score);
+  } else {
+    if(!progress[unitId].subScores)progress[unitId].subScores={};
+    progress[unitId].subScores[origDay]=Math.max(progress[unitId].subScores[origDay]||0,score);
+    const vals=Object.values(progress[unitId].subScores);
+    progress[unitId].score=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+  }
+  progress[unitId].status='done';
+  progress[unitId].attempts=(progress[unitId].attempts||0)+1;
+  progress[unitId].lastDate=today();
   save();
   updateTrackerBar();
-  renderDayStatusControls(dayNum);
+  updateHeader();
+  renderDayStatusControls(unitId);
 
   const examEl=document.getElementById('tc-exam');
   const reviewHTML=qs.map((q,i)=>{
@@ -3078,7 +4137,7 @@ function submitQuiz(){
       corrAns = q.opts[q.ans];
     }
     return`<div class="rv-item ${ok?'ok':'ng'}">
-      <div class="rv-q">${i+1}. ${esc(q.q)}</div>
+      <div class="rv-q">${i+1}. ${formatQ(q.q)}</div>
       <div class="rv-ans">
         ${ok?`<span class="c">Correct: ${esc(corrAns)}</span>`:`<span class="w">Your answer: ${esc(yourAns)}</span> &rarr; <span class="c">Correct: ${esc(corrAns)}</span>`}
       </div>
@@ -3086,22 +4145,23 @@ function submitQuiz(){
     </div>`;
   }).join('');
 
+  const retakeCall=isCombined?`startCombinedQuiz(${unitId})`:`startQuiz(${unitId},${origDay})`;
   examEl.innerHTML=`<div class="quiz-wrap">
     <div class="result-wrap">
       <div class="result-circle ${passed?'pass':'fail'}">
         ${score}%
         <div class="result-pct">${correct}/${qs.length}</div>
       </div>
-      <div class="result-title">${passed?'Well Done! Completed!':'Keep Practicing!'}</div>
-      <div class="result-sub">${passed?'You passed the quiz. Congratulations!':'You should review more. Try again!'}</div>
+      <div class="result-title">${passed?'Completed':'Keep Practicing'}</div>
       <div class="result-stats">
         <div class="rs"><div class="rs-num g">${correct}</div><div class="rs-lbl">Correct</div></div>
         <div class="rs"><div class="rs-num r">${qs.length-correct}</div><div class="rs-lbl">Incorrect</div></div>
         <div class="rs"><div class="rs-num b">${score}%</div><div class="rs-lbl">Score</div></div>
       </div>
-      <div class="result-actions" style="display:flex;gap:10px;justify-content:center">
-        <button class="btn btn-primary" onclick="startQuiz(${dayNum})">Retake Quiz</button>
-        <button class="btn btn-secondary" onclick="openDay(${dayNum})">View Materials</button>
+      <div class="result-actions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="${retakeCall}">Retake</button>
+        <button class="btn btn-secondary" onclick="refreshExamTab(${unitId})">Quiz Menu</button>
+        <button class="btn btn-secondary" onclick="openDay(${unitId})">Materials</button>
       </div>
       <div class="result-review">
         <div class="rv-title">Review Answers</div>
@@ -3109,16 +4169,15 @@ function submitQuiz(){
       </div>
     </div>
   </div>`;
-  toast(`Completed! Score: ${score}%`,passed?'success':'info');
+  toast(`Score: ${score}%`,passed?'success':'info');
 }
 
 // ═══════════════════════════════════════════════
 // AUDIO PLAYER
 // ═══════════════════════════════════════════════
-function renderAudioTab(day){
-  if(!day.audio||day.audio.length===0)return'<div class="empty"><h3>Khong co file audio</h3></div>';
-  const folder=FOLDERS[day.d];
-  const tracks=day.audio.map((f,i)=>
+function renderAudioTab(unit){
+  if(!unit.audio||unit.audio.length===0)return'<div class="empty"><h3>No audio files</h3></div>';
+  const tracks=unit.audio.map((f,i)=>
     `<div class="track ${i===0?'active':''}" id="track-${i}" onclick="selectTrack(${i})">
       <div class="track-num">${i+1}</div>
       <div class="track-name">${esc(f.replace(/\.mp3$/i,'').replace(/Bài thi [Oo]nline[-—\s]*/,'').replace(/Bài thi Online[-—\s]*/,'').trim())}</div>
@@ -3127,35 +4186,36 @@ function renderAudioTab(day){
 
   return`<div class="audio-wrap">
     <div class="audio-head">
-      <div class="audio-title">Luyen Nghe — Ngay ${day.d}</div>
-      <div class="audio-sub">${day.audio.length} bai nghe</div>
+      <div class="audio-title">Listening Audio — Unit ${unit.d}</div>
+      <div class="audio-sub">${unit.audio.length} tracks</div>
     </div>
     <div class="tracklist">${tracks}</div>
     <div class="player">
       <div class="player-info">
-        <div class="player-track" id="player-track-name">${day.audio[0]||''}</div>
-        <div class="player-sub">Chon bai de bat dau</div>
+        <div class="player-track" id="player-track-name">${unit.audio[0]||''}</div>
+        <div class="player-sub">Select a track</div>
       </div>
       <input type="range" class="seek-bar" id="seek-bar" value="0" min="0" step="0.1">
       <div class="time-row"><span id="time-cur">0:00</span><span id="time-dur">0:00</span></div>
       <div class="player-controls">
-        <button class="ctrl-btn" onclick="prevTrack()" title="Bai truoc">&#9664;&#9664;</button>
-        <button class="play-btn" id="play-btn" onclick="togglePlay()">&#9654;</button>
-        <button class="ctrl-btn" onclick="nextTrack()" title="Bai sau">&#9654;&#9654;</button>
+        <button class="ctrl-btn" onclick="prevTrack()" title="Previous">${SVG.prev}</button>
+        <button class="play-btn" id="play-btn" onclick="togglePlay()">${SVG.play}</button>
+        <button class="ctrl-btn" onclick="nextTrack()" title="Next">${SVG.next}</button>
       </div>
       <div class="player-extras">
-        <span style="font-size:12px;color:var(--txt-sub)">Toc do:</span>
+        <span style="font-size:12px;color:var(--txt-sub)">Speed:</span>
         ${[0.75,1,1.25,1.5].map(s=>`<button class="speed-btn ${s===1?'active':''}" onclick="setSpeed(${s},this)">${s}x</button>`).join('')}
-        <div class="vol-wrap">&#128266;<input type="range" class="vol-bar" id="vol-bar" min="0" max="1" step="0.05" value="1" oninput="setVol(this.value)"></div>
+        <div class="vol-wrap">${SVG.vol}<input type="range" class="vol-bar" id="vol-bar" min="0" max="1" step="0.05" value="1" oninput="setVol(this.value)"></div>
       </div>
     </div>
   </div>`;
 }
 
 let audioEl=null,audioTracks=[],audioCurTrack=0,audioFolder='';
-function initAudioPlayer(day){
-  audioFolder=FOLDERS[day.d]||'';
-  audioTracks=day.audio||[];
+function initAudioPlayer(unit){
+  const origDay=unit.srcDays[0];
+  audioFolder=FOLDERS[origDay]||'';
+  audioTracks=unit.audio||[];
   audioCurTrack=0;
   audioEl=new Audio();
   audioEl.ontimeupdate=()=>{
@@ -3172,7 +4232,7 @@ function initAudioPlayer(day){
   };
   audioEl.onended=()=>{
     const pb=document.getElementById('play-btn');
-    if(pb)pb.innerHTML='&#9654;';
+    if(pb)pb.innerHTML=SVG.play;
     if(audioCurTrack<audioTracks.length-1)nextTrack();
   };
   const sb=document.getElementById('seek-bar');
@@ -3193,8 +4253,8 @@ function selectTrack(i){loadTrack(i);}
 function togglePlay(){
   if(!audioEl)return;
   const pb=document.getElementById('play-btn');
-  if(audioEl.paused){audioEl.play().catch(e=>toast('Khong the phat: '+e.message,'error'));if(pb)pb.innerHTML='&#9646;&#9646;';}
-  else{audioEl.pause();if(pb)pb.innerHTML='&#9654;';}
+  if(audioEl.paused){audioEl.play().catch(e=>toast('Cannot play audio: '+e.message,'error'));if(pb)pb.innerHTML=SVG.pause;}
+  else{audioEl.pause();if(pb)pb.innerHTML=SVG.play;}
 }
 function prevTrack(){if(audioCurTrack>0)loadTrack(audioCurTrack-1);}
 function nextTrack(){if(audioCurTrack<audioTracks.length-1)loadTrack(audioCurTrack+1);}
@@ -3212,7 +4272,8 @@ function fmtTime(t){if(!t||isNaN(t))return'0:00';const m=Math.floor(t/60),s=Math
 function renderProgress(){
   const {done,avg}=getStats();
   const streak=calcStreak();
-  const pct=Math.round((done/48)*100);
+  const pct=Math.round((done/DAYS.length)*100);
+  document.getElementById('p-total').textContent=DAYS.length;
   document.getElementById('p-done').textContent=done;
   document.getElementById('p-avg').textContent=avg!=null?avg+'%':'—';
   document.getElementById('p-streak').textContent=streak;
@@ -3224,25 +4285,26 @@ function renderProgress(){
     const p=progress[d.d]||{};
     const status=p.status||'pending';
     const statusBadge=status==='done'?'badge-done':status==='studying'?'badge-progress':'badge-pending';
-    const statusLabel=status==='done'?'Đã hoàn thành':status==='studying'?'Đang học':'Chưa học';
+    const statusLabel=status==='done'?'Completed':status==='studying'?'In Progress':'Not Started';
     const score=p.score!=null?p.score+'%':'—';
     return`<div class="dt-row" onclick="openDay(${d.d})">
       <span class="dt-day-num">${d.d}</span>
       <span style="font-size:13px;font-weight:500">${esc(d.title.length>45?d.title.slice(0,45)+'...':d.title)}</span>
       <span class="badge ${TYPE_BADGE[d.type]}">${TYPE_LABELS[d.type]}</span>
       <span style="font-weight:700;color:${p.score!=null?(p.score>=75?'var(--ok)':p.score>=50?'var(--warn)':'var(--err)'):'var(--txt-muted)'}">${score}</span>
-      <span class="badge ${statusBadge}" onclick="event.stopPropagation();toggleDayStatus(${d.d})" style="cursor:pointer" title="Nhấn để chuyển đổi trạng thái">${statusLabel}</span>
+      <span class="badge ${statusBadge}" onclick="event.stopPropagation();toggleDayStatus(${d.d})">${statusLabel}</span>
     </div>`;
   }).join('');
 }
 
 function resetAll(){
+  localStorage.removeItem('eng48_v3');
   localStorage.removeItem('eng48_v2');
   progress={};
   renderDashboard();
   updateTrackerBar();
   updateHeader();
-  toast('Đã xóa toàn bộ dữ liệu học tập.','info');
+  toast('Progress reset','info');
 }
 
 // ═══════════════════════════════════════════════
