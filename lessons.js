@@ -3062,116 +3062,115 @@ const LESSON_CONTENT = {
 
 
 const QUICK_OVERVIEW = {
-  '1_2': `
+  '1_4': `
   <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Động từ To Be &amp; Số nhiều (Day 1–2)</span></div>
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Nền tảng câu cơ bản (Days 1–4)</span></div>
     <div class="lc-summary-grid">
       <div class="lc-summary-card blue">
-        <h4>${_I.check} To Be &amp; Mạo từ</h4>
+        <h4>${_I.check} To Be &amp; Mạo từ (Day 1–2)</h4>
         <p>• <strong>I am</strong> | <strong>You/We/They are</strong> | <strong>She/He/It is</strong></p>
         <p>• Phủ định: <code>am not</code> (không viết tắt), <code>isn't</code>, <code>aren't</code></p>
+        <p>• Nghi vấn: <strong>Am/Is/Are + S...?</strong> (Yes không viết tắt)</p>
         <p>• <strong>an</strong> + nguyên âm IPA | <strong>a</strong> + phụ âm IPA</p>
+        <p>• Số nhiều: <code>-s</code> | <code>x,s,sh,ch,o + es</code> | <code>phụ âm+y &rarr; ies</code> | <em>man&rarr;men, child&rarr;children</em></p>
       </div>
       <div class="lc-summary-card green">
-        <h4>${_I.rule} Số nhiều &amp; Chỉ định</h4>
-        <p>• Thêm <code>-s</code> | <code>x, s, sh, ch, o + es</code> | <code>phụ âm + y &rarr; ies</code></p>
-        <p>• Bất quy tắc: <em>man &rarr; men, woman &rarr; women, child &rarr; children</em></p>
+        <h4>${_I.help} Từ để hỏi &amp; Chỉ định (Day 2–4)</h4>
         <p>• <strong>This/That + is</strong> | <strong>These/Those + are</strong> | <strong>Here/There + is/are</strong></p>
-      </div>
-      <div class="lc-summary-card red">
-        <h4>${_I.help} Câu hỏi Yes/No</h4>
-        <p>• <strong>Am / Is / Are + S + ...?</strong></p>
-        <p>• Yes, he <strong>is</strong>. (không viết tắt) | No, he <strong>isn't</strong>.</p>
-      </div>
-    </div>
-  </div>`,
-
-  '3_4': `
-  <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Từ để hỏi &amp; Giới từ In/On/At (Day 3–4)</span></div>
-    <div class="lc-summary-grid">
-      <div class="lc-summary-card blue">
-        <h4>${_I.help} Who, What, Where, When</h4>
         <p>• <strong>Who</strong> (người) | <strong>What</strong> (vật) | <strong>Where</strong> (nơi chốn) | <strong>When</strong> (thời gian)</p>
         <p>• Hỏi <em>this/that</em> &rarr; <strong>It is...</strong> | Hỏi <em>these/those</em> &rarr; <strong>They are...</strong></p>
       </div>
-      <div class="lc-summary-card green">
-        <h4>${_I.info} Giới từ địa điểm</h4>
-        <p>• <strong>in</strong>: bên trong (<em>park, kitchen, garden, wardrobe, shopping centre</em>)</p>
-        <p>• <strong>on</strong>: bề mặt (<em>table, desk, wall, floor, sofa</em>)</p>
-        <p>• <strong>at</strong>: điểm nhỏ (<em>home, school, work, supermarket, party, airport, train station</em>)</p>
-      </div>
       <div class="lc-summary-card red">
-        <h4>${_I.clock} Giới từ thời gian</h4>
-        <p>• <strong>in</strong> + buổi (<em>morning, afternoon, evening</em>)</p>
-        <p>• <strong>on</strong> + thứ (<em>Monday &ndash; Sunday</em>)</p>
-        <p>• <strong>at</strong> + giờ / <em>noon, midday, night, midnight, lunchtime</em></p>
+        <h4>${_I.clock} Giới từ In / On / At (Day 4)</h4>
+        <p>• Địa điểm: <strong>in</strong> (bên trong: park, kitchen, garden) | <strong>on</strong> (bề mặt: table, wall, floor, sofa) | <strong>at</strong> (điểm nhỏ: home, school, work, station, airport)</p>
+        <p>• Thời gian: <strong>in</strong> + buổi | <strong>on</strong> + thứ (Monday–Sunday) | <strong>at</strong> + giờ / noon / night / midnight</p>
       </div>
     </div>
   </div>`,
 
-  '5_8': `
+  '5_15': `
   <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Thì Hiện Tại Đơn (Day 5–8)</span></div>
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Tất cả các Thì Hiện Tại (Days 5–8, 10–11, 15)</span></div>
     <div class="lc-summary-grid">
       <div class="lc-summary-card green">
-        <h4>${_I.check} Khẳng định (+)</h4>
-        <p>• To be: <strong>I am</strong> | <strong>You/We/They are</strong> | <strong>She/He/It is</strong></p>
-        <p>• V thường: <strong>I/You/We/They</strong> + V | <strong>She/He/It</strong> + V(s/es)</p>
-        <p>• <code>ss, ch, sh, x + es</code> | <code>phụ âm + y &rarr; ies</code> | <code>nguyên âm + y &rarr; +s</code></p>
-        <p>• <em>go &rarr; goes, do &rarr; does, have &rarr; has</em></p>
-      </div>
-      <div class="lc-summary-card red">
-        <h4>${_I.x} Phủ định (&minus;) &amp; Nghi vấn (?)</h4>
-        <p>• To be: <strong>am not / are not (aren't) / is not (isn't)</strong> | <strong>Am/Is/Are + S...?</strong></p>
-        <p>• V thường: <strong>do not (don't) / does not (doesn't) + V</strong></p>
-        <p>• <strong>Do / Does + S + V?</strong> &rarr; Yes, S do/does. | No, S don't/doesn't.</p>
+        <h4>${_I.check} Hiện tại đơn (Days 5–8)</h4>
+        <p>• To be: <strong>am / is / are (+ not)</strong> | V thường: <strong>V</strong> hoặc <strong>V(s/es)</strong></p>
+        <p>• Phủ định / Hỏi: <strong>don't / doesn't + V</strong> | <strong>Do / Does + S + V?</strong></p>
+        <p>• Dùng: thói quen, sự thật hiển nhiên, lịch trình, sở thích</p>
+        <p>• Dấu hiệu: <em>every day/week/month, once a week, always, usually, often, sometimes, hardly, never</em></p>
       </div>
       <div class="lc-summary-card blue">
-        <h4>${_I.search} Cách dùng &amp; Dấu hiệu</h4>
-        <p>• Thói quen, sự việc đúng ở hiện tại, sở thích ở hiện tại, chân lý, lịch trình</p>
-        <p>• <em>every day/week/month/year, once a week, twice a month</em></p>
-        <p>• <em>always, usually, often, sometimes, hardly, never</em> (trước V thường, sau To Be)</p>
+        <h4>${_I.clock} Hiện tại tiếp diễn (Days 10–11)</h4>
+        <p>• Công thức: <strong>S + am / is / are (+ not) + V-ing</strong> | <strong>Am/Is/Are + S + V-ing?</strong></p>
+        <p>• Dùng: đang xảy ra lúc nói hoặc kế hoạch tương lai</p>
+        <p>• Dấu hiệu: <em>now, right now, at the moment, at present, Look!, Listen!</em></p>
+        <p>• Không chia V-ing: <em>like, enjoy, love, hate, think, believe, understand, know, want</em></p>
+      </div>
+      <div class="lc-summary-card red">
+        <h4>${_I.rule} Hiện tại hoàn thành (Day 15)</h4>
+        <p>• Công thức: <strong>S + have / has (+ not) + V(ed / cột 3)</strong></p>
+        <p>• Dùng: kéo dài tới hiện tại, vừa mới xảy ra, trải nghiệm, kết quả còn ở hiện tại</p>
+        <p>• Dấu hiệu: <em>for + khoảng TG, since + mốc TG, just, already, recently, ever, never, yet</em></p>
       </div>
     </div>
   </div>`,
 
-  '10_11': `
+  '12_14': `
   <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Hiện Tại Tiếp Diễn &amp; Hiện Tại Đơn (Day 10–11)</span></div>
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Tất cả các Thì Quá Khứ (Days 12–14)</span></div>
     <div class="lc-summary-grid">
       <div class="lc-summary-card blue">
-        <h4>${_I.clock} Hiện tại tiếp diễn</h4>
-        <p>• <strong>S + am / is / are (+ not) + V-ing</strong> | <strong>Am / Is / Are + S + V-ing?</strong></p>
-        <p>• Dùng cho hành động đang xảy ra hoặc <strong>kế hoạch / sắp xếp trong tương lai</strong></p>
-        <p>• Bỏ <code>-e + ing</code> | 1 nguyên âm + 1 phụ âm &rarr; gấp đôi phụ âm</p>
-        <p>• <em>now, right now, at the moment, at present, Look!, Listen!</em></p>
-      </div>
-      <div class="lc-summary-card red">
-        <h4>${_I.x} Động từ không chia V-ing &amp; Tân ngữ</h4>
-        <p>• <strong>like, enjoy, love, hate, think, believe, understand, know, want</strong></p>
-        <p>• Tân ngữ: <em>I&rarr;me, you&rarr;you, we&rarr;us, they&rarr;them, she&rarr;her, he&rarr;him, it&rarr;it</em></p>
-      </div>
-    </div>
-  </div>`,
-
-  '12_13': `
-  <div class="lc-overview">
-    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Thì Quá Khứ Đơn (Day 12–13)</span></div>
-    <div class="lc-summary-grid">
-      <div class="lc-summary-card blue">
-        <h4>${_I.check} Khẳng định (+)</h4>
+        <h4>${_I.check} Quá khứ đơn (Days 12–13)</h4>
         <p>• To be: <strong>was</strong> (I/She/He/It) | <strong>were</strong> (You/We/They)</p>
-        <p>• V thường: <strong>V-ed / V cột 2</strong></p>
-      </div>
-      <div class="lc-summary-card red">
-        <h4>${_I.x} Phủ định (&minus;) &amp; Nghi vấn (?)</h4>
-        <p>• To be: <strong>wasn't / weren't</strong> | <strong>Was / Were + S...?</strong></p>
-        <p>• V thường: <strong>didn't + V</strong> | <strong>Did + S + V?</strong> (V giữ nguyên)</p>
+        <p>• V thường: <strong>V-ed / V cột 2</strong> | Phủ định: <strong>didn't + V</strong> | Hỏi: <strong>Did + S + V?</strong></p>
+        <p>• Dấu hiệu: <em>yesterday, last night/week/month/year, ... ago, in + năm quá khứ</em></p>
       </div>
       <div class="lc-summary-card green">
-        <h4>${_I.search} Dấu hiệu</h4>
-        <p>• <em>yesterday, last night/week/month/year, ... ago, in + năm quá khứ</em></p>
+        <h4>${_I.clock} Quá khứ tiếp diễn (Day 14)</h4>
+        <p>• Công thức: <strong>S + was / were (+ not) + V-ing</strong> | <strong>Was / Were + S + V-ing?</strong></p>
+        <p>• Tại giờ cụ thể trong QK: <em>at 8.00 yesterday, at 9.30 last night</em></p>
+        <p>• Hành động đang xảy ra (<strong>was/were + V-ing</strong>) + hành động xen vào (<strong>V-ed/cột 2</strong>) nối bằng <code>when</code></p>
+      </div>
+    </div>
+  </div>`,
+
+  '16_17': `
+  <div class="lc-overview">
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Tất cả các Thì Tương Lai (Days 16–17)</span></div>
+    <div class="lc-summary-grid">
+      <div class="lc-summary-card blue">
+        <h4>${_I.clock} Tương lai đơn (Day 16)</h4>
+        <p>• Công thức: <strong>S + will ('ll) + V</strong> | Phủ định: <strong>won't + V</strong> | Hỏi: <strong>Will + S + V?</strong></p>
+        <p>• Dùng: dự đoán/niềm tin (<em>I think, I believe, I'm sure</em>) hoặc quyết định ngay lúc nói</p>
+        <p>• Dấu hiệu: <em>today, tomorrow, tonight, next week/month/year, in the future, soon</em></p>
+      </div>
+      <div class="lc-summary-card green">
+        <h4>${_I.rule} Tương lai hoàn thành (Day 17)</h4>
+        <p>• Công thức: <strong>S + will have + V(ed / cột 3)</strong> | Phủ định: <strong>won't have + V3</strong></p>
+        <p>• Dùng: hành động sẽ hoàn tất <strong>trước</strong> một mốc thời gian trong tương lai</p>
+        <p>• Dấu hiệu: <em>by + mốc TG (by 8.00, by then, by next week)</em>, <em>next week/month + for + khoảng TG</em></p>
+      </div>
+    </div>
+  </div>`,
+
+  '26_28': `
+  <div class="lc-overview">
+    <div class="lc-ov-title">${_I.tip}<span>Tổng hợp nhanh — Bảng đối chiếu 3 Câu Điều Kiện (Days 26–28)</span></div>
+    <div class="lc-summary-grid">
+      <div class="lc-summary-card green">
+        <h4>${_I.check} Loại 1 — Có thật ở hiện tại/tương lai (Day 26)</h4>
+        <p>• <strong>If + S + V (Hiện tại đơn), S + will / can / should + V</strong></p>
+        <p>• Thay <em>If</em>: <strong>Unless</strong> (= if...not), <strong>in case</strong> (phòng khi), <strong>as long as</strong> (miễn là)</p>
+      </div>
+      <div class="lc-summary-card blue">
+        <h4>${_I.info} Loại 2 — Không có thật ở hiện tại (Day 27)</h4>
+        <p>• <strong>If + S + V (Quá khứ đơn / were), S + would / could + V</strong></p>
+        <p>• Lưu ý: To be ở mệnh đề If luôn chia là <strong>were</strong> với tất cả các ngôi</p>
+      </div>
+      <div class="lc-summary-card red">
+        <h4>${_I.clock} Loại 3 — Không có thật trong quá khứ (Day 28)</h4>
+        <p>• <strong>If + S + had + V(ed / cột 3), S + would / could + have + V(ed / cột 3)</strong></p>
+        <p>• Diễn tả giả thiết trái với sự việc đã xảy ra trong quá khứ</p>
       </div>
     </div>
   </div>`

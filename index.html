@@ -816,7 +816,7 @@ img{max-width:100%;height:auto}
         </div>
         <div class="tb-stats-wrap">
           <div class="tb-stats-pill">
-            <span class="tb-stat-num" id="tb-done-count">0</span>/<span id="tb-total-count">41</span> completed
+            <span class="tb-stat-num" id="tb-done-count">0</span>/<span id="tb-total-count">22</span> completed
             <span class="tb-stat-pct" id="tb-pct-badge">0%</span>
           </div>
           <div class="tb-actions">
@@ -839,14 +839,14 @@ img{max-width:100%;height:auto}
         <div class="tb-progress-fill" id="tb-progress-bar" style="width:0%"></div>
       </div>
       <div class="tb-filters">
-        <button class="tb-filter-btn active" data-filter="all" onclick="filterProgress('all', this)">All (<span id="tb-filter-all">41</span>)</button>
+        <button class="tb-filter-btn active" data-filter="all" onclick="filterProgress('all', this)">All (<span id="tb-filter-all">22</span>)</button>
         <button class="tb-filter-btn" data-filter="done" onclick="filterProgress('done', this)">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           Completed (<span id="tb-filter-done">0</span>)
         </button>
         <button class="tb-filter-btn" data-filter="pending" onclick="filterProgress('pending', this)">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
-          Pending (<span id="tb-filter-pending">41</span>)
+          Pending (<span id="tb-filter-pending">22</span>)
         </button>
       </div>
     </div>
@@ -882,7 +882,7 @@ img{max-width:100%;height:auto}
       <button class="btn btn-danger btn-sm" onclick="if(confirm('Reset all study progress?'))resetAll()">Reset All</button>
     </div>
     <div class="progress-overview">
-      <div class="stat-card blue"><div class="sc-num" id="p-total">41</div><div class="sc-lbl">Total Units</div></div>
+      <div class="stat-card blue"><div class="sc-num" id="p-total">22</div><div class="sc-lbl">Total Units</div></div>
       <div class="stat-card green"><div class="sc-num" id="p-done">0</div><div class="sc-lbl">Completed</div></div>
       <div class="stat-card amber"><div class="sc-num" id="p-avg">—</div><div class="sc-lbl">Average Score</div></div>
       <div class="stat-card gray"><div class="sc-num" id="p-streak">0</div><div class="sc-lbl">Streak</div></div>
@@ -911,47 +911,28 @@ const TYPE_LABELS={grammar:'Grammar',listening:'Listening',phonetics:'Pronunciat
 const TYPE_BADGE={grammar:'badge-grammar',listening:'badge-listening',phonetics:'badge-phonetics',skills:'badge-skills',conv:'badge-conv'};
 
 const DAYS=[
-  {d:1,srcDays:[1,2],partTitles:['To Be khẳng định/phủ định & A/An','Số nhiều, This/That & Câu hỏi To Be'],title:"Động từ To Be (Am/Is/Are), Mạo từ & Số nhiều",type:'grammar'},
-  {d:2,srcDays:[3,4],partTitles:['Câu hỏi Who & What với To Be','Câu hỏi Where, When & Giới từ In/On/At'],title:"Câu hỏi Who, What, Where, When & Giới từ In/On/At",type:'grammar'},
-  {d:3,srcDays:[5,6,7,8],partTitles:['Động từ thường khẳng định','Thể phủ định (Don\'t/Doesn\'t)','Thể nghi vấn (Do/Does)','Tổng hợp Thì Hiện Tại Đơn'],title:"Thì Hiện Tại Đơn (Động từ thường & Do/Does)",type:'grammar'},
-  {d:4,srcDays:[9],title:"Từ loại cơ bản (Danh từ, Tính từ, Trạng từ)",type:'grammar'},
-  {d:5,srcDays:[10,11],partTitles:['Thì Hiện Tại Tiếp Diễn (V-ing)','Phân biệt Hiện tại đơn & Tiếp diễn'],title:"Thì Hiện Tại Tiếp Diễn & Phân biệt Hiện tại đơn",type:'grammar'},
-  {d:6,srcDays:[12,13],partTitles:['Quá khứ đơn khẳng định','Quá khứ đơn phủ định & nghi vấn'],title:"Thì Quá Khứ Đơn (Was/Were, V-ed & Did)",type:'grammar'},
-  {d:7,srcDays:[14],title:"Thì Quá Khứ Tiếp Diễn (Was/Were + V-ing)",type:'grammar'},
-  {d:8,srcDays:[15],title:"Thì Hiện Tại Hoàn Thành (Have/Has + V3)",type:'grammar'},
-  {d:9,srcDays:[16],title:"Thì Tương Lai Đơn (Will & Be Going To)",type:'grammar'},
-  {d:10,srcDays:[17],title:"Thì Tương Lai Hoàn Thành (Will Have + V3)",type:'grammar'},
-  {d:11,srcDays:[18],title:"Học Ngữ Âm chuẩn với giáo viên nước ngoài",type:'phonetics'},
-  {d:12,srcDays:[19],title:"Trọng âm từ & câu (Word & Sentence Stress)",type:'phonetics'},
-  {d:13,srcDays:[20],title:"Các câu hỏi với từ để hỏi khác (How, Why, Whose)",type:'grammar'},
-  {d:14,srcDays:[21],title:"Luyện Nghe: Số đếm & Tên riêng (Numbers & Names)",type:'listening',audio:['Bài thi Online- Luyện nghe số và tên_Câu 1-5.mp3','Bài thi Online- Luyện nghe số và tên_Câu 6-11.mp3','Bài thi Online- Luyện nghe số và tên_Câu 12-16.mp3','Bài thi Online- Luyện nghe số và tên_Câu 17-21.mp3','Bài thi Online- Luyện nghe số và tên_Câu 22-26.mp3','Bài thi Online- Luyện nghe số và tên_Câu 27-31.mp3']},
-  {d:15,srcDays:[22],title:"Động từ khuyết thiếu (Can, Must, Should...)",type:'grammar'},
-  {d:16,srcDays:[23],title:"Liên từ cơ bản (And, But, Or, So, Because)",type:'grammar'},
-  {d:17,srcDays:[24],title:"Liên từ chỉ thời gian (When, While, Before, After)",type:'grammar'},
-  {d:18,srcDays:[25],title:"Liên từ chỉ sự đối lập (Although, Despite, However)",type:'grammar'},
-  {d:19,srcDays:[26],title:"Câu điều kiện Loại 1 (Có thật ở hiện tại/tương lai)",type:'grammar'},
-  {d:20,srcDays:[27],title:"Câu điều kiện Loại 2 (Không có thật ở hiện tại)",type:'grammar'},
-  {d:21,srcDays:[28],title:"Câu điều kiện Loại 3 (Không có thật trong quá khứ)",type:'grammar'},
-  {d:22,srcDays:[29],title:"Luyện Nghe: Điền từ vào chỗ trống (Fill in Blanks)",type:'listening',audio:['Bài thi online- Luyện nghe điền từ_Câu 1-5.mp3','Bài thi online- Luyện nghe điền từ_Câu 6-10.mp3','Bài thi online- Luyện nghe điền từ_Câu 11-14.mp3','Bài thi online- Luyện nghe điền từ_Câu 15-18.mp3','Bài thi online- Luyện nghe điền từ_Câu 19-21.mp3','Bài thi online- Luyện nghe điền từ_Câu 22-24.mp3']},
-  {d:23,srcDays:[30],title:"Luyện Nghe: Chép chính tả (Dictation)",type:'listening',audio:['Bài thi online- Luyện nghe chép chính tả_Câu 1-2.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 3-5.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 6-8.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 9-12.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 13-15.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 16-19.mp3']},
-  {d:24,srcDays:[31],title:"Luyện Nghe về Giờ giấc (Telling the Time)",type:'listening',audio:['Bài thi online- Luyện nghe về giờ_Câu 1-5.mp3','Bài thi online- Luyện nghe về giờ_Câu 6-10.mp3','Bài thi online- Luyện nghe về giờ_Câu 11-15.mp3','Bài thi online- Luyện nghe về giờ_Câu 16-18.mp3','Bài thi online- Luyện nghe về giờ_Câu 19-23.mp3']},
-  {d:25,srcDays:[32],title:"Luyện Nghe về Ngày tháng (Dates & Months)",type:'listening',audio:[]},
-  {d:26,srcDays:[33],title:"Luyện Nghe về Địa điểm (Places & Locations)",type:'listening',audio:[]},
-  {d:27,srcDays:[34],title:"Luyện Nghe về Tiền bạc & Giá cả (Money & Prices)",type:'listening',audio:[]},
-  {d:28,srcDays:[35],title:"Đại từ phản thân (Myself, Yourself, Himself...)",type:'grammar'},
-  {d:29,srcDays:[36],title:"Sự hoà hợp về Thì (Matching Tenses)",type:'grammar'},
-  {d:30,srcDays:[37],title:"Tiếng Anh Giao Tiếp hàng ngày (Phần 1)",type:'conv',audio:['Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 1-2.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 3-5.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 6-11.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 12-13.mp3']},
-  {d:31,srcDays:[38],title:"Liên từ tương hỗ (Both...And, Either...Or, Neither...Nor)",type:'grammar'},
-  {d:32,srcDays:[39],title:"Luyện Nghe: Các Quốc gia & Châu lục (Countries)",type:'listening',audio:[]},
-  {d:33,srcDays:[40],title:"Luyện Nghe: Sở thích cá nhân (Hobbies)",type:'listening',audio:[]},
-  {d:34,srcDays:[41],title:"Luyện Nghe: Phương tiện giao thông (Transport)",type:'listening',audio:[]},
-  {d:35,srcDays:[42],title:"Luyện Nghe: Chủ đề Thể thao (Sports)",type:'listening',audio:[]},
-  {d:36,srcDays:[43],title:"Luyện Nghe: Nghề nghiệp (Jobs & Careers)",type:'listening',audio:[]},
-  {d:37,srcDays:[44],title:"Luyện Nghe: Công nghệ (Technology)",type:'listening',audio:[]},
-  {d:38,srcDays:[45],title:"Tiếng Anh Giao Tiếp hàng ngày (Phần 2)",type:'conv'},
-  {d:39,srcDays:[46],title:"Kỹ năng Ghi chú nhanh (Note-Taking)",type:'skills',audio:['Bài thi Online- Kỹ năng Note-taking_Câu 1-4.mp3','Bài thi Online- Kỹ năng Note-taking_Câu 5-8.mp3','Bài thi Online- Kỹ năng Note-taking_Câu 9-13.mp3']},
-  {d:40,srcDays:[47],title:"Kỹ năng Diễn đạt lại câu (Paraphrasing)",type:'skills',audio:['Bài thi Online- Kỹ năng paraphrasing_Câu 4-6.mp3','Bài thi Online- Kỹ năng paraphrasing_Câu 10-12.mp3','Bài thi Online- Kỹ năng paraphrasing_Câu 13-17.mp3']},
-  {d:41,srcDays:[48],title:"Tự tin Giới thiệu bản thân & Thuyết trình tiếng Anh",type:'skills',audio:['Bài thi Online-Tự tin giới thiệu bản thân và thuyết trình bằng tiếng anh_Câu 1-7.mp3','Bài thi Online-Tự tin giới thiệu bản thân và thuyết trình bằng tiếng anh_Câu 8-15.mp3']}
+  {d:1,srcDays:[1,2,3,4],ovKey:'1_4',partTitles:['To Be & Mạo từ A/An','Số nhiều & This/That/There','Câu hỏi Who & What','Where, When & In/On/At'],title:"Nền tảng: To Be, Mạo từ, Số nhiều & In/On/At",type:'grammar'},
+  {d:2,srcDays:[5,6,7,8,10,11,15],ovKey:'5_15',partTitles:['Hiện tại đơn: V khẳng định','Hiện tại đơn: Phủ định (Don\'t/Doesn\'t)','Hiện tại đơn: Câu hỏi (Do/Does)','Tổng hợp Hiện tại đơn','Hiện tại tiếp diễn (V-ing)','Phân biệt Đơn & Tiếp diễn','Hiện tại hoàn thành (Have/Has + V3)'],title:"Thì Hiện Tại (Đơn, Tiếp diễn & Hoàn thành)",type:'grammar'},
+  {d:3,srcDays:[9],title:"Từ loại cơ bản (Danh từ, Tính từ, Trạng từ)",type:'grammar'},
+  {d:4,srcDays:[12,13,14],ovKey:'12_14',partTitles:['Quá khứ đơn khẳng định (Was/Were, V-ed)','Quá khứ đơn phủ định & nghi vấn (Did)','Quá khứ tiếp diễn (Was/Were + V-ing)'],title:"Thì Quá Khứ (Đơn & Tiếp diễn)",type:'grammar'},
+  {d:5,srcDays:[16,17],ovKey:'16_17',partTitles:['Tương lai đơn (Will + V)','Tương lai hoàn thành (Will have + V3)'],title:"Thì Tương Lai (Đơn & Hoàn thành)",type:'grammar'},
+  {d:6,srcDays:[18,19],partTitles:['Học Ngữ âm chuẩn với GV nước ngoài','Trọng âm từ & câu (Word & Sentence Stress)'],title:"Ngữ âm & Trọng âm chuẩn tiếng Anh",type:'phonetics'},
+  {d:7,srcDays:[20],title:"Các câu hỏi với từ để hỏi khác (How, Why, Whose)",type:'grammar'},
+  {d:8,srcDays:[22],title:"Động từ khuyết thiếu (Can, Must, Should...)",type:'grammar'},
+  {d:9,srcDays:[23,24,25,38],partTitles:['And, But, Or, So, Because','Liên từ thời gian (When, While, Before, After)','Liên từ đối lập (Although, Despite, However)','Liên từ tương hỗ (Both...And, Either...Or)'],title:"Tổng hợp Liên từ (Thời gian, Đối lập & Tương hỗ)",type:'grammar'},
+  {d:10,srcDays:[26,27,28],ovKey:'26_28',partTitles:['Câu điều kiện Loại 1','Câu điều kiện Loại 2','Câu điều kiện Loại 3'],title:"Tổng hợp 3 Câu Điều Kiện (Loại 1, 2 & 3)",type:'grammar'},
+  {d:11,srcDays:[35,36],partTitles:['Đại từ phản thân (Myself, Yourself...)','Sự hoà hợp về Thì (Matching Tenses)'],title:"Đại từ phản thân & Sự hoà hợp về Thì",type:'grammar'},
+  {d:12,srcDays:[21],title:"Luyện Nghe: Số đếm & Tên riêng (Numbers & Names)",type:'listening',audio:['Bài thi Online- Luyện nghe số và tên_Câu 1-5.mp3','Bài thi Online- Luyện nghe số và tên_Câu 6-11.mp3','Bài thi Online- Luyện nghe số và tên_Câu 12-16.mp3','Bài thi Online- Luyện nghe số và tên_Câu 17-21.mp3','Bài thi Online- Luyện nghe số và tên_Câu 22-26.mp3','Bài thi Online- Luyện nghe số và tên_Câu 27-31.mp3']},
+  {d:13,srcDays:[29],title:"Luyện Nghe: Điền từ vào chỗ trống (Fill in Blanks)",type:'listening',audio:['Bài thi online- Luyện nghe điền từ_Câu 1-5.mp3','Bài thi online- Luyện nghe điền từ_Câu 6-10.mp3','Bài thi online- Luyện nghe điền từ_Câu 11-14.mp3','Bài thi online- Luyện nghe điền từ_Câu 15-18.mp3','Bài thi online- Luyện nghe điền từ_Câu 19-21.mp3','Bài thi online- Luyện nghe điền từ_Câu 22-24.mp3']},
+  {d:14,srcDays:[30],title:"Luyện Nghe: Chép chính tả (Dictation)",type:'listening',audio:['Bài thi online- Luyện nghe chép chính tả_Câu 1-2.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 3-5.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 6-8.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 9-12.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 13-15.mp3','Bài thi online- Luyện nghe chép chính tả_Câu 16-19.mp3']},
+  {d:15,srcDays:[31],title:"Luyện Nghe về Giờ giấc (Telling the Time)",type:'listening',audio:['Bài thi online- Luyện nghe về giờ_Câu 1-5.mp3','Bài thi online- Luyện nghe về giờ_Câu 6-10.mp3','Bài thi online- Luyện nghe về giờ_Câu 11-15.mp3','Bài thi online- Luyện nghe về giờ_Câu 16-18.mp3','Bài thi online- Luyện nghe về giờ_Câu 19-23.mp3']},
+  {d:16,srcDays:[32,33,34],partTitles:['Ngày tháng (Dates & Months)','Địa điểm (Places)','Tiền bạc & Giá cả (Money)'],title:"Luyện Nghe: Ngày tháng, Địa điểm & Tiền bạc",type:'listening',audio:[]},
+  {d:17,srcDays:[37,45],partTitles:['Giao tiếp hàng ngày (Phần 1)','Giao tiếp hàng ngày (Phần 2)'],title:"Tiếng Anh Giao Tiếp hàng ngày (Phần 1 & 2)",type:'conv',audio:['Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 1-2.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 3-5.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 6-11.mp3','Bài thi Online- Tiếng Anh giao tiếp (1)_Câu 12-13.mp3']},
+  {d:18,srcDays:[39,40,41],partTitles:['Quốc gia & Châu lục','Sở thích cá nhân','Phương tiện giao thông'],title:"Luyện Nghe: Quốc gia, Sở thích & Phương tiện",type:'listening',audio:[]},
+  {d:19,srcDays:[42,43,44],partTitles:['Chủ đề Thể thao (Sports)','Nghề nghiệp (Jobs)','Công nghệ (Technology)'],title:"Luyện Nghe: Thể thao, Nghề nghiệp & Công nghệ",type:'listening',audio:[]},
+  {d:20,srcDays:[46],title:"Kỹ năng Ghi chú nhanh (Note-Taking)",type:'skills',audio:['Bài thi Online- Kỹ năng Note-taking_Câu 1-4.mp3','Bài thi Online- Kỹ năng Note-taking_Câu 5-8.mp3','Bài thi Online- Kỹ năng Note-taking_Câu 9-13.mp3']},
+  {d:21,srcDays:[47],title:"Kỹ năng Diễn đạt lại câu (Paraphrasing)",type:'skills',audio:['Bài thi Online- Kỹ năng paraphrasing_Câu 4-6.mp3','Bài thi Online- Kỹ năng paraphrasing_Câu 10-12.mp3','Bài thi Online- Kỹ năng paraphrasing_Câu 13-17.mp3']},
+  {d:22,srcDays:[48],title:"Tự tin Giới thiệu bản thân & Thuyết trình tiếng Anh",type:'skills',audio:['Bài thi Online-Tự tin giới thiệu bản thân và thuyết trình bằng tiếng anh_Câu 1-7.mp3','Bài thi Online-Tự tin giới thiệu bản thân và thuyết trình bằng tiếng anh_Câu 8-15.mp3']}
 ];
 
 // Folder names mapping (day number → actual folder name)
@@ -3362,21 +3343,31 @@ const SVG={
 };
 
 let state={currentDay:null,currentTab:0,quizState:null,lessonPage:0,quizPage:0,ansPage:0};
-function save(){localStorage.setItem('eng48_v3',JSON.stringify(progress))}
+function save(){localStorage.setItem('eng48_v4',JSON.stringify(progress))}
 function load(){
   try{
-    const v3=localStorage.getItem('eng48_v3');
-    if(v3)return JSON.parse(v3)||{};
+    const v4=localStorage.getItem('eng48_v4');
+    if(v4)return JSON.parse(v4)||{};
     const v2=JSON.parse(localStorage.getItem('eng48_v2')||'{}');
+    const v3=JSON.parse(localStorage.getItem('eng48_v3')||'{}');
+    const V3_SRC={1:[1,2],2:[3,4],3:[5,6,7,8],4:[9],5:[10,11],6:[12,13],7:[14],8:[15],9:[16],10:[17],11:[18],12:[19],13:[20],14:[21],15:[22],16:[23],17:[24],18:[25],19:[26],20:[27],21:[28],22:[29],23:[30],24:[31],25:[32],26:[33],27:[34],28:[35],29:[36],30:[37],31:[38],32:[39],33:[40],34:[41],35:[42],36:[43],37:[44],38:[45],39:[46],40:[47],41:[48]};
+    const sdMap={...v2};
+    Object.keys(v3).forEach(k=>{
+      const sds=V3_SRC[Number(k)];
+      if(sds)sds.forEach(sd=>{
+        const subSc=v3[k].subScores&&v3[k].subScores[sd]!=null?v3[k].subScores[sd]:v3[k].score;
+        sdMap[sd]={status:v3[k].status,score:subSc,attempts:v3[k].attempts,lastDate:v3[k].lastDate};
+      });
+    });
     const migrated={};
     DAYS.forEach(u=>{
-      const entries=u.srcDays.map(sd=>v2[sd]).filter(Boolean);
+      const entries=u.srcDays.map(sd=>sdMap[sd]).filter(Boolean);
       if(entries.length){
-        const done=entries.some(e=>e.status==='done');
-        const studying=entries.some(e=>e.status==='studying');
+        const done=entries.every(e=>e.status==='done');
+        const studying=entries.some(e=>e.status==='studying'||e.status==='done');
         const scores=entries.map(e=>e.score).filter(s=>s!=null);
         const subScores={};
-        u.srcDays.forEach(sd=>{if(v2[sd]&&v2[sd].score!=null)subScores[sd]=v2[sd].score;});
+        u.srcDays.forEach(sd=>{if(sdMap[sd]&&sdMap[sd].score!=null)subScores[sd]=sdMap[sd].score;});
         migrated[u.d]={
           status:done?'done':(studying?'studying':'pending'),
           score:scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null,
@@ -3402,6 +3393,18 @@ function audioPath(folder,file){return encodeURIComponent(folder)+'/'+encodeURIC
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function formatQ(s){return esc(s).replace(/&lt;u(?:>|&gt;)(.*?)&lt;\/u(?:>|&gt;)/g,'<u style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;color:var(--accent-navy);font-weight:700">$1</u>')}
 function getUnit(id){return DAYS.find(d=>d.d===id)}
+function formatSrcDays(srcDays){
+  if(!srcDays||srcDays.length<=1)return srcDays&&srcDays.length===1?`Day ${srcDays[0]}`:'';
+  const sorted=[...srcDays].sort((a,b)=>a-b);
+  const ranges=[];
+  let start=sorted[0],end=sorted[0];
+  for(let i=1;i<sorted.length;i++){
+    if(sorted[i]===end+1)end=sorted[i];
+    else{ranges.push(start===end?`${start}`:`${start}–${end}`);start=end=sorted[i];}
+  }
+  ranges.push(start===end?`${start}`:`${start}–${end}`);
+  return 'Days '+ranges.join(', ');
+}
 
 function toast(msg,type='info'){
   const c=document.getElementById('toast-container');
@@ -3535,7 +3538,7 @@ function renderDayStatusControls(unitId){
   }
   const footerEl=document.getElementById('day-complete-footer');
   if(footerEl){
-    const label = unit && unit.srcDays.length>1 ? `Unit ${unitId} (Days ${unit.srcDays[0]}–${unit.srcDays[unit.srcDays.length-1]})` : `Unit ${unitId}`;
+    const label = unit && unit.srcDays.length>1 ? `Unit ${unitId} (${formatSrcDays(unit.srcDays)})` : `Unit ${unitId}`;
     footerEl.innerHTML=`<div class="lesson-footer-complete ${isDone?'is-done':''}">
       <div class="lfc-text">
         <strong>${label}: ${unit?esc(unit.title):''}</strong>
@@ -3648,7 +3651,7 @@ function renderDashboard(){
     const scoreClass=score!=null?(score>=75?'high':score>=50?'mid':'low'):'';
     const hasAudio=d.audio&&d.audio.length>0;
     const hasNative=typeof LESSON_CONTENT!=='undefined' && d.srcDays.every(sd=>LESSON_CONTENT[sd]);
-    const dayRangeChip=d.srcDays.length>1?`<span class="dc-chip">Days ${d.srcDays[0]}&ndash;${d.srcDays[d.srcDays.length-1]}</span>`:'';
+    const dayRangeChip=d.srcDays.length>1?`<span class="dc-chip">${esc(formatSrcDays(d.srcDays))}</span>`:'';
     const nativeChip=hasNative?`<span class="dc-chip native"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Interactive</span>`:'';
     const audioChip=hasAudio?`<span class="dc-chip audio"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>Audio</span>`:'';
     const startLabel=isDone?'Review':status==='studying'?'Continue':'Start';
@@ -3692,7 +3695,7 @@ function openDay(unitId){
   if(!progress[unitId].lastDate)progress[unitId].lastDate=today();
   save();
 
-  const spanText = unit.srcDays.length>1 ? ` • Days ${unit.srcDays[0]}–${unit.srcDays[unit.srcDays.length-1]}` : '';
+  const spanText = unit.srcDays.length>1 ? ` • ${formatSrcDays(unit.srcDays)}` : '';
   document.getElementById('day-title').textContent=`Unit ${unitId}: ${unit.title}`;
   document.getElementById('day-sub').textContent=TYPE_LABELS[unit.type]+spanText;
 
@@ -3710,6 +3713,7 @@ function openDay(unitId){
     `<div class="tab ${i===0?'active':''}" onclick="switchTab('${t.id}',this)">${t.label}</div>`
   ).join('');
 
+  pageState={};
   const lessonHTML=renderLessonViewer(unit,pc.lesson,'lesson');
   const examHTML=renderExamTab(unit,pc.quiz,pc.answer);
   const audioHTML=hasAudio?renderAudioTab(unit):'';
@@ -3719,7 +3723,7 @@ function openDay(unitId){
      <div class="tab-content" id="tc-exam">${examHTML}</div>
      ${hasAudio?`<div class="tab-content" id="tc-audio">${audioHTML}</div>`:''}`;
 
-  initLessonNav(origDay,'lesson',pc.lesson);
+  if(unit.srcDays.length===1) initLessonNav(origDay,'lesson',pc.lesson);
   showView('day');
   renderDayStatusControls(unitId);
   if(hasAudio)setTimeout(()=>initAudioPlayer(unit),100);
@@ -3733,9 +3737,10 @@ function switchTab(id,el){
 }
 
 function switchPart(mode,btn){
-  document.querySelectorAll('.part-tab').forEach(b=>b.classList.remove('active'));
+  const scope=btn?btn.closest('.tab-content')||document:document;
+  scope.querySelectorAll('.part-tab').forEach(b=>b.classList.remove('active'));
   if(btn)btn.classList.add('active');
-  const panes=document.querySelectorAll('.part-pane');
+  const panes=scope.querySelectorAll('.part-pane');
   panes.forEach(p=>{
     if(mode==='all'){
       p.classList.toggle('active', p.dataset.part!=='overview');
@@ -3748,74 +3753,81 @@ function switchPart(mode,btn){
 // ═══════════════════════════════════════════════
 // LESSON VIEWER
 // ═══════════════════════════════════════════════
+function renderSingleViewer(dayNum,imgType,pages,key){
+  if(!pages||pages===0)return'<div class="empty"><h3>No lesson content yet</h3></div>';
+  pageState[key]={cur:1,total:pages,dayNum,imgType};
+  return`<div class="viewer-wrap">
+    <div class="viewer-toolbar">
+      <span class="viewer-info" id="vinfo-${key}">Page 1/${pages}</span>
+      <button class="btn btn-secondary btn-sm" onclick="zoomPage('${key}','fit')">Fit Screen</button>
+      <button class="btn btn-secondary btn-sm" onclick="zoomPage('${key}','100')">100%</button>
+    </div>
+    <div class="viewer-body" id="vbody-${key}">
+      <img id="vimg-${key}" class="page-img zoom-fit" src="${imgPath(dayNum,imgType,1)}" alt="Page 1" onerror="this.src='';this.alt='Image not found.'">
+    </div>
+    ${pages>1?`<div class="viewer-nav">
+      <button class="btn btn-secondary btn-sm" id="vprev-${key}" onclick="changePage('${key}',-1,${pages},${dayNum})">Previous</button>
+      <span class="page-counter" id="vcnt-${key}">1 / ${pages}</span>
+      <button class="btn btn-primary btn-sm" id="vnext-${key}" onclick="changePage('${key}',1,${pages},${dayNum})">Next</button>
+    </div>`:''}
+  </div>`;
+}
+
 function renderLessonViewer(unit,pages,type){
   const origDay=unit.srcDays[0];
   const hasNative=typeof LESSON_CONTENT!=='undefined' && unit.srcDays.every(sd=>LESSON_CONTENT[sd]);
-  if(hasNative){
-    if(unit.srcDays.length===1){
-      return LESSON_CONTENT[origDay];
-    }
-    const ovKey=`${unit.srcDays[0]}_${unit.srcDays[unit.srcDays.length-1]}`;
-    const ovHTML=(typeof QUICK_OVERVIEW!=='undefined' && QUICK_OVERVIEW[ovKey]) ? QUICK_OVERVIEW[ovKey] : '';
-    const partTabs=[
-      ...(ovHTML?[`<button class="part-tab active" onclick="switchPart('overview',this)">Quick Overview</button>`]:[]),
-      ...unit.srcDays.map((sd,idx)=>{
-        const lbl=unit.partTitles&&unit.partTitles[idx]?unit.partTitles[idx]:`Part ${idx+1}`;
-        return`<button class="part-tab ${!ovHTML&&idx===0?'active':''}" onclick="switchPart(${sd},this)">Part ${idx+1}: ${esc(lbl)}</button>`;
-      }),
-      `<button class="part-tab" onclick="switchPart('all',this)">All Parts</button>`
-    ].join('');
-
-    const ovPane=ovHTML?`<div class="part-pane active" data-part="overview">
-      ${ovHTML}
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-        <button class="btn btn-secondary btn-sm" onclick="document.querySelectorAll('.part-tab')[1].click()">Open Full Lesson Details</button>
-        <button class="btn btn-primary btn-sm" onclick="document.querySelectorAll('.tab')[1].click()">Go to Practice Quiz</button>
-      </div>
-    </div>`:'';
-
-    const partPanes=unit.srcDays.map((sd,idx)=>
-      `<div class="part-pane ${!ovHTML&&idx===0?'active':''}" data-part="${sd}">${LESSON_CONTENT[sd]}</div>`
-    ).join('');
-
-    return`<div class="part-tabs">${partTabs}</div>${ovPane}${partPanes}`;
+  if(unit.srcDays.length===1){
+    if(hasNative) return LESSON_CONTENT[origDay];
+    return renderSingleViewer(origDay,type,pages,type);
   }
 
-  if(!pages||pages===0)return'<div class="empty"><h3>No lesson content yet</h3></div>';
-  return`<div class="viewer-wrap">
-    <div class="viewer-toolbar">
-      <span class="viewer-info" id="vinfo-${type}">Page 1/${pages}</span>
-      <button class="btn btn-secondary btn-sm" onclick="zoomPage('${type}','fit')">Fit Screen</button>
-      <button class="btn btn-secondary btn-sm" onclick="zoomPage('${type}','100')">100%</button>
+  const ovKey=unit.ovKey||`${unit.srcDays[0]}_${unit.srcDays[unit.srcDays.length-1]}`;
+  const ovHTML=(typeof QUICK_OVERVIEW!=='undefined' && QUICK_OVERVIEW[ovKey]) ? QUICK_OVERVIEW[ovKey] : '';
+  const partTabs=[
+    ...(ovHTML?[`<button class="part-tab active" onclick="switchPart('overview',this)">Tổng hợp nhanh</button>`]:[]),
+    ...unit.srcDays.map((sd,idx)=>{
+      const lbl=unit.partTitles&&unit.partTitles[idx]?unit.partTitles[idx]:`Part ${idx+1}`;
+      return`<button class="part-tab ${!ovHTML&&idx===0?'active':''}" onclick="switchPart(${sd},this)">Part ${idx+1}: ${esc(lbl)}</button>`;
+    }),
+    `<button class="part-tab" onclick="switchPart('all',this)">All Parts</button>`
+  ].join('');
+
+  const ovPane=ovHTML?`<div class="part-pane active" data-part="overview">
+    ${ovHTML}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn btn-secondary btn-sm" onclick="this.closest('.tab-content').querySelectorAll('.part-tab')[1].click()">Open Full Lesson Details</button>
+      <button class="btn btn-primary btn-sm" onclick="document.querySelectorAll('.tab')[1].click()">Go to Practice Quiz</button>
     </div>
-    <div class="viewer-body" id="vbody-${type}">
-      <img id="vimg-${type}" class="page-img zoom-fit" src="${imgPath(origDay,type,1)}" alt="Page 1" onerror="this.src='';this.alt='Image not found.'">
-    </div>
-    <div class="viewer-nav">
-      <button class="btn btn-secondary btn-sm" id="vprev-${type}" onclick="changePage('${type}',-1,${pages},${origDay})">Previous</button>
-      <span class="page-counter" id="vcnt-${type}">1 / ${pages}</span>
-      <button class="btn btn-primary btn-sm" id="vnext-${type}" onclick="changePage('${type}',1,${pages},${origDay})">Next</button>
-    </div>
-  </div>`;
+  </div>`:'';
+
+  const partPanes=unit.srcDays.map((sd,idx)=>{
+    const inner=hasNative && LESSON_CONTENT[sd]
+      ? LESSON_CONTENT[sd]
+      : renderSingleViewer(sd,type,(PAGE_COUNTS[sd]||{lesson:0}).lesson,`${type}-${sd}`);
+    return`<div class="part-pane ${!ovHTML&&idx===0?'active':''}" data-part="${sd}">${inner}</div>`;
+  }).join('');
+
+  return`<div class="part-tabs">${partTabs}</div>${ovPane}${partPanes}`;
 }
 
 let pageState={};
 function initLessonNav(dayNum,type,total){
-  pageState[type]={cur:1,total,dayNum};
+  pageState[type]={cur:1,total,dayNum,imgType:type};
 }
-function changePage(type,delta,total,dayNum){
-  if(!pageState[type])pageState[type]={cur:1,total,dayNum};
-  const ps=pageState[type];
+function changePage(key,delta,total,dayNum){
+  const imgType=key.split('-')[0];
+  if(!pageState[key])pageState[key]={cur:1,total,dayNum,imgType};
+  const ps=pageState[key];
   ps.cur=Math.max(1,Math.min(total,ps.cur+delta));
-  const img=document.getElementById(`vimg-${type}`);
-  const cnt=document.getElementById(`vcnt-${type}`);
-  const info=document.getElementById(`vinfo-${type}`);
-  if(img)img.src=imgPath(ps.dayNum,type,ps.cur);
+  const img=document.getElementById(`vimg-${key}`);
+  const cnt=document.getElementById(`vcnt-${key}`);
+  const info=document.getElementById(`vinfo-${key}`);
+  if(img)img.src=imgPath(ps.dayNum,ps.imgType||imgType,ps.cur);
   if(cnt)cnt.textContent=`${ps.cur} / ${ps.total}`;
   if(info)info.textContent=`Page ${ps.cur}/${ps.total}`;
 }
-function zoomPage(type,mode){
-  const img=document.getElementById(`vimg-${type}`);
+function zoomPage(key,mode){
+  const img=document.getElementById(`vimg-${key}`);
   if(!img)return;
   if(mode==='fit'){img.className='page-img zoom-fit';}
   else{img.className='page-img zoom-100';}
@@ -3829,7 +3841,7 @@ function renderExamTab(unit,quizPages,ansPages){
   const hasNative=typeof LESSON_CONTENT!=='undefined' && unit.srcDays.every(sd=>LESSON_CONTENT[sd]);
   const p=progress[unit.d]||{};
 
-  if(hasNative && unit.srcDays.length>1){
+  if(unit.srcDays.length>1){
     const totalQs=unit.srcDays.reduce((s,sd)=>s+(QUIZ[sd]?QUIZ[sd].length:0),0);
     const bestAll=p.score!=null?`<span style="color:var(--ok);font-weight:700;margin-left:8px">Best: ${p.score}%</span>`:'';
     const partCards=unit.srcDays.map((sd,idx)=>{
@@ -3843,12 +3855,29 @@ function renderExamTab(unit,quizPages,ansPages){
       </div>`;
     }).join('');
 
+    let refHTML='';
+    if(!hasNative){
+      const refTabs=unit.srcDays.map((sd,idx)=>{
+        const lbl=unit.partTitles&&unit.partTitles[idx]?unit.partTitles[idx]:`Part ${idx+1}`;
+        return`<button class="part-tab ${idx===0?'active':''}" onclick="switchPart(${sd},this)">Part ${idx+1}: ${esc(lbl)}</button>`;
+      }).join('');
+      const refPanes=unit.srcDays.map((sd,idx)=>{
+        const dpc=PAGE_COUNTS[sd]||{quiz:0,answer:0};
+        const qV=dpc.quiz>0?`<div class="exam-ref-wrap"><div class="exam-ref-title">Original Exam Paper</div>${renderSingleViewer(sd,'quiz',dpc.quiz,`quiz-${sd}`)}</div>`:'';
+        const aV=dpc.answer>0?`<div class="quiz-divider" style="margin-top:24px"><span>Official Answer Key</span></div>${renderSingleViewer(sd,'answer',dpc.answer,`answer-${sd}`)}`:'';
+        return`<div class="part-pane ${idx===0?'active':''}" data-part="${sd}">${qV}${aV}</div>`;
+      }).join('');
+      refHTML=`<div class="quiz-divider" style="margin-top:24px"><span>Original Exam &amp; Answer Key</span></div>
+      <div class="part-tabs">${refTabs}</div>${refPanes}`;
+    }
+
     return`<div class="start-quiz-card">
       <div class="sqc-title">Full Unit Quiz — ${esc(unit.title)}</div>
       <div class="sqc-sub">${totalQs} questions ${bestAll}</div>
       <button class="btn btn-primary" onclick="startCombinedQuiz(${unit.d})">Start Full Quiz</button>
     </div>
-    <div class="quiz-parts-grid">${partCards}</div>`;
+    <div class="quiz-parts-grid">${partCards}</div>
+    ${refHTML}`;
   }
 
   const qs=QUIZ[origDay]||[];
@@ -3856,22 +3885,8 @@ function renderExamTab(unit,quizPages,ansPages){
   if(!hasNative && quizPages>0){
     examRefHTML=`<div class="exam-ref-wrap">
       <div class="exam-ref-title">Original Exam Paper</div>
-      <div class="viewer-wrap" style="margin-bottom:16px">
-        <div class="viewer-toolbar">
-          <span class="viewer-info" id="vinfo-quiz">Page 1/${quizPages}</span>
-          <button class="btn btn-secondary btn-sm" onclick="zoomPage('quiz','fit')">Fit Screen</button>
-        </div>
-        <div class="viewer-body" id="vbody-quiz">
-          <img id="vimg-quiz" class="page-img zoom-fit" src="${imgPath(origDay,'quiz',1)}" alt="Exam" onerror="this.alt='Image not found'">
-        </div>
-        ${quizPages>1?`<div class="viewer-nav">
-          <button class="btn btn-secondary btn-sm" onclick="changePage('quiz',-1,${quizPages},${origDay})">Prev</button>
-          <span class="page-counter" id="vcnt-quiz">1 / ${quizPages}</span>
-          <button class="btn btn-primary btn-sm" onclick="changePage('quiz',1,${quizPages},${origDay})">Next</button>
-        </div>`:''}
-      </div>
+      ${renderSingleViewer(origDay,'quiz',quizPages,'quiz')}
     </div>`;
-    pageState['quiz']={cur:1,total:quizPages,dayNum:origDay};
   }
 
   let quizHTML='';
@@ -3890,21 +3905,7 @@ function renderExamTab(unit,quizPages,ansPages){
   let ansHTML='';
   if(!hasNative && ansPages>0){
     ansHTML=`<div class="quiz-divider" style="margin-top:24px"><span>Official Answer Key</span></div>
-    <div class="viewer-wrap">
-      <div class="viewer-toolbar">
-        <span class="viewer-info" id="vinfo-answer">Page 1/${ansPages}</span>
-        <button class="btn btn-secondary btn-sm" onclick="zoomPage('answer','fit')">Fit Screen</button>
-      </div>
-      <div class="viewer-body" id="vbody-answer">
-        <img id="vimg-answer" class="page-img zoom-fit" src="${imgPath(origDay,'answer',1)}" alt="Answer key" onerror="this.alt='Image not found'">
-      </div>
-      <div class="viewer-nav">
-        <button class="btn btn-secondary btn-sm" onclick="changePage('answer',-1,${ansPages},${origDay})">Prev</button>
-        <span class="page-counter" id="vcnt-answer">1 / ${ansPages}</span>
-        <button class="btn btn-primary btn-sm" onclick="changePage('answer',1,${ansPages},${origDay})">Next</button>
-      </div>
-    </div>`;
-    pageState['answer']={cur:1,total:ansPages,dayNum:origDay};
+    ${renderSingleViewer(origDay,'answer',ansPages,'answer')}`;
   }
 
   return examRefHTML+quizHTML+ansHTML;
@@ -4298,6 +4299,7 @@ function renderProgress(){
 }
 
 function resetAll(){
+  localStorage.removeItem('eng48_v4');
   localStorage.removeItem('eng48_v3');
   localStorage.removeItem('eng48_v2');
   progress={};
